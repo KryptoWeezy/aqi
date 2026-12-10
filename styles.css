@@ -335,6 +335,15 @@ blockquote p:last-child {
   margin: 6px 0 0;
   font-size: 1.15rem;
   font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.supply-note {
+  margin: 16px 0 0;
+}
+
+.contact {
+  margin: 18px 0 0;
 }
 
 .pair-grid {
@@ -503,6 +512,10 @@ blockquote p:last-child {
 @media (max-width: 520px) {
   .facts {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .fact-wide {
+    grid-column: 1 / -1;
   }
 
   .btn {

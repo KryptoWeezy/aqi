@@ -12,6 +12,10 @@ Published site: https://kryptoweezy.github.io/aqi/
 - Contract: `0x4F9c985a762875f0A12C11eBA850b2945aEFD964`
 - Decimals: 18
 - Total supply: 1,000,000,000
+- Circulating supply: 986,910,094.78 AQI. No team, locked, or excluded wallets.
+- Burned supply: 13,089,905.22 AQI at `0x000000000000000000000000000000000000dEaD`
+- Launch date: July 31, 2026 (first AQI / Commitment Value (CV) pool created on PulseX v2)
+- Contact: Keweecise@aquarianinnovation.io
 - Primary pair: AQI / Commitment Value (CV) on PulseX v2, `0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b` (LP burned to the dead address)
 - Secondary pair: AQI / pMINT on PulseX v2, `0xA4910e47803374CA4f13031EB44c198dAFF92470`
 - Commitment Value (CV): `0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa`

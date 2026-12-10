@@ -7,6 +7,13 @@
   "decimals": 18,
   "totalSupply": "1000000000",
   "totalSupplyRaw": "1000000000000000000000000000",
+  "circulatingSupply": "986910094.78",
+  "circulatingSupplyNote": "No team, locked, or excluded wallets.",
+  "burnedSupply": "13089905.22",
+  "burnAddress": "0x000000000000000000000000000000000000dEaD",
+  "launchDate": "2026-07-31",
+  "launchNote": "First AQI / Commitment Value (CV) pool created on PulseX v2.",
+  "contact": "Keweecise@aquarianinnovation.io",
   "description": "Aquarian Innovation (AQI) is PulseChain community and conviction capital inside the MINTer architecture (pMINT, MINTCOIN, Commitment Value (CV), PRC-369).",
   "lines": [
     "pMINT opened the door.",
