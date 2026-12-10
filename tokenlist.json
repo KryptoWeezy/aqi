@@ -1,0 +1,21 @@
+{
+  "name": "Aquarian Innovation",
+  "timestamp": "2026-12-10T15:00:00.000Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "logoURI": "https://kryptoweezy.github.io/aqi/assets/logo-round-256.png",
+  "keywords": ["AQI", "PulseChain"],
+  "tokens": [
+    {
+      "chainId": 369,
+      "address": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+      "name": "Aquarian Innovation",
+      "symbol": "AQI",
+      "decimals": 18,
+      "logoURI": "https://kryptoweezy.github.io/aqi/assets/logo-round-256.png"
+    }
+  ]
+}
