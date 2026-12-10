@@ -32,6 +32,54 @@
       "quote": "pMINT",
       "pair": "0xA4910e47803374CA4f13031EB44c198dAFF92470",
       "dexScreener": "https://dexscreener.com/pulsechain/0xA4910e47803374CA4f13031EB44c198dAFF92470"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "pDAI",
+      "quoteContract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "pair": "0x45288EB1C40E952B0c08410D29140411Db06885B",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "CLOVER",
+      "quoteContract": "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d",
+      "pair": "0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "eHEX",
+      "quoteContract": "0x57fde0a71132198BBeC939B98976993d8D89D225",
+      "pair": "0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "DAICOIN (DC)",
+      "baseContract": "0x4eeb84fa06ee587B77359F322C449fE5198F8ADB",
+      "quote": "AQI",
+      "pair": "0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "Meridian",
+      "baseContract": "0x0b93aCF53c3A9Da6e4A1EEB2b4234Fb246f4131a",
+      "quote": "AQI",
+      "pair": "0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1"
+    },
+    {
+      "dex": "Liberty Swap",
+      "base": "AQI",
+      "quote": "WINTER",
+      "quoteContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
+      "pair": "0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x63B3084383dA37ce596d62A93b1d0fb3198f62dD"
     }
   ],
   "links": {

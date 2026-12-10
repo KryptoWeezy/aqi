@@ -344,6 +344,21 @@ blockquote p:last-child {
   margin-top: 20px;
 }
 
+.subhead {
+  margin-top: 28px;
+}
+
+.subhead h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.subhead p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
 .card {
   display: flex;
   flex-direction: column;
