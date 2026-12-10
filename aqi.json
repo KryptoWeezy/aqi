@@ -1,0 +1,60 @@
+{
+  "name": "Aquarian Innovation",
+  "symbol": "AQI",
+  "chain": "PulseChain",
+  "chainId": 369,
+  "contract": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+  "decimals": 18,
+  "totalSupply": "1000000000",
+  "totalSupplyRaw": "1000000000000000000000000000",
+  "description": "Aquarian Innovation (AQI) is PulseChain community and conviction capital inside the MINTer architecture (pMINT, MINTCOIN, Commitment Value (CV), PRC-369).",
+  "lines": [
+    "pMINT opened the door.",
+    "MC walks the next room.",
+    "PRC-369 builds the hallway.",
+    "AQI is conviction already inside the house."
+  ],
+  "pairs": [
+    {
+      "role": "primary",
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "Commitment Value (CV)",
+      "quoteContract": "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa",
+      "pair": "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b",
+      "lpBurnedTo": "0x000000000000000000000000000000000000dEaD",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b"
+    },
+    {
+      "role": "secondary",
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "pMINT",
+      "pair": "0xA4910e47803374CA4f13031EB44c198dAFF92470",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xA4910e47803374CA4f13031EB44c198dAFF92470"
+    }
+  ],
+  "links": {
+    "website": "https://kryptoweezy.github.io/aqi/",
+    "explorer": "https://scan.pulsechain.com/token/0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+    "pulsex": "https://pulsex.mypinata.cloud/ipfs/bafybeicn3lj4oandfaufxsjgu6hevu4gyp5dhxpbajurglrsrlsbv7jipi/#/swap?outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+    "x": "https://x.com/KryptoWeezy",
+    "telegram": "https://t.me/AquarianInnovation",
+    "youtube": "https://www.youtube.com/@KryptoWeezy",
+    "pmint": "https://pmint.win/?ref=2222C4",
+    "pmintCommunity": "https://t.me/pmint_community/1",
+    "facts": "https://kryptoweezy.github.io/aqi/aqi.json",
+    "tokenList": "https://kryptoweezy.github.io/aqi/tokenlist.json"
+  },
+  "logos": {
+    "round512": "https://kryptoweezy.github.io/aqi/assets/logo-round-512.png",
+    "round256": "https://kryptoweezy.github.io/aqi/assets/logo-round-256.png",
+    "square512": "https://kryptoweezy.github.io/aqi/assets/logo-512.png",
+    "square256": "https://kryptoweezy.github.io/aqi/assets/logo-256.png",
+    "square64": "https://kryptoweezy.github.io/aqi/assets/logo-64.png",
+    "square32": "https://kryptoweezy.github.io/aqi/assets/logo-32.png",
+    "masterRound": "https://kryptoweezy.github.io/aqi/assets/master-round.png",
+    "banner": "https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png",
+    "favicon": "https://kryptoweezy.github.io/aqi/favicon.ico"
+  }
+}
