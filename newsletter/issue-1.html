@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarian Innovation Weekly — Issue #1 | Launch Edition (Dec 20, 2026)</title>
+<meta name="description" content="Issue #1 Launch Edition of Aquarian Innovation Weekly — your free Mon &amp; Fri PulseChain alpha hub covering Aquarian Innovation (AQI), HexBond (HBE &amp; HBV), and the minter.finance Conviction Economy.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#040814">
+<link rel="canonical" href="https://kryptoweezy.github.io/aqi/newsletter/issue-1.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/logo-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/logo-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/logo-round-256.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aquarian Innovation Weekly">
+<meta property="og:title" content="Aquarian Innovation Weekly — Issue #1 (Launch Edition)">
+<meta property="og:description" content="Your free Mon &amp; Fri PulseChain hub covering AQI, HexBond (HBE &amp; HBV), and minter.finance — live verified holder counts, contracts, builds, and alpha.">
+<meta property="og:url" content="https://kryptoweezy.github.io/aqi/newsletter/issue-1.html">
+<meta property="og:image" content="https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Aquarian Innovation Weekly — Issue #1">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@KryptoWeezy">
+<meta name="twitter:title" content="Aquarian Innovation Weekly — Issue #1 (Launch Edition)">
+<meta name="twitter:description" content="Your free Mon &amp; Fri PulseChain hub covering AQI, HexBond (HBE &amp; HBV), and minter.finance — live verified holder counts, contracts, builds, and alpha.">
+<meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png">
+<meta name="twitter:image:alt" content="Aquarian Innovation Weekly — Issue #1">
+
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #040814;
+    color: #EEF4FF;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  body {
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 14%, rgba(255,255,255,0.65) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 22% 38%, rgba(0,229,255,0.75) 50%, transparent 100%),
+      radial-gradient(1px 1px at 36% 18%, rgba(255,255,255,0.55) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 64% 12%, rgba(255,79,179,0.75) 50%, transparent 100%),
+      radial-gradient(1px 1px at 78% 28%, rgba(255,255,255,0.6) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 91% 16%, rgba(0,229,255,0.7) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 14% 72%, rgba(168,85,247,0.7) 50%, transparent 100%),
+      radial-gradient(1px 1px at 86% 68%, rgba(255,255,255,0.55) 50%, transparent 100%),
+      radial-gradient(circle at 18% 10%, rgba(0,229,255,0.18), transparent 42%),
+      radial-gradient(circle at 84% 24%, rgba(255,46,151,0.16), transparent 44%),
+      radial-gradient(circle at 50% 85%, rgba(124,58,237,0.18), transparent 48%),
+      linear-gradient(180deg, #040814 0%, #070D24 52%, #040814 100%);
+    background-attachment: fixed;
+  }
+  a { transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+  a:hover { opacity: 0.92; }
+  .top-nav {
+    max-width: 680px;
+    margin: 0 auto 14px auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(9, 15, 41, 0.86);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  .top-nav a {
+    color: #B8D4F4;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .top-nav a.brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+  }
+  .top-nav a.brand-pill img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #00E5FF;
+  }
+  .top-nav .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .top-nav .nav-links a:hover { color: #00E5FF; }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .btn-glow {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #00E5FF 0%, #00B8FF 48%, #FF2E97 100%);
+    color: #050816 !important;
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.38), 0 0 26px rgba(255, 46, 151, 0.24);
+  }
+  .btn-secondary {
+    background: rgba(124, 58, 237, 0.22);
+    border: 1px solid rgba(168, 85, 247, 0.65);
+    color: #FFFFFF !important;
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.28);
+  }
+  .btn-ghost {
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.45);
+    color: #00E5FF !important;
+  }
+  @media (max-width: 600px) {
+    .outer-wrap { padding: 14px 8px !important; }
+    .top-nav { border-radius: 16px; padding: 10px 14px; }
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 20px !important; }
+    .btn-glow { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="outer-wrap" style="background:transparent;padding:20px 12px 36px 12px;">
+<tr><td align="center">
+<nav class="top-nav" aria-label="Newsletter navigation">
+  <a class="brand-pill" href="./"><img src="../assets/logo-round-256.png" alt="AQI"><span>Aquarian Innovation Weekly</span></a>
+  <div class="nav-links">
+    <a href="./">&larr; All Issues</a>
+    <a href="../">AQI Home</a>
+    <a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">@KryptoWeezy</a>
+  </div>
+</nav>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background-color:#090F29;border:1px solid rgba(0,229,255,0.35);border-radius:18px;overflow:hidden;box-shadow:0 0 40px rgba(0,229,255,0.14);">
+
+  <!-- HERO BANNER -->
+  <tr>
+    <td style="padding:0;background:#070B1E;">
+      <img src="https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png" alt="Aquarian Innovation Weekly Banner" width="680" style="display:block;width:100%;height:auto;border-bottom:3px solid #00E5FF;">
+    </td>
+  </tr>
+
+  <!-- ISSUE HEADER -->
+  <tr>
+    <td style="padding:28px 28px 18px 28px;background:linear-gradient(180deg,#0E1842 0%,#090F29 100%);">
+      <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(0,229,255,0.14);border:1px solid #00E5FF;color:#00E5FF;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">ISSUE #1 &bull; LAUNCH EDITION &bull; DEC 20, 2026</div>
+      <h1 style="margin:14px 0 8px 0;font-size:30px;line-height:1.2;color:#FFFFFF;font-weight:800;">Welcome to Aquarian Innovation Weekly</h1>
+      <p style="margin:0 0 18px 0;font-size:16px;color:#B8D4F4;">Your twice-weekly PulseChain alpha drop covering <strong style="color:#00E5FF;">Aquarian Innovation (AQI)</strong>, the <strong style="color:#FF4FB3;">HexBond (HBE &amp; HBV)</strong> ecosystem, and the <strong style="color:#FFD166;">minter.finance</strong> Conviction Economy.</p>
+      <!-- TOP SUBSCRIBE CTA -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,rgba(0,229,255,0.14),rgba(255,46,151,0.14));border:1px solid rgba(0,229,255,0.45);border-radius:14px;padding:18px;margin-top:8px;">
+        <tr>
+          <td style="padding:18px;text-align:center;">
+            <p style="margin:0 0 6px 0;font-size:15px;color:#FFFFFF;font-weight:700;">FREE NEWSLETTER — PAID INSIDER TIER COMING SOON</p>
+            <p style="margin:0 0 14px 0;font-size:13px;color:#C8DEFA;">This is the <strong>FREE</strong> twice-weekly edition dropping every <strong>Monday &amp; Friday</strong> after today's launch. Our <strong>Paid Subscription ($2/month or $24/year)</strong> is coming soon — unlocking deeper on-chain ecosystem stats, priority updates, breaking news, and deep-dive alpha across AQI, HexBond, and minter.finance.</p>
+            <div class="cta-row">
+              <a class="btn-glow btn-primary" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Join Aquarian Telegram &rarr;</a>
+              <a class="btn-glow btn-secondary" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">Follow @KryptoWeezy on X</a>
+              <a class="btn-glow btn-ghost" href="./">Newsletter Hub</a>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- WHAT TO EXPECT -->
+  <tr>
+    <td style="padding:10px 28px 22px 28px;">
+      <h2 style="margin:0 0 10px 0;font-size:18px;color:#00E5FF;letter-spacing:0.5px;text-transform:uppercase;">What You Get Every Monday &amp; Friday</h2>
+      <ul style="margin:0;padding-left:20px;color:#D6E6FF;font-size:15px;">
+        <li style="margin-bottom:6px;"><strong>Live On-Chain Stats &amp; Holder Tracking</strong> across AQI, HexBond, and minter.finance</li>
+        <li style="margin-bottom:6px;"><strong>New Smart Contracts, Sacrifices &amp; Protocol Launches</strong> the moment they hit PulseChain</li>
+        <li style="margin-bottom:6px;"><strong>Real Passive-Income &amp; Stablecoin Plays</strong> — farming, lending, vaults, and validator updates</li>
+        <li style="margin-bottom:0;"><strong>Upcoming Livestreams, Community Events &amp; AI Tools</strong> built for PulseChain conviction holders</li>
+      </ul>
+    </td>
+  </tr>
+
+  <!-- SECTION 1: AQUARIAN INNOVATION (AQI) -->
+  <tr>
+    <td style="padding:8px 28px 24px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0C1A4A 0%,#161242 100%);border:1px solid #00E5FF;border-radius:14px;overflow:hidden;">
+        <tr>
+          <td style="padding:18px 20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td width="76" valign="middle">
+                  <img src="https://kryptoweezy.github.io/aqi/assets/logo-round-512.png" alt="AQI Logo" width="64" height="64" style="display:block;border-radius:50%;border:2px solid #00E5FF;">
+                </td>
+                <td valign="middle" style="padding-left:14px;">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#00E5FF;text-transform:uppercase;">ECOSYSTEM #1 &bull; PULSECHAIN CONVICTION CAPITAL</div>
+                  <h2 style="margin:3px 0 2px 0;font-size:23px;color:#FFFFFF;">Aquarian Innovation (AQI)</h2>
+                  <div style="font-size:13px;color:#B8D4F4;"><strong>142 Live Holders</strong> &bull; 1B Supply (13.09M+ Burned) &bull; Launched July 31, 2026</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:16px 0 10px 0;font-size:15px;color:#D6E6FF;"><em>&ldquo;pMINT opened the door. MC walks the next room. PRC-369 builds the hallway. AQI is conviction already inside the house.&rdquo;</em></p>
+
+      <div style="background:#0E173B;border-left:3px solid #00E5FF;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13px;color:#D6E6FF;word-break:break-all;">
+        <strong style="color:#00E5FF;">AQI Contract Address:</strong><br>
+        <code style="color:#FFFFFF;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">0x4F9c985a762875f0A12C11eBA850b2945aEFD964</code>
+      </div>
+
+      <h3 style="margin:16px 0 8px 0;font-size:16px;color:#FFFFFF;">What's Already Built for AQI</h3>
+      <ul style="margin:0 0 14px 0;padding-left:20px;color:#D6E6FF;font-size:14.5px;">
+        <li style="margin-bottom:6px;"><strong>Official Website &amp; Live On-Chain Stats Tracker:</strong> Built with Grok Bot at <a href="https://kryptoweezy.github.io/aqi/" style="color:#00E5FF;font-weight:700;">kryptoweezy.github.io/aqi</a> — live supply, burns, liquidity pools, wallet token list, and machine-readable <a href="https://kryptoweezy.github.io/aqi/aqi.json" style="color:#00E5FF;">aqi.json</a> built for AI trading agents.</li>
+        <li style="margin-bottom:6px;"><strong>CoinGecko Listing Application Submitted:</strong> Official application filed (Ref: <code>CL1212260008</code>) to put AQI in front of global trackers.</li>
+        <li style="margin-bottom:6px;"><strong>AQI NFT Collection:</strong> Live Aquarian Innovation NFT presence expanding AQI's on-chain culture.</li>
+        <li style="margin-bottom:0;"><strong>What's Coming Next — Dedicated AQI RPC:</strong> Keweecise is building his <strong>own dedicated PulseChain RPC for AQI</strong> to deliver faster, reliable infrastructure directly for the AQI ecosystem.</li>
+      </ul>
+
+      <!-- FEATURED GROK BOT TEMPLATE CALLOUT -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(124,58,237,0.18));border:1px solid #00E5FF;border-radius:12px;margin:16px 0;">
+        <tr>
+          <td style="padding:16px 18px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.1px;color:#00E5FF;text-transform:uppercase;">BUILT BY KEWEECISE &bull; FREE AI TOOL</div>
+            <h3 style="margin:4px 0 6px 0;font-size:18px;color:#FFFFFF;">Crypto Ecosystem Watch by Keweecise (Grok Bot Template)</h3>
+            <p style="margin:0 0 12px 0;font-size:14px;color:#D6E6FF;">Watches any crypto ecosystem for you: <strong>labeled wallets, token prices and pools, and X sentiment</strong>, with <strong>instant alerts on big moves</strong> and a <strong>daily digest</strong>. Clone it and put it to work on your own favorite coins.</p>
+            <a href="https://x.ai/bot/-EPl437Gg7UfH8qnmUee6" style="display:inline-block;padding:10px 20px;background:#00E5FF;color:#050816;font-size:13.5px;font-weight:800;text-decoration:none;border-radius:999px;">Launch Crypto Ecosystem Watch Bot &rarr;</a>
+            <span style="display:inline-block;margin-left:10px;font-size:13px;"><a href="https://x.com/KryptoWeezy/status/2113983660374343732" style="color:#B8D4F4;text-decoration:underline;">View X Announcement</a></span>
+          </td>
+        </tr>
+      </table>
+
+      <h3 style="margin:16px 0 8px 0;font-size:16px;color:#FFFFFF;">How to Purchase AQI (AQI / pDAI Focus)</h3>
+      <ol style="margin:0 0 14px 0;padding-left:20px;color:#D6E6FF;font-size:14.5px;">
+        <li style="margin-bottom:5px;">Connect your PulseChain wallet (Chain ID <code>369</code>) to <a href="https://pulsex.mypinata.cloud/ipfs/bafybeicn3lj4oandfaufxsjgu6hevu4gyp5dhxpbajurglrsrlsbv7jipi/#/swap?outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964" style="color:#00E5FF;font-weight:700;">PulseX</a> or <a href="https://libertyswap.finance" style="color:#00E5FF;font-weight:700;">LibertySwapFi</a>.</li>
+        <li style="margin-bottom:5px;">Paste the verified AQI contract: <code>0x4F9c985a762875f0A12C11eBA850b2945aEFD964</code>.</li>
+        <li style="margin-bottom:0;">Swap via the <strong>AQI / pDAI</strong> pool (<a href="https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B" style="color:#00E5FF;">Live AQI/pDAI DexScreener Chart</a>) or route directly through LibertySwapFi for best execution.</li>
+      </ol>
+
+      <div style="background:#0E173B;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#D6E6FF;">
+        <strong style="color:#00E5FF;">Aquarian Innovation &amp; Krypto Weezy Official Socials:</strong><br>
+        &bull; Website &amp; Live Stats: <a href="https://kryptoweezy.github.io/aqi/" style="color:#00E5FF;">kryptoweezy.github.io/aqi</a><br>
+        &bull; X (Twitter): <a href="https://x.com/KryptoWeezy" style="color:#00E5FF;">@KryptoWeezy</a><br>
+        &bull; Telegram Community: <a href="https://t.me/AquarianInnovation" style="color:#00E5FF;">t.me/AquarianInnovation</a><br>
+        &bull; YouTube Livestreams &amp; Guides: <a href="https://www.youtube.com/@KryptoWeezy" style="color:#00E5FF;">youtube.com/@KryptoWeezy</a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- SECTION 2: HEXBOND ECOSYSTEM (HBE & HBV) -->
+  <tr>
+    <td style="padding:8px 28px 24px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#2A0E3D 0%,#0E1A47 100%);border:1px solid #FF2E97;border-radius:14px;overflow:hidden;">
+        <tr>
+          <td style="padding:18px 20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td width="76" valign="middle">
+                  <img src="https://hexbond.org/hexbond-logo.jpg" alt="HexBond Logo" width="64" height="64" style="display:block;border-radius:50%;border:2px solid #FF2E97;">
+                </td>
+                <td valign="middle" style="padding-left:14px;">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#FF6EC7;text-transform:uppercase;">ECOSYSTEM #2 &bull; REAL PROTOCOL REWARDS</div>
+                  <h2 style="margin:3px 0 2px 0;font-size:23px;color:#FFFFFF;">HexBond Ecosystem (HBE &amp; HBV)</h2>
+                  <div style="font-size:13px;color:#E2D0FA;"><strong>81 HBE Holders</strong> &bull; <strong>62 cxUSD Holders</strong> &bull; <strong>134,089,777 PLS</strong> Sacrificed for HBV</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:16px 0 10px 0;font-size:15px;color:#D6E6FF;">HexBond is building a full-stack PulseChain financial hub paying <strong>real protocol revenue</strong> to HBE stakers and farmers — combining V3 farming, protocol-owned liquidity, lending &amp; borrowing, an overcollateralized stablecoin, and now its own validator platform.</p>
+
+      <div style="background:#171036;border-left:3px solid #FF2E97;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:13px;color:#E6D6FF;word-break:break-all;">
+        <strong style="color:#FF6EC7;">Official Sites:</strong> <a href="https://hexbond.org" style="color:#00E5FF;font-weight:700;">hexbond.org</a> &nbsp;|&nbsp; <a href="https://lending.hexbond.org" style="color:#00E5FF;font-weight:700;">lending.hexbond.org</a><br>
+        <strong style="color:#FF6EC7;">HBE Token Contract (81 Holders):</strong> <code style="color:#FFFFFF;">0x3E867fb407854bd652DA176F5aaE2d309Fa6EDD4</code><br>
+        <strong style="color:#FF6EC7;">cxUSD Stablecoin Contract (62 Holders):</strong> <code style="color:#FFFFFF;">0x85FF20FAa59f7d47fEA7382334F5d3b51A0D4C45</code><br>
+        <strong style="color:#FF6EC7;">HexBond Lending Pool:</strong> <code style="color:#FFFFFF;">0x21d50abEB388E0A85D960cfE8646B1eAE97c8c82</code>
+      </div>
+
+      <!-- HBV SACRIFICE HIGHLIGHT -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,rgba(255,46,151,0.14),rgba(0,229,255,0.10));border:1px solid #FF2E97;border-radius:12px;margin:14px 0;">
+        <tr>
+          <td style="padding:16px 18px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.1px;color:#FF6EC7;text-transform:uppercase;">LIVE NOW THROUGH JAN 5, 2027</div>
+            <h3 style="margin:4px 0 8px 0;font-size:18px;color:#FFFFFF;">HBV (HexBond Validator) Sacrifice</h3>
+            <p style="margin:0 0 8px 0;font-size:14px;color:#E6D6FF;word-break:break-all;"><strong>Verified HBV Sacrifice Address (PLS Only):</strong><br><code style="color:#00E5FF;font-size:13px;">0xd534B7f39B182C685FC0B441F48a433353D4fc5c</code></p>
+            <ul style="margin:0;padding-left:20px;font-size:14px;color:#E6D6FF;">
+              <li style="margin-bottom:4px;"><strong>Live On-Chain Totals (Dec 20, 2026):</strong> <strong>134,089,777 PLS</strong> sacrificed across <strong>9 wallets</strong> (~4.19 validator units at 32M PLS/validator).</li>
+              <li style="margin-bottom:4px;"><strong>1:1 PLS-to-HBV Ratio</strong> during the sacrifice window (through <strong>January 5, 2027</strong>); post-launch HBV market buys will carry a tax.</li>
+              <li style="margin-bottom:0;"><strong>What's Coming:</strong> <strong>HexBond Validators</strong> powering real network yield plus a future <strong>HexBond DEX</strong> expanding the ecosystem loop.</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+
+      <h3 style="margin:14px 0 8px 0;font-size:16px;color:#FFFFFF;">Core HexBond Pillars: Farming, Loans &amp; cxUSD</h3>
+      <ul style="margin:0 0 14px 0;padding-left:20px;color:#D6E6FF;font-size:14.5px;">
+        <li style="margin-bottom:6px;"><strong>HBE V3 Farming &amp; Revenue Share:</strong> Provide LP across HBE &amp; Chef V3 farms (including core PulseChain pairs) and stake HBE to earn a revenue share of tokens generated by protocol-owned V3 positions that compound, feed vaults/lending, and buy &amp; burn HBE.</li>
+        <li style="margin-bottom:6px;"><strong>HexBond Lending &amp; Loans (<a href="https://lending.hexbond.org" style="color:#00E5FF;">lending.hexbond.org</a>):</strong> Borrow, lend, loop, leverage-farm, and mint loans without selling your core PulseChain bags.</li>
+        <li style="margin-bottom:0;"><strong>cxUSD Stablecoin (62 Holders):</strong> Overcollateralized 1:1 PulseChain stablecoin built for peg stability and clean swaps (including 9mm DEX liquidity against DAI/USDC).</li>
+      </ul>
+
+      <div style="background:#171036;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#E6D6FF;">
+        <strong style="color:#FF6EC7;">HexBond Dev &amp; Community Socials:</strong><br>
+        &bull; Developer — <strong>Cash Money</strong>: X <a href="https://x.com/TomkiwMich70997" style="color:#00E5FF;">@TomkiwMich70997</a> &nbsp;|&nbsp; YouTube <a href="https://youtube.com/@cashmoneyalphaboss" style="color:#00E5FF;">Cash Money Alpha Boss</a><br>
+        &bull; Official Protocol X: <a href="https://x.com/HexBondRewards" style="color:#00E5FF;">@HexBondRewards</a><br>
+        &bull; Community Coverage: <a href="https://x.com/DicRichardEsq" style="color:#00E5FF;">@DicRichardEsq</a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- SECTION 3: MINTER.FINANCE ECOSYSTEM -->
+  <tr>
+    <td style="padding:8px 28px 24px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0B243E 0%,#1E1B3A 100%);border:1px solid #FFD166;border-radius:14px;overflow:hidden;">
+        <tr>
+          <td style="padding:18px 20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td width="104" valign="middle">
+                  <img src="https://pmint.win/logo.png?v=20260603b" alt="pMINT Logo" width="44" height="44" style="display:inline-block;border-radius:50%;border:2px solid #00E5FF;margin-right:4px;">
+                  <img src="https://pbs.twimg.com/profile_images/2125181476111003648/mwCDO9xf_400x400.jpg" alt="MINTER Logo" width="44" height="44" style="display:inline-block;border-radius:50%;border:2px solid #FFD166;margin-right:4px;">
+                </td>
+                <td valign="middle" style="padding-left:10px;">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#FFD166;text-transform:uppercase;">ECOSYSTEM #3 &bull; THE CONVICTION ECONOMY</div>
+                  <h2 style="margin:3px 0 2px 0;font-size:23px;color:#FFFFFF;">minter.finance Ecosystem</h2>
+                  <div style="font-size:13px;color:#D6E6FF;">Connected Sites &bull; Live Holder Counts &bull; Upcoming <strong>PRC-369</strong></div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:16px 0 12px 0;font-size:15px;color:#D6E6FF;">The <strong>minter.finance</strong> architecture links pMINT, MINTCOIN (MC), Commitment Value (CV), DAICOIN (DC), pCOIN, FUSEr, and MINTER into one interconnected PulseChain conviction network — all building toward the upcoming <strong>PRC-369</strong> standard that binds every door together.</p>
+
+      <h3 style="margin:12px 0 8px 0;font-size:16px;color:#FFFFFF;">Connected Ecosystem Sites</h3>
+      <ul style="margin:0 0 16px 0;padding-left:20px;color:#D6E6FF;font-size:14.5px;">
+        <li style="margin-bottom:5px;"><strong>pMINT Portal (Use Referral):</strong> <a href="https://pmint.win/?ref=2222C4" style="color:#00E5FF;font-weight:700;">pmint.win/?ref=2222C4</a></li>
+        <li style="margin-bottom:5px;"><strong>minter.finance Hub:</strong> <a href="https://minter.finance" style="color:#00E5FF;">minter.finance</a></li>
+        <li style="margin-bottom:5px;"><strong>minter.win Launchpad:</strong> <a href="https://minter.win" style="color:#00E5FF;">minter.win</a></li>
+        <li style="margin-bottom:0;"><strong>pCOIN Mining:</strong> <a href="https://pcoin.win" style="color:#00E5FF;">pcoin.win</a></li>
+      </ul>
+
+      <h3 style="margin:12px 0 8px 0;font-size:16px;color:#FFFFFF;">Live On-Chain Holder Counts (Dec 20, 2026)</h3>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#0C1435;border:1px solid rgba(0,229,255,0.28);border-radius:10px;overflow:hidden;font-size:13.5px;">
+        <tr style="background:#132052;color:#00E5FF;text-align:left;">
+          <th style="padding:10px 12px;border-bottom:1px solid rgba(0,229,255,0.25);">Token</th>
+          <th style="padding:10px 12px;border-bottom:1px solid rgba(0,229,255,0.25);text-align:right;">Live Holders</th>
+          <th style="padding:10px 12px;border-bottom:1px solid rgba(0,229,255,0.25);">Contract (Short)</th>
+        </tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">pMINT</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#00E5FF;font-weight:800;">1,266</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0xFF64…b422</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">Commitment Value (CV)</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#FFD166;font-weight:800;">428</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0x83c8…FfBa</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">DAICOIN (DC)</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#FFD166;font-weight:800;">124</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0x4eeb…8ADB</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">pCOIN</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#FF8C42;font-weight:800;">123</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0x2c9f…A802</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">MINTCOIN (MC)</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#34D399;font-weight:800;">115</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0x2ba4…51f2</td></tr>
+        <tr><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;">FUSEr</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:right;color:#FF6EC7;font-weight:800;">103</td><td style="padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.06);color:#9FB8E0;font-family:monospace;">0x2e4f…91fb</td></tr>
+        <tr><td style="padding:9px 12px;color:#FFFFFF;font-weight:700;">MINTER</td><td style="padding:9px 12px;text-align:right;color:#60A5FA;font-weight:800;">51</td><td style="padding:9px 12px;color:#9FB8E0;font-family:monospace;">0x50E4…5bA1</td></tr>
+      </table>
+
+      <div style="background:#0E173B;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:13.5px;color:#D6E6FF;">
+        <strong style="color:#FFD166;">minter.finance Official Telegram &amp; Ecosystem Socials:</strong><br>
+        &bull; pMINT Community Telegram: <a href="https://t.me/pmint_community/1" style="color:#00E5FF;">t.me/pmint_community/1</a><br>
+        &bull; Ecosystem X Accounts: <a href="https://x.com/MINTer_pMINT" style="color:#00E5FF;">@MINTer_pMINT</a> &nbsp;|&nbsp; <a href="https://x.com/CarlosCCCLXIX" style="color:#00E5FF;">@CarlosCCCLXIX</a> &nbsp;|&nbsp; <a href="https://x.com/pmint_pdai" style="color:#00E5FF;">@pmint_pdai</a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- BOTTOM CTA & SCHEDULE -->
+  <tr>
+    <td style="padding:12px 28px 32px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0F2154 0%,#260F46 100%);border:2px solid #00E5FF;border-radius:16px;">
+        <tr>
+          <td style="padding:24px 20px;text-align:center;">
+            <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#00E5FF;text-transform:uppercase;">FREE EVERY MONDAY &amp; FRIDAY &bull; PAID TIER COMING SOON</div>
+            <h2 style="margin:8px 0 8px 0;font-size:24px;color:#FFFFFF;">Don't Miss Issue #2 — Join Aquarian Innovation Weekly</h2>
+            <p style="margin:0 0 18px 0;font-size:14.5px;color:#C8DEFA;">Join the <strong>FREE</strong> newsletter for twice-weekly holder scorecards, new PulseChain contract alerts, HexBond validator &amp; farming updates, and minter.finance / PRC-369 drops. Want to go deeper? Our <strong>Paid Subscription ($2/month or $24/year)</strong> is coming soon with in-depth ecosystem breakdowns, advanced stats, and exclusive alpha.</p>
+            <div class="cta-row">
+              <a class="btn-glow btn-primary" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Join Aquarian Telegram &rarr;</a>
+              <a class="btn-glow btn-secondary" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">Follow @KryptoWeezy on X</a>
+              <a class="btn-glow btn-ghost" href="./">&larr; Back to Newsletter Hub</a>
+            </div>
+            <p style="margin:16px 0 0 0;font-size:12.5px;color:#9FB8E0;">
+              <a href="https://kryptoweezy.github.io/aqi/" style="color:#00E5FF;">AQI Website</a> &bull;
+              <a href="https://t.me/AquarianInnovation" style="color:#00E5FF;">Aquarian Telegram</a> &bull;
+              <a href="https://pmint.win/?ref=2222C4" style="color:#00E5FF;">pMINT Portal</a> &bull;
+              <a href="https://t.me/pmint_community/1" style="color:#00E5FF;">pMINT Community</a> &bull;
+              <a href="https://x.com/KryptoWeezy" style="color:#00E5FF;">@KryptoWeezy</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

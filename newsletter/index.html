@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquarian Innovation Weekly — Free Mon &amp; Fri PulseChain Hub</title>
+  <meta name="description" content="Your Free Mon &amp; Fri PulseChain Hub for Aquarian Innovation (AQI), HexBond (HBE &amp; HBV), and minter.finance — Paid Insider Tier $2/mo or $24/yr Coming Soon.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040814">
+  <link rel="canonical" href="https://kryptoweezy.github.io/aqi/newsletter/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/logo-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/logo-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/logo-round-256.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aquarian Innovation">
+  <meta property="og:title" content="Aquarian Innovation Weekly — PulseChain Hub">
+  <meta property="og:description" content="Your Free Mon &amp; Fri PulseChain Hub for AQI, HexBond &amp; minter.finance — Paid Insider Tier $2/mo or $24/yr Coming Soon.">
+  <meta property="og:url" content="https://kryptoweezy.github.io/aqi/newsletter/">
+  <meta property="og:image" content="https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1500">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Aquarian Innovation Weekly">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@KryptoWeezy">
+  <meta name="twitter:title" content="Aquarian Innovation Weekly — PulseChain Hub">
+  <meta name="twitter:description" content="Your Free Mon &amp; Fri PulseChain Hub for AQI, HexBond &amp; minter.finance — live verified holder counts, contracts, builds, and alpha.">
+  <meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png">
+  <meta name="twitter:image:alt" content="Aquarian Innovation Weekly">
+
+  <style>
+    :root {
+      --bg: #040814;
+      --surface: #090F29;
+      --surface-2: #0E173B;
+      --text: #EEF4FF;
+      --muted: #B8D4F4;
+      --cyan: #00E5FF;
+      --magenta: #FF2E97;
+      --purple: #9333EA;
+      --gold: #FFD166;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    body {
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 16%, rgba(255,255,255,0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 8%, rgba(0,229,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 46% 24%, rgba(255,255,255,0.55) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 14%, rgba(255,46,151,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 88% 30%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 18% 76%, rgba(147,51,234,0.75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 82% 78%, rgba(0,229,255,0.65) 50%, transparent 100%),
+        radial-gradient(900px 460px at 12% 0%, rgba(0,229,255,0.18), transparent 60%),
+        radial-gradient(860px 500px at 92% 12%, rgba(255,46,151,0.16), transparent 58%),
+        radial-gradient(700px 520px at 50% 96%, rgba(124,58,237,0.18), transparent 62%),
+        linear-gradient(180deg, #040814 0%, #070D24 55%, #040814 100%);
+      background-attachment: fixed;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { opacity: 0.92; }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      background: rgba(9, 15, 41, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--cyan); }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(14, 24, 66, 0.92) 0%, rgba(9, 15, 41, 0.96) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 48px rgba(0, 229, 255, 0.16), 0 0 60px rgba(255, 46, 151, 0.1);
+    }
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 3px solid var(--cyan);
+    }
+    .hero-body {
+      padding: 30px 28px 32px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      background: linear-gradient(95deg, #00E5FF 0%, #FFFFFF 46%, #FF2E97 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tagline {
+      margin: 0 auto 22px;
+      max-width: 68ch;
+      font-size: 1.06rem;
+      color: var(--muted);
+    }
+    .tagline strong { color: #FFFFFF; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(90deg, #00E5FF 0%, #00B8FF 48%, #FF2E97 100%);
+      color: #050816;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.42), 0 0 32px rgba(255, 46, 151, 0.25);
+    }
+    .btn-secondary {
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.65);
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(147, 51, 234, 0.28);
+    }
+    .btn-outline {
+      background: rgba(0, 229, 255, 0.09);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+    }
+    .section-title {
+      margin: 34px 0 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .issue-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 22px;
+      padding: 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(12, 26, 74, 0.94) 0%, rgba(36, 14, 66, 0.94) 100%);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 36px rgba(0, 229, 255, 0.18), 0 0 42px rgba(255, 46, 151, 0.14);
+      align-items: center;
+    }
+    .issue-meta {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 46, 151, 0.18);
+      border: 1px solid rgba(255, 46, 151, 0.65);
+      color: #FF8AD0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .issue-card h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+    .issue-card p {
+      margin: 0 0 16px;
+      color: #D6E6FF;
+      font-size: 0.98rem;
+    }
+    .eco-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .eco-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(5, 8, 22, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+    }
+    .eco-item.hb { border-color: rgba(255, 46, 151, 0.42); }
+    .eco-item.mf { border-color: rgba(255, 209, 102, 0.42); }
+    .eco-item img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex: 0 0 40px;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+    }
+    .eco-item.hb img { border-color: var(--magenta); }
+    .eco-item.mf img { border-color: var(--gold); }
+    .eco-item strong { display: block; color: #FFFFFF; font-size: 0.95rem; }
+    .eco-item span { display: block; color: var(--muted); font-size: 0.82rem; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .quick-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(9, 15, 41, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .quick-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .quick-card strong { color: #FFFFFF; font-size: 0.98rem; }
+    .quick-card span { color: var(--muted); font-size: 0.84rem; word-break: break-word; }
+    .insider-box {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(255, 46, 151, 0.1));
+      border: 1px solid rgba(255, 46, 151, 0.4);
+      text-align: center;
+    }
+    .insider-box h3 { margin: 0 0 6px; color: #FFFFFF; font-size: 1.18rem; }
+    .insider-box p { margin: 0; color: #D6E6FF; font-size: 0.94rem; }
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: #8CA6CF;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 780px) {
+      .topbar { border-radius: 18px; }
+      .hero-body { padding: 22px 18px 26px; }
+      .issue-card { grid-template-columns: 1fr; padding: 20px 18px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img src="../assets/logo-round-256.png" alt="Aquarian Innovation Logo">
+        <span>Aquarian Innovation</span>
+      </a>
+      <nav class="nav" aria-label="Hub navigation">
+        <a href="../">AQI Home</a>
+        <a href="./issue-1.html">Issue #1</a>
+        <a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">@KryptoWeezy</a>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <img class="hero-banner" src="../assets/banner-dexscreener-1500x500.png" alt="Aquarian Innovation Weekly Banner">
+      <div class="hero-body">
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Every Monday &amp; Friday &bull; 100% Free Edition</span>
+        <h1>Aquarian Innovation Weekly</h1>
+        <p class="tagline">Your Free Mon &amp; Fri PulseChain Hub for <strong>AQI</strong>, <strong>HexBond</strong> &amp; <strong>minter.finance</strong> — Paid Insider Tier <strong>$2/mo or $24/yr</strong> Coming Soon.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="./issue-1.html">Read Issue #1 Now &rarr;</a>
+          <a class="btn btn-secondary" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Join Aquarian Telegram</a>
+          <a class="btn btn-outline" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">Follow @KryptoWeezy</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Featured Edition</h2>
+    <article class="issue-card">
+      <div>
+        <span class="issue-meta">Issue #1 &bull; Launch Edition &bull; Dec 20, 2026</span>
+        <h2>Welcome to Aquarian Innovation Weekly</h2>
+        <p>Live verified holder counts across PulseChain, AQI's CoinGecko filing &amp; dedicated RPC roadmap, Keweecise's free Crypto Ecosystem Watch Grok Bot, HexBond's 134M+ PLS HBV validator sacrifice &amp; cxUSD loans, and the full minter.finance / PRC-369 ecosystem scorecard.</p>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <a class="btn btn-primary" href="./issue-1.html">Open Issue #1 &rarr;</a>
+        </div>
+      </div>
+      <div class="eco-pills">
+        <div class="eco-item">
+          <img src="../assets/logo-round-512.png" alt="AQI">
+          <div>
+            <strong>Aquarian Innovation (AQI)</strong>
+            <span>142 Holders &bull; 13.09M+ Burned &bull; Dedicated RPC Coming</span>
+          </div>
+        </div>
+        <div class="eco-item hb">
+          <img src="https://hexbond.org/hexbond-logo.jpg" alt="HexBond">
+          <div>
+            <strong>HexBond (HBE &amp; HBV)</strong>
+            <span>81 HBE &bull; 62 cxUSD &bull; 134.09M PLS HBV Sacrifice</span>
+          </div>
+        </div>
+        <div class="eco-item mf">
+          <img src="https://pmint.win/logo.png?v=20260603b" alt="pMINT">
+          <div>
+            <strong>minter.finance Ecosystem</strong>
+            <span>pMINT 1,266 &bull; CV 428 &bull; DC 124 &bull; pCOIN 123 &bull; MC 115</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="section-title">Official Ecosystem Quick Links</h2>
+    <div class="quick-grid">
+      <a class="quick-card" href="../">
+        <strong>AQI Home &amp; Live Tracker</strong>
+        <span>kryptoweezy.github.io/aqi/</span>
+      </a>
+      <a class="quick-card" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">
+        <strong>Aquarian Innovation Telegram</strong>
+        <span>t.me/AquarianInnovation</span>
+      </a>
+      <a class="quick-card" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener noreferrer">
+        <strong>@KryptoWeezy on X</strong>
+        <span>x.com/KryptoWeezy</span>
+      </a>
+      <a class="quick-card" href="https://pmint.win/?ref=2222C4" target="_blank" rel="noopener noreferrer">
+        <strong>pMINT Portal (Referral)</strong>
+        <span>pmint.win/?ref=2222C4</span>
+      </a>
+      <a class="quick-card" href="https://t.me/pmint_community/1" target="_blank" rel="noopener noreferrer">
+        <strong>pMINT Community Telegram</strong>
+        <span>t.me/pmint_community/1</span>
+      </a>
+    </div>
+
+    <section class="insider-box">
+      <h3>Paid Insider Tier Coming Soon ($2/mo or $24/yr)</h3>
+      <p>Every Monday &amp; Friday edition stays <strong>100% FREE</strong> right here on Aquarian Innovation. Our upcoming Insider Tier will add deeper on-chain wallet alerts, priority breaking news, and advanced PulseChain alpha across AQI, HexBond, and minter.finance.</p>
+    </section>
+
+    <footer>
+      Aquarian Innovation (AQI) &bull; PulseChain Information Hub &bull; Research, not financial advice.
+    </footer>
+  </div>
+</body>
+</html>
