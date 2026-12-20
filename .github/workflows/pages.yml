@@ -34,6 +34,25 @@ jobs:
           cp -a assets _site/assets
           cp -a newsletter _site/newsletter
 
+      - name: Restore binary assets stored as UTF-8 text
+        run: |
+          python3 - <<'PY'
+          import os
+          for dp, _, fns in os.walk('_site'):
+              for fn in fns:
+                  p = os.path.join(dp, fn)
+                  d = open(p, 'rb').read()
+                  if d[:2] == b'\xff\xd8' or d[:8] == b'\x89PNG\r\n\x1a\n':
+                      continue
+                  try:
+                      b = d.decode('utf-8').encode('latin-1')
+                  except Exception:
+                      continue
+                  if b[:2] == b'\xff\xd8' or b[:8] == b'\x89PNG\r\n\x1a\n':
+                      open(p, 'wb').write(b)
+                      print('restored', p, len(d), '->', len(b))
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
