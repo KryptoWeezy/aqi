@@ -528,3 +528,84 @@ blockquote p:last-child {
     scroll-behavior: auto;
   }
 }
+
+/* Aquarian Innovation Weekly signup */
+.newsletter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: center;
+}
+
+.newsletter-copy h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--cyan), #ffffff 45%, var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.newsletter-tagline {
+  margin: 12px 0 0;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.newsletter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 90, 223, 0.45);
+  background: linear-gradient(90deg, rgba(103, 243, 255, 0.1), rgba(255, 90, 223, 0.1));
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.newsletter-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.newsletter-frame {
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(103, 243, 255, 0.22);
+  box-shadow: 0 0 32px rgba(90, 220, 255, 0.1), 0 0 40px rgba(255, 70, 210, 0.08);
+}
+
+.newsletter-frame iframe {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.newsletter-fallback {
+  margin: 10px 4px 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .newsletter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-frame iframe {
+    height: 500px;
+  }
+}
