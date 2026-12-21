@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>.aqi Names · Aquarian Innovation</title>
+  <meta name="description" content="Register transferable .aqi names on PulseChain. 4+ character names burn 200,000 AQI per year and 3-character names burn 1,000,000 AQI per year.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040814">
+  <link rel="canonical" href="https://kryptoweezy.github.io/aqi/domains/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/logo-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/logo-round-256.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aquarian Innovation">
+  <meta property="og:title" content=".aqi Names · Aquarian Innovation">
+  <meta property="og:description" content="Claim a cosmic .aqi name on PulseChain. Burn AQI, mint an AQINS NFT, and resolve like ENS.">
+  <meta property="og:url" content="https://kryptoweezy.github.io/aqi/domains/">
+  <meta property="og:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="Aquarian Innovation Water Bearer banner">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@KryptoWeezy">
+  <meta name="twitter:title" content=".aqi Names · Aquarian Innovation">
+  <meta name="twitter:description" content="Claim a cosmic .aqi name on PulseChain. Burn AQI, mint an AQINS NFT, and resolve like ENS.">
+  <meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+  <meta name="twitter:image:alt" content="Aquarian Innovation Water Bearer banner">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img src="../assets/logo-round-256.png" alt="">
+        <span>AQI</span>
+      </a>
+      <nav class="nav" aria-label="Name service">
+        <a href="../">Home</a>
+        <a href="../newsletter/">Newsletter</a>
+        <a href="./deploy.html">Deploy</a>
+      </nav>
+    </header>
+
+    <section class="hero hero-banner">
+      <div class="hero-stage">
+        <img class="hero-art" src="./aqi-banner.jpg" alt="Aquarian Innovation Water Bearer pouring starlight across the cosmos" width="1200" height="400">
+        <div class="hero-overlay">
+          <p class="aqi-mark">.aqi</p>
+        </div>
+      </div>
+      <p class="hero-explain"><strong>.aqi</strong> replaces long <span class="mono">0x…</span> PulseChain addresses with one short cosmic name you can share, resolve, and own.</p>
+      <div class="hero-copy">
+        <p class="kicker">PulseChain · .aqi Name Service</p>
+        <h1>Claim your .aqi name</h1>
+        <p class="lead">Search a name, burn AQI, and mint a transferable AQINS NFT. Works with Internet Money Wallet, ZKX Wallet, and any PulseChain Web3 wallet.</p>
+        <div class="wallet-list" id="wallet-list"></div>
+        <div class="stats">
+          <div class="stat">
+            <span>Total AQI Burned</span>
+            <strong id="stat-burned">—</strong>
+          </div>
+          <div class="stat">
+            <span>Total .aqi Names</span>
+            <strong id="stat-names">—</strong>
+          </div>
+        </div>
+        <div class="btn-row hero-actions">
+          <button type="button" class="btn btn-solid" id="connect-btn">Connect Wallet</button>
+          <a class="btn btn-ghost" href="#search-title">Search a name</a>
+        </div>
+        <p class="wallet-line muted" id="wallet-line">Wallet not connected</p>
+        <p class="banner" id="contract-banner" hidden></p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="panel preview-panel" aria-labelledby="preview-title">
+      <p class="kicker">Live preview</p>
+      <h2 id="preview-title">Your glowing .aqi card</h2>
+      <p class="muted">Type any name and the NFT card updates in real time.</p>
+      <div class="preview-layout">
+        <div>
+          <div class="search-row">
+            <input id="search-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="yourname.aqi" maxlength="40">
+            <button type="button" class="btn btn-ghost" id="search-btn">Check</button>
+          </div>
+          <p class="status" id="search-status">Enter 3–32 characters: a–z, 0–9, and hyphens.</p>
+          <div class="result-box" id="search-result" hidden></div>
+        </div>
+        <article class="nft-card" id="nft-card">
+          <p class="nft-kicker">AQINS · PulseChain</p>
+          <div class="nft-orb" aria-hidden="true">AQI</div>
+          <h3 id="preview-name">yourname.aqi</h3>
+          <p class="nft-arrow" id="preview-resolve">yourname.aqi → 0x…</p>
+          <p class="muted" id="preview-expiry">Preview updates as you type</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="search-title">
+      <p class="kicker">Burn ladder</p>
+      <h2 id="search-title">Choose 1–5 years</h2>
+      <p class="ladder" id="burn-ladder">4+ character names: 1 yr = 200k AQI · 2 yrs = 400k · 3 yrs = 600k · 4 yrs = 800k · 5 yrs = 1M AQI. 3-character names burn 1M AQI per year. 100% burned to 0x0000…dEaD.</p>
+      <div class="year-row" id="year-row"></div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button type="button" class="btn btn-solid" id="register-btn" disabled>Burn &amp; Mint .aqi NFT</button>
+      </div>
+      <p class="status" id="tx-status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="mine-title">
+      <p class="kicker">Manage</p>
+      <h2 id="mine-title">My .aqi Names</h2>
+      <p class="muted">Connect a wallet to set a target address, primary reverse name, X / Telegram / avatar / URL records, and renew.</p>
+      <div id="my-names"></div>
+    </section>
+
+    <footer>
+      Aquarian Innovation · .aqi names on PulseChain · Research, not financial advice.
+    </footer>
+  </div>
+
+  <script>
+    window.CONTRACT_ADDRESS = "";
+  </script>
+  <script src="./artifact.js"></script>
+  <script src="./chain.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

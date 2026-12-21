@@ -33,6 +33,7 @@ jobs:
           cp .nojekyll _site/.nojekyll
           cp -a assets _site/assets
           cp -a newsletter _site/newsletter
+          cp -a domains _site/domains
 
       - name: Restore binary assets stored as UTF-8 text
         run: |

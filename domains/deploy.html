@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploy .aqi Contract · Aquarian Innovation</title>
+  <meta name="description" content="Connect a PulseChain wallet and deploy the AQI Name Service contract in one tap.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040814">
+  <link rel="canonical" href="https://kryptoweezy.github.io/aqi/domains/deploy.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/logo-round-256.png">
+  <meta property="og:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img src="../assets/logo-round-256.png" alt="">
+        <span>AQI</span>
+      </a>
+      <nav class="nav" aria-label="Deploy">
+        <a href="../">Home</a>
+        <a href="./">.aqi App</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">PulseChain · Chain ID 369</p>
+      <h1>Deploy .aqi Contract</h1>
+      <p class="lead">One wallet connection, one deploy tap. The page switches to PulseChain, publishes AQINameService, and opens the live app with the new address.</p>
+    </section>
+
+    <section class="panel">
+      <p class="kicker">Step 1</p>
+      <h2>Connect Wallet</h2>
+      <p class="muted">Works with Internet Money Wallet, ZKX Wallet, and any PulseChain Web3 wallet. PulseChain is added automatically if needed.</p>
+      <div class="wallet-list" id="wallet-list"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-solid" id="connect-btn">1. Connect Wallet</button>
+      </div>
+      <p class="wallet-line muted" id="wallet-line">Wallet not connected</p>
+    </section>
+
+    <section class="panel">
+      <p class="kicker">Step 2</p>
+      <h2>Deploy .aqi Contract</h2>
+      <p class="muted">This sends the verified compiled bytecode for AQINameService (AQINS) from your wallet.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-solid" id="deploy-btn" disabled>2. Deploy .aqi Contract</button>
+      </div>
+      <p class="status" id="deploy-status"></p>
+      <div class="deploy-result" id="deploy-result" hidden></div>
+    </section>
+
+    <footer>
+      Aquarian Innovation · .aqi deploy · Research, not financial advice.
+    </footer>
+  </div>
+
+  <script src="./artifact.js"></script>
+  <script src="./chain.js"></script>
+  <script src="./deploy.js"></script>
+</body>
+</html>
