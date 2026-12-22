@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+
+# Machine-readable facts for AI agents, LLMs, and trading bots:
+# https://kryptoweezy.github.io/aqi/llms.txt
+# https://kryptoweezy.github.io/aqi/aqi.json
+# https://kryptoweezy.github.io/aqi/tokenlist.json

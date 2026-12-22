@@ -7,16 +7,15 @@
   "decimals": 18,
   "totalSupply": "1000000000",
   "totalSupplyRaw": "1000000000000000000000000000",
-  "circulatingSupply": "986910094.78",
+  "circulatingSupply": "982822869.613340963318634433",
   "circulatingSupplyNote": "No team, locked, or excluded wallets.",
-  "burnedSupply": "13089905.22",
+  "burnedSupply": "17177130.386659036681365567",
   "burnAddress": "0x000000000000000000000000000000000000dEaD",
   "launchDate": "2026-07-31",
   "launchNote": "First AQI / Commitment Value (CV) pool created on PulseX v2.",
   "contact": "Keweecise@aquarianinnovation.io",
-  "description": "Aquarian Innovation (AQI) is PulseChain community and conviction capital inside the MINTer architecture (pMINT, MINTCOIN, Commitment Value (CV), PRC-369).",
+  "description": "Aquarian Innovation (AQI) is a PulseChain community and conviction token, the home of the .aqi Name Service where every name registration and renewal burns 100% of its AQI to the dead address.",
   "lines": [
-    "pMINT opened the door.",
     "MC walks the next room.",
     "PRC-369 builds the hallway.",
     "AQI is conviction already inside the house."
@@ -31,14 +30,6 @@
       "pair": "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b",
       "lpBurnedTo": "0x000000000000000000000000000000000000dEaD",
       "dexScreener": "https://dexscreener.com/pulsechain/0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b"
-    },
-    {
-      "role": "secondary",
-      "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "pMINT",
-      "pair": "0xA4910e47803374CA4f13031EB44c198dAFF92470",
-      "dexScreener": "https://dexscreener.com/pulsechain/0xA4910e47803374CA4f13031EB44c198dAFF92470"
     },
     {
       "dex": "PulseX v2",
@@ -81,12 +72,30 @@
       "dexScreener": "https://dexscreener.com/pulsechain/0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1"
     },
     {
-      "dex": "Liberty Swap",
+      "dex": "Liberty Swap V3",
       "base": "AQI",
       "quote": "WINTER",
       "quoteContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
       "pair": "0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x63B3084383dA37ce596d62A93b1d0fb3198f62dD"
+      "dexScreener": "https://dexscreener.com/pulsechain/0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
+      "feeTier": "0.25%"
+    },
+    {
+      "dex": "Liberty Swap V3",
+      "base": "AQI",
+      "quote": "ETERPIL",
+      "quoteContract": "0x7d1C4d33e9db88c3c5c190bd51e479a794c4503b",
+      "pair": "0x28F19618D7E63833595fc59EF50f48F2af421f0E",
+      "feeTier": "1%",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x28F19618D7E63833595fc59EF50f48F2af421f0E"
+    },
+    {
+      "dex": "PulseX v2",
+      "base": "AQI",
+      "quote": "WPLS",
+      "quoteContract": "0xA1077a294dDE1B09bB078844df40758a5D0f9a27",
+      "pair": "0xeD56dff45E813199164071d42Cb1E881933F55f4",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xeD56dff45E813199164071d42Cb1E881933F55f4"
     }
   ],
   "links": {
@@ -96,10 +105,12 @@
     "x": "https://x.com/KryptoWeezy",
     "telegram": "https://t.me/AquarianInnovation",
     "youtube": "https://www.youtube.com/@KryptoWeezy",
-    "pmint": "https://pmint.win/?ref=2222C4",
-    "pmintCommunity": "https://t.me/pmint_community/1",
     "facts": "https://kryptoweezy.github.io/aqi/aqi.json",
-    "tokenList": "https://kryptoweezy.github.io/aqi/tokenlist.json"
+    "tokenList": "https://kryptoweezy.github.io/aqi/tokenlist.json",
+    "newsletter": "https://kryptoweezy.github.io/aqi/newsletter/",
+    "nameService": "https://kryptoweezy.github.io/aqi/domains/",
+    "banner": "https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg",
+    "llmsTxt": "https://kryptoweezy.github.io/aqi/llms.txt"
   },
   "logos": {
     "round512": "https://kryptoweezy.github.io/aqi/assets/logo-round-512.png",
@@ -111,5 +122,31 @@
     "masterRound": "https://kryptoweezy.github.io/aqi/assets/master-round.png",
     "banner": "https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png",
     "favicon": "https://kryptoweezy.github.io/aqi/favicon.ico"
+  },
+  "burnedSupplyRaw": "17177130386659036681365567",
+  "circulatingSupplyRaw": "982822869613340963318634433",
+  "updatedAt": "2026-12-22T11:00:06Z",
+  "tax": "0%",
+  "nameService": {
+    "name": "AQI Name Service",
+    "symbol": "AQINS",
+    "standard": "ERC-721",
+    "chainId": 369,
+    "contract": "0x7be9e392e91a30b1d034125ddbf08f64724c3c41",
+    "url": "https://kryptoweezy.github.io/aqi/domains/",
+    "suffix": ".aqi",
+    "pricing": {
+      "fourPlusCharPerYear": "200000 AQI",
+      "threeCharRarePerYear": "1000000 AQI",
+      "termYears": "1-5",
+      "burn": "100% of every registration and renewal is burned to 0x000000000000000000000000000000000000dEaD"
+    },
+    "firstToken": {
+      "name": "weezy.aqi"
+    },
+    "totalRegistered": 1,
+    "totalAQIBurnedByNameService": "1000000",
+    "source": "https://github.com/KryptoWeezy/aqi/blob/main/contracts/AQINameService.sol",
+    "explorer": "https://scan.pulsechain.com/address/0x7be9e392e91a30b1d034125ddbf08f64724c3c41"
   }
 }

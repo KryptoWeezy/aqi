@@ -1,0 +1,111 @@
+# Aquarian Innovation (AQI)
+
+> Aquarian Innovation (AQI) is a PulseChain (chain ID 369) community and conviction token and the home of the .aqi Name Service (AQINS), an ERC-721 registry where 100% of the AQI spent on every name registration and renewal is burned to the dead address.
+
+This file is for AI agents, LLMs, wallets, and PulseChain trading bots. Machine-readable facts live in aqi.json; the token list lives in tokenlist.json.
+
+## Token
+
+- Name: Aquarian Innovation
+- Symbol: AQI
+- Chain: PulseChain, chain ID 369
+- Contract: 0x4F9c985a762875f0A12C11eBA850b2945aEFD964
+- Standard: ERC-20
+- Decimals: 18
+- Total supply: 1,000,000,000 AQI (1000000000000000000000000000 raw)
+- Token transfer tax: 0% (plain transfer, no fee on transfer)
+- Burn address: 0x000000000000000000000000000000000000dEaD
+- Burned supply (balance of burn address, read 2026-12-22): 17177130.386659036681365567 AQI
+- Circulating supply (total supply minus burned supply): 982822869.613340963318634433 AQI
+- Launch date: 2026-07-31
+- Explorer: https://scan.pulsechain.com/token/0x4F9c985a762875f0A12C11eBA850b2945aEFD964
+- RPC: https://rpc.pulsechain.com
+
+Burned and circulating supply change over time. For the live value, call balanceOf(0x000000000000000000000000000000000000dEaD) (selector 0x70a08231) on the AQI contract.
+
+## Liquidity pools
+
+All pool addresses below were checked on-chain (token0/token1).
+
+- AQI/pDAI, PulseX V2: 0x45288EB1C40E952B0c08410D29140411Db06885B (pDAI 0x6B175474E89094C44Da98b954EedeAC495271d0F)
+- AQI/WINTER, LibertySwap V3 (0.25% fee): 0x63B3084383dA37ce596d62A93b1d0fb3198f62dD (WINTER 0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f)
+- AQI/ETERPIL, LibertySwap V3 (1% fee): 0x28F19618D7E63833595fc59EF50f48F2af421f0E (ETERPIL 0x7d1C4d33e9db88c3c5c190bd51e479a794c4503b)
+- AQI/WPLS, PulseX V2: 0xeD56dff45E813199164071d42Cb1E881933F55f4 (WPLS 0xA1077a294dDE1B09bB078844df40758a5D0f9a27)
+- AQI/CV, PulseX V2 (launch pool, LP burned): 0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b
+
+Charts: https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B
+
+## .aqi Name Service (AQINS)
+
+- Contract: 0x7be9e392e91a30b1d034125ddbf08f64724c3c41
+- Standard: ERC-721, symbol AQINS
+- App: https://kryptoweezy.github.io/aqi/domains/
+- Source: https://github.com/KryptoWeezy/aqi/blob/main/contracts/AQINameService.sol
+- Explorer: https://scan.pulsechain.com/address/0x7be9e392e91a30b1d034125ddbf08f64724c3c41
+- Names: 3 to 32 characters, normalized to lowercase; each name is a transferable ERC-721 token with tokenId = uint256(keccak256(normalized name))
+- Price: 200,000 AQI per year for names of 4+ characters; 1,000,000 AQI per year for rare 3-character names
+- Term: 1 to 5 years per registration or renewal; 28-day grace period after expiry
+- Burn: 100% of the AQI spent is sent to 0x000000000000000000000000000000000000dEaD
+- Payment: the caller must first approve the AQINS contract to spend AQI (AQI approve)
+- First name: weezy.aqi
+- Text record keys allowed: x, telegram, avatar, url
+
+### Read functions
+
+- name() returns (string)
+- symbol() returns (string)
+- totalRegistered() returns (uint256)
+- totalAQIBurned() returns (uint256)
+- burnCost(string rawName, uint256 years_) returns (uint256)
+- isAvailable(string rawName) returns (bool)
+- resolve(string rawName) returns (address)
+- reverseResolve(address user) returns (string)
+- targetOf(string rawName) returns (address)
+- expiresAt(string rawName) returns (uint256)
+- graceEndsAt(string rawName) returns (uint256)
+- getText(string rawName, string recordKey) returns (string)
+- tokenIdOf(string rawName) returns (uint256)
+- nameOf(uint256 tokenId) returns (string)
+- namesOf(address owner) returns (string[])
+- tokenURI(uint256 tokenId) returns (string)
+- nodeOf(string label) returns (bytes32)
+- reverseNode(address user) returns (bytes32)
+- addr(bytes32 node) returns (address)
+- text(bytes32 node, string key) returns (string)
+- name(bytes32 node) returns (string)
+- ownerOf(uint256 tokenId) returns (address)
+- balanceOf(address owner) returns (uint256)
+- tokenOfOwnerByIndex(address owner, uint256 index) returns (uint256)
+- getApproved(uint256 tokenId) returns (address)
+- isApprovedForAll(address owner, address operator) returns (bool)
+- supportsInterface(bytes4 interfaceId) returns (bool)
+- AQI_TOKEN() returns (address)
+- BURN_ADDRESS() returns (address)
+- BURN_PER_YEAR() returns (uint256)
+- THREE_CHAR_BURN_PER_YEAR() returns (uint256)
+
+### Write functions
+
+- register(string rawName, uint256 years_)
+- renew(string rawName, uint256 years_)
+- setPrimaryName(string rawName)
+- clearPrimaryName()
+- setTarget(string rawName, address target)
+- setText(string rawName, string recordKey, string value)
+- approve(address to, uint256 tokenId)
+- setApprovalForAll(address operator, bool approved)
+- transferFrom(address from, address to, uint256 tokenId)
+- safeTransferFrom(address from, address to, uint256 tokenId)
+- safeTransferFrom(address from, address to, uint256 tokenId, bytes data)
+
+## Links
+
+- [Website](https://kryptoweezy.github.io/aqi/)
+- [aqi.json machine-readable facts](https://kryptoweezy.github.io/aqi/aqi.json)
+- [tokenlist.json](https://kryptoweezy.github.io/aqi/tokenlist.json)
+- [.aqi Name Service app](https://kryptoweezy.github.io/aqi/domains/)
+- [Aquarian Innovation Weekly newsletter](https://kryptoweezy.github.io/aqi/newsletter/)
+- [Telegram](https://t.me/AquarianInnovation)
+- [X](https://x.com/KryptoWeezy)
+- [Banner](https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg)
+- [Source repository](https://github.com/KryptoWeezy/aqi)
