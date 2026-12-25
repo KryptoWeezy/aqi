@@ -29,7 +29,7 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site
-          cp index.html styles.css site.js aqi.json tokenlist.json robots.txt llms.txt favicon.ico _site/
+          cp index.html styles.css site.js cosmic.js motion.js aqi.json tokenlist.json robots.txt llms.txt favicon.ico _site/
           cp .nojekyll _site/.nojekyll
           cp -a assets _site/assets
           cp -a newsletter _site/newsletter
