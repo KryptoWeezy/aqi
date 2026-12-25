@@ -26,6 +26,16 @@ html, body {
   background-color: var(--bg);
 }
 
+#cosmic-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
 body {
   background-image:
     radial-gradient(1.5px 1.5px at 10% 16%, rgba(255,255,255,0.7) 50%, transparent 100%),
@@ -42,6 +52,8 @@ a { color: var(--cyan); text-decoration: none; }
 a:hover { color: #fff; }
 
 .wrap {
+  position: relative;
+  z-index: 1;
   width: min(980px, calc(100% - 24px));
   margin: 0 auto;
   padding: 16px 0 56px;
@@ -325,6 +337,12 @@ input, select {
 
 .btn-ghost { background: rgba(0, 229, 255, 0.08); }
 
+.btn.is-hot,
+.wallet-choice.is-hot,
+.nft-card.is-hot {
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.38), 0 0 28px rgba(255, 46, 151, 0.18);
+}
+
 .year-row { margin-top: 14px; }
 
 .year {
@@ -462,4 +480,5 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
+  .btn, .wallet-choice, .nft-card { transform: none !important; }
 }
