@@ -295,6 +295,71 @@
     }
     .quick-card strong { color: #FFFFFF; font-size: 0.98rem; }
     .quick-card span { color: var(--muted); font-size: 0.84rem; word-break: break-word; }
+    .vault-spot {
+      position: relative;
+      overflow: hidden;
+      margin-top: 6px;
+      padding: 28px 26px 26px;
+      border-radius: 22px;
+      background:
+        radial-gradient(520px 240px at 100% 0%, rgba(255, 209, 102, 0.16), transparent 62%),
+        radial-gradient(480px 260px at 0% 100%, rgba(0, 229, 255, 0.16), transparent 64%),
+        linear-gradient(135deg, rgba(10, 22, 64, 0.96) 0%, rgba(30, 12, 62, 0.96) 55%, rgba(12, 18, 48, 0.96) 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.62);
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.16), 0 0 46px rgba(0, 229, 255, 0.16), 0 0 40px rgba(255, 46, 151, 0.12);
+    }
+    .vault-spot::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00E5FF 0%, #FFD166 50%, #FF2E97 100%);
+    }
+    .vault-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .vault-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .vault-badge.gold { background: rgba(255, 209, 102, 0.16); border: 1px solid rgba(255, 209, 102, 0.65); color: #FFE3A1; }
+    .vault-badge.cyan { background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.55); color: var(--cyan); }
+    .vault-badge.pink { background: rgba(255, 46, 151, 0.16); border: 1px solid rgba(255, 46, 151, 0.6); color: #FF8AD0; }
+    .vault-spot h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      line-height: 1.18;
+      background: linear-gradient(95deg, #FFD166 0%, #FFFFFF 48%, #00E5FF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .vault-spot p { margin: 0 0 16px; color: #D6E6FF; font-size: 1rem; max-width: 78ch; }
+    .vault-spot p strong { color: #FFFFFF; }
+    .vault-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .vault-fact {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(5, 8, 22, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+    }
+    .vault-fact strong { display: block; color: #FFD166; font-size: 1.02rem; }
+    .vault-fact span { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .vault-contract {
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      color: #8FB4E6;
+      word-break: break-all;
+    }
+    .vault-contract a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .insider-box {
       margin-top: 28px;
       padding: 22px 24px;
@@ -315,6 +380,7 @@
       .topbar { border-radius: 18px; }
       .hero-body { padding: 22px 18px 26px; }
       .issue-card { grid-template-columns: 1fr; padding: 20px 18px; }
+      .vault-spot { padding: 22px 18px 20px; }
       .btn { width: 100%; }
     }
   </style>
@@ -329,6 +395,7 @@
       <nav class="nav" aria-label="Hub navigation">
         <a href="../">AQI Home</a>
         <a href="./issue-3.html">Issue #3</a>
+        <a href="../vault/">LP Vault</a>
         <a href="./issue-2.html">Issue #2</a>
         <a href="./issue-1.html">Issue #1</a>
         <a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -384,6 +451,29 @@
           </div>
         </div>
       </div>
+    </article>
+
+    <h2 class="section-title">Ecosystem Spotlight &bull; Permanent .aqi LP Vault</h2>
+    <article class="vault-spot" id="lp-vault">
+      <div class="vault-badges">
+        <span class="vault-badge gold">Live &amp; Verified on PulseChain</span>
+        <span class="vault-badge cyan">Permanent &bull; Add-Only</span>
+        <span class="vault-badge pink">100% of Fees to .aqi Holders</span>
+      </div>
+      <h2>Permanent .aqi Multi-LP Fee Vault</h2>
+      <p>A permanent, add-only V3 liquidity vault that locks verified AQI LP pairs <strong>forever</strong> and streams <strong>100% of trading fees</strong> to <strong>.aqi domain holders</strong>. Anyone can donate an approved AQI V3 LP or top up a locked position &mdash; and once it is in the vault, the liquidity stays locked permanently, with no withdraw path.</p>
+      <div class="vault-facts">
+        <div class="vault-fact"><strong>Locked Forever</strong><span>Add-only V3 LP vault &mdash; principal never leaves</span></div>
+        <div class="vault-fact"><strong>100% of Fees</strong><span>Streamed strictly to .aqi domain NFT holders</span></div>
+        <div class="vault-fact"><strong>Verified Pairs Only</strong><span>AQI paired with verified PulseChain tokens</span></div>
+        <div class="vault-fact"><strong>Phone App Ready</strong><span>Save the Vault to your Home Screen</span></div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a class="btn btn-primary" href="https://kryptoweezy.github.io/aqi/vault/">Open the LP Vault App &rarr;</a>
+        <a class="btn btn-secondary" href="./issue-3.html#lp-vault">How the Vault Works</a>
+        <a class="btn btn-outline" href="../domains/">Claim a .aqi Domain</a>
+      </div>
+      <p class="vault-contract">Verified contract: <a href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener noreferrer">0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</a></p>
     </article>
 
     <h2 class="section-title">Live On-Chain Scorecard &mdash; Every Token, Same Stats</h2>
@@ -515,6 +605,10 @@
       <a class="quick-card" href="https://hexbond.org" target="_blank" rel="noopener noreferrer">
         <strong>HexBond Official Site</strong>
         <span>hexbond.org</span>
+      </a>
+      <a class="quick-card" href="../vault/">
+        <strong>Permanent .aqi LP Vault</strong>
+        <span>kryptoweezy.github.io/aqi/vault/</span>
       </a>
     </div>
 

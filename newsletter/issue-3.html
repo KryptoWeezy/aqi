@@ -218,6 +218,68 @@
     color: #E6F0FF;
     border: 1px solid rgba(148,163,184,0.35);
   }
+  .vault-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(420px 200px at 100% 0%, rgba(251,191,36,0.18), transparent 62%),
+      radial-gradient(380px 220px at 0% 100%, rgba(56,189,248,0.16), transparent 64%),
+      linear-gradient(135deg, rgba(14,34,74,0.95), rgba(36,16,72,0.92));
+    border: 1px solid rgba(251,191,36,0.5);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    margin: 4px 0 16px;
+    box-shadow: 0 0 30px rgba(251,191,36,0.12), 0 0 34px rgba(56,189,248,0.12);
+  }
+  .vault-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38BDF8 0%, #FBBF24 50%, #F472B6 100%);
+  }
+  .vault-hero p:last-child { margin-bottom: 0; }
+  .vault-steps { display: grid; gap: 12px; margin: 6px 0 16px; }
+  .vault-step {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    background: rgba(12,20,48,0.82);
+    border: 1px solid rgba(148,163,184,0.2);
+    border-left: 3px solid #38BDF8;
+    border-radius: 14px;
+    padding: 14px 15px;
+  }
+  .vault-step:nth-child(2) { border-left-color: #C084FC; }
+  .vault-step:nth-child(3) { border-left-color: #FBBF24; }
+  .vault-step:nth-child(4) { border-left-color: #34D399; }
+  .vault-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 17px;
+    color: #041024;
+    background: linear-gradient(135deg, #38BDF8, #FBBF24);
+    box-shadow: 0 0 16px rgba(56,189,248,0.45);
+  }
+  .vault-step h3 { margin: 2px 0 6px; font-size: 15.5px; color: #FFFFFF; }
+  .vault-step p { margin: 0; font-size: 14px; }
+  .vault-links { list-style: none; padding: 0; margin: 0; }
+  .vault-links li {
+    margin: 0 0 8px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(6,11,28,0.75);
+    border: 1px solid rgba(148,163,184,0.16);
+    word-break: break-word;
+  }
+  .vault-links li strong { color: #FFFFFF; }
+  .vault-links code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #7DD3FC; }
   .footer {
     padding: 18px 26px 24px;
     background: rgba(5,9,24,0.95);
@@ -236,6 +298,7 @@
       <div class="nav">
         <a href="https://kryptoweezy.github.io/aqi/">AQI Home</a>
         <a href="https://kryptoweezy.github.io/aqi/domains/">.aqi Domains</a>
+        <a href="https://kryptoweezy.github.io/aqi/vault/">LP Vault</a>
         <a href="https://kryptoweezy.github.io/aqi/newsletter/">All Issues</a>
         <a href="https://t.me/AquarianInnovation">Telegram</a>
         <a href="https://x.com/KryptoWeezy">@KryptoWeezy</a>
@@ -385,6 +448,68 @@
       <div class="x-card">
         <div class="x-meta">@KryptoWeezy &bull; Dec 25, 2026 &bull; <a href="https://x.com/KryptoWeezy/status/2136336794077556939">View Post &rarr;</a></div>
         <p class="x-quote">&ldquo;I just enhanced $AQI on @EKG369, the PulseChain DEX screener. CA: 0x4f9c985a762875f0a12c11eba850b2945aefd964&rdquo;</p>
+      </div>
+    </div>
+
+    <!-- SPOTLIGHT: PERMANENT .aqi MULTI-LP FEE VAULT -->
+    <div class="sec" id="lp-vault">
+      <div class="sec-kicker k-gold">Ecosystem Spotlight &bull; Aquarian Innovation (AQI)</div>
+      <h2>Permanent .aqi Multi-LP Fee Vault</h2>
+      <div class="badge-row">
+        <span class="badge b-gold">Live &amp; Verified on PulseChain</span>
+        <span class="badge b-cyan">Permanent &bull; Add-Only V3</span>
+        <span class="badge b-violet">100% of Fees to .aqi Holders</span>
+      </div>
+
+      <div class="vault-hero">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#FDE68A;text-transform:uppercase;margin-bottom:6px;">What It Is</div>
+        <p>The <strong>Permanent .aqi Multi-LP Fee Vault</strong> is a permanent, add-only V3 liquidity fee vault, live and verified on PulseChain (<a href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95"><code>0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</code></a>). It locks approved AQI V3 LP positions <strong>forever</strong> and streams <strong>100% of trading fees strictly to .aqi domain NFT holders</strong> &mdash; with zero withdraw, transfer, or rescue functions.</p>
+      </div>
+
+      <h3>How It Works</h3>
+      <div class="vault-steps">
+        <div class="vault-step">
+          <div class="vault-num" aria-hidden="true">1</div>
+          <div>
+            <h3>Verified Pairs Only (No Meme Coins)</h3>
+            <p>Only AQI paired with verified PulseChain tokens is allowed &mdash; Richard Heart core coins (<strong>WPLS</strong>, <strong>PLSX</strong>, <strong>INC</strong>, <strong>pHEX</strong>, <strong>pDAI</strong>, <strong>ProveX</strong>), PulseChain Peacock (<strong>PCOCK</strong>), and verified <strong>minter.finance</strong> ecosystem tokens (<strong>CV</strong>, <strong>FUSEr</strong>, <strong>DAICOIN</strong>, <strong>MINTCOIN</strong>, <strong>pCOIN</strong>, <strong>MINTER</strong>) on <strong>LibertySwap V3</strong> and <strong>9mm V3</strong>.</p>
+          </div>
+        </div>
+        <div class="vault-step">
+          <div class="vault-num" aria-hidden="true">2</div>
+          <div>
+            <h3>Permissionless LP Donations &amp; Top-Ups</h3>
+            <p>Anyone can donate an approved AQI V3 LP NFT or add liquidity directly into an already-locked vault position. Once deposited, the LP principal is locked permanently &mdash; nobody, not even the deployer, can ever withdraw it.</p>
+          </div>
+        </div>
+        <div class="vault-step">
+          <div class="vault-num" aria-hidden="true">3</div>
+          <div>
+            <h3>100% of Fees Stream to .aqi Holders</h3>
+            <p>Swaps across every locked AQI pool generate trading fees inside the vault. Anyone can trigger a harvest, and 100% of collected fees distribute strictly to <a href="https://kryptoweezy.github.io/aqi/domains/">.aqi domain holders</a>, who can claim anytime from the Vault app. Expired .aqi domains keep earning until someone re-registers them, creating a built-in incentive to keep .aqi names active.</p>
+          </div>
+        </div>
+        <div class="vault-step">
+          <div class="vault-num" aria-hidden="true">4</div>
+          <div>
+            <h3>Save as a Phone App (PWA)</h3>
+            <p>Visit <a href="https://kryptoweezy.github.io/aqi/vault/">kryptoweezy.github.io/aqi/vault/</a> to inspect locked pools, donate or top up LP, harvest, and claim fees &mdash; and add it directly to your phone's Home Screen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-gold">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#FDE68A;text-transform:uppercase;margin-bottom:8px;">Links &amp; Verified Contract</div>
+        <ul class="vault-links">
+          <li><strong>Open Vault App:</strong> <a href="https://kryptoweezy.github.io/aqi/vault/">https://kryptoweezy.github.io/aqi/vault/</a></li>
+          <li><strong>Verified Contract on PulseScan:</strong> <a href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95"><code>0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</code></a></li>
+          <li><strong>Claim a .aqi Domain:</strong> <a href="https://kryptoweezy.github.io/aqi/domains/">https://kryptoweezy.github.io/aqi/domains/</a></li>
+          <li><strong>Community Telegram:</strong> <a href="https://t.me/AquarianInnovation">https://t.me/AquarianInnovation</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://kryptoweezy.github.io/aqi/vault/">Open the LP Vault App &rarr;</a>
+          <a class="btn btn-outline" href="https://kryptoweezy.github.io/aqi/domains/">Claim a .aqi Domain</a>
+        </div>
       </div>
     </div>
 
