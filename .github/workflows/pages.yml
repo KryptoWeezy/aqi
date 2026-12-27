@@ -34,6 +34,7 @@ jobs:
           cp -a assets _site/assets
           cp -a newsletter _site/newsletter
           cp -a domains _site/domains
+          if [ -d vault ]; then cp -a vault _site/vault; fi
 
       - name: Restore binary assets stored as UTF-8 text
         run: |
