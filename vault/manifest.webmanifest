@@ -1,0 +1,32 @@
+{
+  "name": "AQI Permanent LP Vault",
+  "short_name": "AQI Vault",
+  "description": "Permanent multi-LP fee vault for .aqi domain holders on PulseChain.",
+  "id": "/aqi/vault/",
+  "start_url": "/aqi/vault/",
+  "scope": "/aqi/vault/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    {
+      "src": "../assets/logo-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
