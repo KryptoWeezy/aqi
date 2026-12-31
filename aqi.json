@@ -7,9 +7,9 @@
   "decimals": 18,
   "totalSupply": "1000000000",
   "totalSupplyRaw": "1000000000000000000000000000",
-  "circulatingSupply": "982822869.613340963318634433",
-  "circulatingSupplyNote": "No team, locked, or excluded wallets.",
-  "burnedSupply": "17177130.386659036681365567",
+  "circulatingSupply": "809389334.848575092044179870",
+  "circulatingSupplyNote": "AQI liquid in wallets or in liquidity pools where it can be bought now. Excludes AQI burned to 0x000000000000000000000000000000000000dEaD, AQI permanently locked in the LP Vault (counted as burned), and AQI held in non-pool contracts.",
+  "burnedSupply": "27191709.557711836945097351",
   "burnAddress": "0x000000000000000000000000000000000000dEaD",
   "launchDate": "2026-07-31",
   "launchNote": "First AQI / Commitment Value (CV) pool created on PulseX v2.",
@@ -22,86 +22,327 @@
   ],
   "pairs": [
     {
-      "role": "primary",
       "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "Commitment Value (CV)",
-      "quoteContract": "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa",
+      "version": "V2",
+      "pairName": "AQI / CV",
       "pair": "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b",
-      "lpBurnedTo": "0x000000000000000000000000000000000000dEaD",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b"
+      "quoteContract": "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa",
+      "liquidityUsd": "1817.80",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b",
+      "aqiInPool": "145299053.10572024"
     },
     {
       "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "pDAI",
-      "quoteContract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
-      "pair": "0x45288EB1C40E952B0c08410D29140411Db06885B",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B"
+      "version": "V2",
+      "pairName": "AQI / pMINT",
+      "pair": "0xA4910e47803374CA4f13031EB44c198dAFF92470",
+      "quoteContract": "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422",
+      "liquidityUsd": "1167.86",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xA4910e47803374CA4f13031EB44c198dAFF92470",
+      "aqiInPool": "85224630.59577835"
     },
     {
       "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "CLOVER",
-      "quoteContract": "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d",
+      "version": "V2",
+      "pairName": "AQI / CLOVER",
       "pair": "0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995"
+      "quoteContract": "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d",
+      "liquidityUsd": "920.22",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995",
+      "aqiInPool": "67945323.77328121"
     },
     {
-      "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "eHEX",
-      "quoteContract": "0x57fde0a71132198BBeC939B98976993d8D89D225",
-      "pair": "0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433"
-    },
-    {
-      "dex": "PulseX v2",
-      "base": "DAICOIN (DC)",
-      "baseContract": "0x4eeb84fa06ee587B77359F322C449fE5198F8ADB",
-      "quote": "AQI",
-      "pair": "0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c",
-      "dexScreener": "https://dexscreener.com/pulsechain/0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c"
-    },
-    {
-      "dex": "PulseX v2",
-      "base": "Meridian",
-      "baseContract": "0x0b93aCF53c3A9Da6e4A1EEB2b4234Fb246f4131a",
-      "quote": "AQI",
-      "pair": "0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1"
-    },
-    {
-      "dex": "Liberty Swap V3",
-      "base": "AQI",
-      "quote": "WINTER",
-      "quoteContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
-      "pair": "0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
-      "feeTier": "0.25%"
-    },
-    {
-      "dex": "Liberty Swap V3",
-      "base": "AQI",
-      "quote": "ETERPIL",
-      "quoteContract": "0x7d1C4d33e9db88c3c5c190bd51e479a794c4503b",
-      "pair": "0x28F19618D7E63833595fc59EF50f48F2af421f0E",
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / pDAI",
+      "pair": "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67",
+      "quoteContract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "liquidityUsd": "625.94",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67",
       "feeTier": "1%",
-      "dexScreener": "https://dexscreener.com/pulsechain/0x28F19618D7E63833595fc59EF50f48F2af421f0E"
+      "aqiLpVaultPosition": "6077",
+      "lockedForever": true,
+      "aqiInPool": "51623726.71416350"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / ETERPIL",
+      "pair": "0x28F19618D7E63833595fc59EF50f48F2af421f0E",
+      "quoteContract": "0x7d1C4D33E9db88c3C5C190BD51E479a794C4503B",
+      "liquidityUsd": "569.77",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x28F19618D7E63833595fc59EF50f48F2af421f0E",
+      "feeTier": "1%",
+      "aqiInPool": "42364474.94946387"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / CV",
+      "pair": "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1",
+      "quoteContract": "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa",
+      "liquidityUsd": "311.28",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6137",
+      "lockedForever": true,
+      "aqiInPool": "24910786.81684805"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / WINTER",
+      "pair": "0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
+      "quoteContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
+      "liquidityUsd": "239.29",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
+      "feeTier": "0.25%",
+      "aqiInPool": "19355817.65787573"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / CLOVER",
+      "pair": "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3",
+      "quoteContract": "0xAAca7cAEbab5a3593D83B1f461D7f4F4f2795D9d",
+      "liquidityUsd": "123.10",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3",
+      "feeTier": "1%",
+      "aqiInPool": "10296808.20214066"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / PLSX",
+      "pair": "0x688fDeD4E33912E433137c12BF7b4D780f128B1d",
+      "quoteContract": "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab",
+      "liquidityUsd": "45.72",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x688fDeD4E33912E433137c12BF7b4D780f128B1d",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6139",
+      "lockedForever": true,
+      "aqiInPool": "3692925.58930381"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / pMINT",
+      "pair": "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31",
+      "quoteContract": "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422",
+      "liquidityUsd": "45.43",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6136",
+      "lockedForever": true,
+      "aqiInPool": "3628567.55614401"
     },
     {
       "dex": "PulseX v2",
-      "base": "AQI",
-      "quote": "WPLS",
+      "version": "V2",
+      "pairName": "AQI / pDAI",
+      "pair": "0x45288EB1C40E952B0c08410D29140411Db06885B",
+      "quoteContract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "liquidityUsd": "32.09",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B",
+      "aqiInPool": "2600346.91035969"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / PRVX",
+      "pair": "0xc5222bA04EF34152491DdacCF606860554510EA8",
+      "quoteContract": "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11",
+      "liquidityUsd": "27.73",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xc5222bA04EF34152491DdacCF606860554510EA8",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6140",
+      "lockedForever": true,
+      "aqiInPool": "2195214.54277373"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / ETERPIL",
+      "pair": "0xB157A4a769bF47C32993f0085F15E6810Ed6bEDc",
+      "quoteContract": "0x7d1C4D33E9db88c3C5C190BD51E479a794C4503B",
+      "liquidityUsd": "22.89",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xB157A4a769bF47C32993f0085F15E6810Ed6bEDc",
+      "aqiInPool": "1336236.07989688"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / HEX",
+      "pair": "0x859959d9Eda8588DbC57Aa235B93675FC396cB31",
+      "quoteContract": "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39",
+      "liquidityUsd": "18.27",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x859959d9Eda8588DbC57Aa235B93675FC396cB31",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6142",
+      "lockedForever": true,
+      "aqiInPool": "1421132.39879799"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / PCOCK",
+      "pair": "0x16A517b95A91f43a5dc6eD23D061983A27B15550",
+      "quoteContract": "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F",
+      "liquidityUsd": "16.51",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x16A517b95A91f43a5dc6eD23D061983A27B15550",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6143",
+      "lockedForever": true,
+      "aqiInPool": "1358769.75225942"
+    },
+    {
+      "dex": "LibertySwap V3",
+      "version": "V3",
+      "pairName": "AQI / WPLS",
+      "pair": "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8",
       "quoteContract": "0xA1077a294dDE1B09bB078844df40758a5D0f9a27",
+      "liquidityUsd": "8.76",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8",
+      "feeTier": "1%",
+      "aqiLpVaultPosition": "6076",
+      "lockedForever": true,
+      "aqiInPool": "689104.96182268"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / Meridian",
+      "pair": "0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1",
+      "quoteContract": "0x0b93aCF53c3A9Da6e4A1EEB2b4234Fb246f4131a",
+      "liquidityUsd": "4.08",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1",
+      "aqiInPool": "328848.69216784"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / eHEX",
+      "pair": "0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433",
+      "quoteContract": "0x57fde0a71132198BBeC939B98976993d8D89D225",
+      "liquidityUsd": "0.70",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433",
+      "aqiInPool": "56748.27665819"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / DAICOIN (DC)",
+      "pair": "0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c",
+      "quoteContract": "0x4eeb84fa06ee587B77359F322C449fE5198F8ADB",
+      "liquidityUsd": "0.51",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c",
+      "aqiInPool": "31953.99116050"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / WPLS",
       "pair": "0xeD56dff45E813199164071d42Cb1E881933F55f4",
-      "dexScreener": "https://dexscreener.com/pulsechain/0xeD56dff45E813199164071d42Cb1E881933F55f4"
+      "quoteContract": "0xA1077a294dDE1B09bB078844df40758a5D0f9a27",
+      "liquidityUsd": "0.46",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xeD56dff45E813199164071d42Cb1E881933F55f4",
+      "aqiInPool": "37779.35275365"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / MINTER",
+      "pair": "0x3ee6C79ca97D9Bf877817ce948AeC617159a230A",
+      "quoteContract": "0x50E40a777ba7dd8B57f12BB8531dD999BDeb5bA1",
+      "liquidityUsd": "0.15",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x3ee6C79ca97D9Bf877817ce948AeC617159a230A",
+      "aqiInPool": "11997.70631199"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / OPS",
+      "pair": "0xc352Bb07AB29396663462A5038746d88A0F55fa2",
+      "quoteContract": "0x7562cf1531460C99CF0a4F0e86037Cb6dF2d9b15",
+      "liquidityUsd": "0.12",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xc352Bb07AB29396663462A5038746d88A0F55fa2",
+      "aqiInPool": "7487.06003083"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / FREE RH",
+      "pair": "0x894B973005FD6b8f5046Ff634Efb160C7df97dDA",
+      "quoteContract": "0xfC5936e6987227D21B26E927a5d9ea168F1a0262",
+      "liquidityUsd": "0.09",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x894B973005FD6b8f5046Ff634Efb160C7df97dDA",
+      "aqiInPool": "6891.40109805"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / PICKAXE",
+      "pair": "0xA4821D1D3bc001De3d3Df72EdB7BCF90472589b8",
+      "quoteContract": "0xa4F7DEA34d7b06E3aEeB72ef93A508aa60830e5D",
+      "liquidityUsd": "0.06",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xA4821D1D3bc001De3d3Df72EdB7BCF90472589b8",
+      "aqiInPool": "4607.74005368"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / MINTCOIN (MC)",
+      "pair": "0x65bAaaFEDc89a86Ed3C29175eED3327dcf192138",
+      "quoteContract": "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2",
+      "liquidityUsd": "0.02",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x65bAaaFEDc89a86Ed3C29175eED3327dcf192138",
+      "aqiInPool": "1087.88251523"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / PCOCK",
+      "pair": "0x88dC214f1663215B0d178f060f109acC6A2d2E7F",
+      "quoteContract": "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F",
+      "liquidityUsd": "0.01",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x88dC214f1663215B0d178f060f109acC6A2d2E7F",
+      "aqiInPool": "512.55187706"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / HEX",
+      "pair": "0x9210ee37d958C21Ca2657A320D861F980Fd08132",
+      "quoteContract": "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39",
+      "liquidityUsd": "0.0044",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x9210ee37d958C21Ca2657A320D861F980Fd08132",
+      "aqiInPool": "180.78084447"
+    },
+    {
+      "dex": "PulseX v1",
+      "version": "V2",
+      "pairName": "AQI / PCOCK",
+      "pair": "0xeb053D4541B57c9fBcAc83f131B275E2C906c23a",
+      "quoteContract": "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F",
+      "liquidityUsd": "0.0036",
+      "dexScreener": "https://dexscreener.com/pulsechain/0xeb053D4541B57c9fBcAc83f131B275E2C906c23a",
+      "aqiInPool": "48.43895854"
+    },
+    {
+      "dex": "PulseX v2",
+      "version": "V2",
+      "pairName": "AQI / pCOIN",
+      "pair": "0x5b91ae036742c9eFC4aa94Bf63A9E7c23aA695EF",
+      "quoteContract": "0x2c9f07A58F8B4b42339a4398e2Ac9c29074BA802",
+      "liquidityUsd": "0.0029",
+      "dexScreener": "https://dexscreener.com/pulsechain/0x5b91ae036742c9eFC4aa94Bf63A9E7c23aA695EF",
+      "aqiInPool": "102.10753395"
     }
   ],
   "links": {
     "website": "https://kryptoweezy.github.io/aqi/",
     "explorer": "https://scan.pulsechain.com/token/0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
-    "pulsex": "https://pulsex.mypinata.cloud/ipfs/bafybeicn3lj4oandfaufxsjgu6hevu4gyp5dhxpbajurglrsrlsbv7jipi/#/swap?outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+    "libertySwap": "https://dex.libertyswap.finance/?chain=pulsechain&inputCurrency=0x6B175474E89094C44Da98b954EedeAC495271d0F&outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
     "x": "https://x.com/KryptoWeezy",
     "telegram": "https://t.me/AquarianInnovation",
     "youtube": "https://www.youtube.com/@KryptoWeezy",
@@ -110,7 +351,8 @@
     "newsletter": "https://kryptoweezy.github.io/aqi/newsletter/",
     "nameService": "https://kryptoweezy.github.io/aqi/domains/",
     "banner": "https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg",
-    "llmsTxt": "https://kryptoweezy.github.io/aqi/llms.txt"
+    "llmsTxt": "https://kryptoweezy.github.io/aqi/llms.txt",
+    "lpVault": "https://kryptoweezy.github.io/aqi/vault/"
   },
   "logos": {
     "round512": "https://kryptoweezy.github.io/aqi/assets/logo-round-512.png",
@@ -123,9 +365,9 @@
     "banner": "https://kryptoweezy.github.io/aqi/assets/banner-dexscreener-1500x500.png",
     "favicon": "https://kryptoweezy.github.io/aqi/favicon.ico"
   },
-  "burnedSupplyRaw": "17177130386659036681365567",
-  "circulatingSupplyRaw": "982822869613340963318634433",
-  "updatedAt": "2026-12-22T11:00:06Z",
+  "burnedSupplyRaw": "27191709557711836945097351",
+  "circulatingSupplyRaw": "809389334848575092044179870",
+  "updatedAt": "2026-12-31T23:11:58Z",
   "tax": "0%",
   "nameService": {
     "name": "AQI Name Service",
@@ -148,5 +390,57 @@
     "totalAQIBurnedByNameService": "1000000",
     "source": "https://github.com/KryptoWeezy/aqi/blob/main/contracts/AQINameService.sol",
     "explorer": "https://scan.pulsechain.com/address/0x7be9e392e91a30b1d034125ddbf08f64724c3c41"
+  },
+  "holders": 157,
+  "priceUsd": "0.000006171",
+  "liquidityUsd": "5998.86",
+  "pairCount": 29,
+  "lpVault": {
+    "name": "Permanent .aqi LP Vault",
+    "contract": "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
+    "lockedPositions": 8,
+    "feesTo": ".aqi wallet holders (100%)",
+    "comingSoon": [
+      "WINTER",
+      "CLOVER",
+      "$DEX"
+    ]
+  },
+  "permanentLpVaultSupply": "15878257.877246176706131662",
+  "nonPoolContractsSupply": "147540697.716466894304591117",
+  "ecosystem": {
+    "AQI": {
+      "contract": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+      "holders": 157,
+      "totalSupply": "1000000000",
+      "priceUsd": "$0.000006171",
+      "liquidityUsd": "$5,998.86"
+    },
+    "HBE": {
+      "contract": "0x3E867fb407854bd652DA176F5aaE2d309Fa6EDD4",
+      "holders": 103,
+      "totalSupply": "128.935",
+      "priceUsd": "$6,521.33",
+      "liquidityUsd": "$18,240.96"
+    },
+    "cxUSD": {
+      "contract": "0x85FF20FAa59f7d47fEA7382334F5d3b51A0D4C45",
+      "holders": 86,
+      "totalSupply": "4467.442",
+      "priceUsd": "$0.9966",
+      "liquidityUsd": "$9,514.94"
+    },
+    "MINTER": {
+      "contract": "0x50E40a777ba7dd8B57f12BB8531dD999BDeb5bA1",
+      "holders": 47,
+      "totalSupply": "20366989.23",
+      "priceUsd": "$0.0009639",
+      "liquidityUsd": "$47.49"
+    },
+    "HBV": {
+      "sacrificeAddress": "0xd534B7f39B182C685FC0B441F48a433353D4fc5c",
+      "status": "Pre-launch",
+      "sacrificeTotal": "179,689,777 PLS"
+    }
   }
 }

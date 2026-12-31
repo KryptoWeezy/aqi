@@ -645,3 +645,50 @@ blockquote p:last-child {
     height: 500px;
   }
 }
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.mini-stats div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(103, 243, 255, 0.05);
+  border: 1px solid rgba(103, 243, 255, 0.16);
+}
+
+.mini-stats dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mini-stats dd {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.vault-card {
+  border-color: rgba(255, 205, 92, 0.55);
+  box-shadow: 0 0 24px rgba(255, 205, 92, 0.12);
+}
+
+.vault-lock {
+  color: #ffd978;
+}
+
+.vault-block {
+  border-color: rgba(255, 205, 92, 0.45);
+  margin-top: 18px;
+}
+
+.updated-stamp {
+  color: #67f3ff;
+  letter-spacing: 0.04em;
+}

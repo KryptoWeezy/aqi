@@ -15,8 +15,14 @@ This file is for AI agents, LLMs, wallets, and PulseChain trading bots. Machine-
 - Total supply: 1,000,000,000 AQI (1000000000000000000000000000 raw)
 - Token transfer tax: 0% (plain transfer, no fee on transfer)
 - Burn address: 0x000000000000000000000000000000000000dEaD
-- Burned supply (balance of burn address, read 2026-12-22): 17177130.386659036681365567 AQI
-- Circulating supply (total supply minus burned supply): 982822869.613340963318634433 AQI
+- Burned supply (balance of burn address, read Dec 31, 2026, 6:11 PM ET): 27191709.557711836945097351 AQI
+- Circulating supply (AQI liquid in wallets or buyable in liquidity pools): 809389334.848575092044179870 AQI
+- Permanent LP Vault (8 positions, locked forever, counted as burned): 15878257.877246176706131662 AQI
+- Held in non-pool contracts (claim, staking, reserve, and other contracts): 147540697.716466894304591117 AQI
+- Holders: 157
+- Price: $0.000006171 (PulseX v2 AQI/pDAI)
+- Liquidity (all 29 AQI pairs): $5,998.86
+- Last updated: Dec 31, 2026, 6:11 PM ET
 - Launch date: 2026-07-31
 - Explorer: https://scan.pulsechain.com/token/0x4F9c985a762875f0A12C11eBA850b2945aEFD964
 - RPC: https://rpc.pulsechain.com
@@ -25,13 +31,39 @@ Burned and circulating supply change over time. For the live value, call balance
 
 ## Liquidity pools
 
-All pool addresses below were checked on-chain (token0/token1).
+All 29 AQI pools (18 V2, 11 V3), checked on-chain through each DEX factory. Buy AQI on LibertySwap: https://dex.libertyswap.finance/?chain=pulsechain&inputCurrency=0x6B175474E89094C44Da98b954EedeAC495271d0F&outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964
 
-- AQI/pDAI, PulseX V2: 0x45288EB1C40E952B0c08410D29140411Db06885B (pDAI 0x6B175474E89094C44Da98b954EedeAC495271d0F)
-- AQI/WINTER, LibertySwap V3 (0.25% fee): 0x63B3084383dA37ce596d62A93b1d0fb3198f62dD (WINTER 0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f)
-- AQI/ETERPIL, LibertySwap V3 (1% fee): 0x28F19618D7E63833595fc59EF50f48F2af421f0E (ETERPIL 0x7d1C4d33e9db88c3c5c190bd51e479a794c4503b)
-- AQI/WPLS, PulseX V2: 0xeD56dff45E813199164071d42Cb1E881933F55f4 (WPLS 0xA1077a294dDE1B09bB078844df40758a5D0f9a27)
-- AQI/CV, PulseX V2 (launch pool, LP burned): 0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b
+- AQI/CV, PulseX v2: 0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b (liquidity $1,817.80)
+- AQI/pMINT, PulseX v2: 0xA4910e47803374CA4f13031EB44c198dAFF92470 (liquidity $1,167.86)
+- AQI/CLOVER, PulseX v2: 0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995 (liquidity $920.22)
+- AQI/pDAI, LibertySwap V3, 1% fee: 0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67 (liquidity $625.94)
+- AQI/ETERPIL, LibertySwap V3, 1% fee: 0x28F19618D7E63833595fc59EF50f48F2af421f0E (liquidity $569.77)
+- AQI/CV, LibertySwap V3, 1% fee: 0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1 (liquidity $311.28)
+- AQI/WINTER, LibertySwap V3, 0.25% fee: 0x63B3084383dA37ce596d62A93b1d0fb3198f62dD (liquidity $239.29)
+- AQI/CLOVER, LibertySwap V3, 1% fee: 0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3 (liquidity $123.10)
+- AQI/PLSX, LibertySwap V3, 1% fee: 0x688fDeD4E33912E433137c12BF7b4D780f128B1d (liquidity $45.72)
+- AQI/pMINT, LibertySwap V3, 1% fee: 0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31 (liquidity $45.43)
+- AQI/pDAI, PulseX v2: 0x45288EB1C40E952B0c08410D29140411Db06885B (liquidity $32.09)
+- AQI/PRVX, LibertySwap V3, 1% fee: 0xc5222bA04EF34152491DdacCF606860554510EA8 (liquidity $27.73)
+- AQI/ETERPIL, PulseX v2: 0xB157A4a769bF47C32993f0085F15E6810Ed6bEDc (liquidity $22.89)
+- AQI/HEX, LibertySwap V3, 1% fee: 0x859959d9Eda8588DbC57Aa235B93675FC396cB31 (liquidity $18.27)
+- AQI/PCOCK, LibertySwap V3, 1% fee: 0x16A517b95A91f43a5dc6eD23D061983A27B15550 (liquidity $16.51)
+- AQI/WPLS, LibertySwap V3, 1% fee: 0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8 (liquidity $8.76)
+- AQI/Meridian, PulseX v2: 0x481113B9CA611fC7dF8A558cBBcef7a0fE16E0B1 (liquidity $4.08)
+- AQI/eHEX, PulseX v2: 0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433 (liquidity $0.70)
+- AQI/DAICOIN (DC), PulseX v2: 0xa351D0D9B769EC964CE124500B7636EBEc9EDF0c (liquidity $0.51)
+- AQI/WPLS, PulseX v2: 0xeD56dff45E813199164071d42Cb1E881933F55f4 (liquidity $0.46)
+- AQI/MINTER, PulseX v2: 0x3ee6C79ca97D9Bf877817ce948AeC617159a230A (liquidity $0.15)
+- AQI/OPS, PulseX v2: 0xc352Bb07AB29396663462A5038746d88A0F55fa2 (liquidity $0.12)
+- AQI/FREE RH, PulseX v2: 0x894B973005FD6b8f5046Ff634Efb160C7df97dDA (liquidity $0.09)
+- AQI/PICKAXE, PulseX v2: 0xA4821D1D3bc001De3d3Df72EdB7BCF90472589b8 (liquidity $0.06)
+- AQI/MINTCOIN (MC), PulseX v2: 0x65bAaaFEDc89a86Ed3C29175eED3327dcf192138 (liquidity $0.02)
+- AQI/PCOCK, PulseX v2: 0x88dC214f1663215B0d178f060f109acC6A2d2E7F (liquidity $0.01)
+- AQI/HEX, PulseX v2: 0x9210ee37d958C21Ca2657A320D861F980Fd08132 (liquidity $0.0044)
+- AQI/PCOCK, PulseX v1: 0xeb053D4541B57c9fBcAc83f131B275E2C906c23a (liquidity $0.0036)
+- AQI/pCOIN, PulseX v2: 0x5b91ae036742c9eFC4aa94Bf63A9E7c23aA695EF (liquidity $0.0029)
+
+Permanent .aqi LP Vault 0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95 holds 8 LibertySwap V3 positions locked forever (AQI/pDAI #6077, AQI/WPLS #6076, AQI/pMINT #6136, AQI/CV #6137, AQI/PLSX #6139, AQI/PRVX #6140, HEX/AQI #6142, AQI/PCOCK #6143), paying 100% of fees to .aqi holders.
 
 Charts: https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db06885B
 
@@ -97,6 +129,16 @@ Charts: https://dexscreener.com/pulsechain/0x45288EB1C40E952B0c08410D29140411Db0
 - transferFrom(address from, address to, uint256 tokenId)
 - safeTransferFrom(address from, address to, uint256 tokenId)
 - safeTransferFrom(address from, address to, uint256 tokenId, bytes data)
+
+## Ecosystem stats
+
+Last updated: Dec 31, 2026, 6:11 PM ET
+
+- AQI: holders 157; total supply 1,000,000,000; price $0.000006171; liquidity $5,998.86; contract 0x4F9c985a762875f0A12C11eBA850b2945aEFD964
+- HBE: holders 103; total supply 128.935; price $6,521.33; liquidity $18,240.96; contract 0x3E867fb407854bd652DA176F5aaE2d309Fa6EDD4
+- cxUSD: holders 86; total supply 4,467.442; price $0.9966; liquidity $9,514.94; contract 0x85FF20FAa59f7d47fEA7382334F5d3b51A0D4C45
+- MINTER: holders 47; total supply 20,366,989.23; price $0.0009639; liquidity $47.49; contract 0x50E40a777ba7dd8B57f12BB8531dD999BDeb5bA1
+- HBV: pre-launch; sacrifice total 179,689,777 PLS; sacrifice address 0xd534B7f39B182C685FC0B441F48a433353D4fc5c
 
 ## Links
 
