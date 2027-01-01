@@ -37,6 +37,7 @@ jobs:
           if [ -d vault ]; then cp -a vault _site/vault; fi
           if [ -d dex ]; then cp -a dex _site/dex; fi
           if [ -d deploy ]; then cp -a deploy _site/deploy; fi
+          if [ -d zodiac ]; then cp -a zodiac _site/zodiac; fi
           if [ -d contracts ]; then cp -a contracts _site/contracts; fi
 
       - name: Restore binary assets stored as UTF-8 text
