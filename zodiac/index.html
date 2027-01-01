@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZODIAC · Mine or Buy · Aquarian Innovation</title>
+  <meta name="description" content="Live ZODIAC mining indicator: compare the AQI burned per ZODIAC with MINTER, CV, and FUSEr rewards across 22 cosmic cycles.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> Aquarian Innovation · AQI</div>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../dex/index.html">AQI DEX</a>
+        <a href="./index.html" class="active" aria-current="page">ZODIAC</a>
+        <a href="../vault/index.html">LP Vault</a>
+        <a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero zhero">
+        <img id="brandBanner" alt="Aquarian Innovation Water Bearer Cosmic Banner">
+        <div class="zhero-text">
+          <div>
+            <div class="eyebrow">✦ AQUARIAN INNOVATION ✦ PULSECHAIN ✦</div>
+            <h1>ZODIAC <span>· Mine or Buy</span></h1>
+            <p>Burn AQI to mine ZODIAC. Hold for 30 days, then burn your ZODIAC to unlock MINTER, CV, and FUSEr. See live whether the rewards are worth more than the cost.</p>
+          </div>
+          <div class="wheel" aria-hidden="true">♒</div>
+        </div>
+      </section>
+
+      <div class="glyphs" aria-hidden="true"><span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span><span>♎</span><span>♏</span><span>♐</span><span>♑</span><span class="chosen">♒</span><span>♓</span></div>
+
+      <div class="rpc-bar">
+        <label for="rpcInput"><strong>RPC:</strong></label>
+        <input id="rpcInput" type="text" placeholder="https://rpc.pulsechain.com" aria-label="PulseChain RPC URL">
+        <button id="rpcSaveBtn" class="btn btn-sm">Save</button>
+        <button id="rpcLocalBtn" class="btn btn-sm btn-ghost">Local Light RPC (8545)</button>
+        <button id="rpcResetBtn" class="btn btn-sm btn-ghost">Reset</button>
+        <span id="rpcStatus" class="rpc-status">Connecting…</span>
+      </div>
+
+      <div class="livebar">
+        <span class="pill green" id="sourceBadge">Connecting…</span>
+        <span id="updated">Loading live data…</span>
+        <button id="refreshBtn" class="btn btn-sm btn-ghost">Refresh now</button>
+      </div>
+
+      <section id="signal" class="signal neutral" aria-live="polite" aria-label="Mining signal">
+        <div class="signal-kicker">✦ LIVE MINING SIGNAL ✦</div>
+        <h2 id="signalTitle">Reading live prices…</h2>
+        <p id="signalSub">Comparing the AQI mining cost with the reward basket.</p>
+      </section>
+
+      <section class="zstats" aria-label="Current cycle economics">
+        <article class="zcard cyan">
+          <div class="stat-label">Current cycle</div>
+          <div class="zvalue" id="cycleValue">Loading…</div>
+          <div class="sub" id="cycleSub">—</div>
+          <div class="progress"><div id="progressFill"></div></div>
+          <div class="sub" id="progressText"></div>
+        </article>
+        <article class="zcard violet">
+          <div class="stat-label">AQI burned to mine 1 ZODIAC</div>
+          <div class="zvalue" id="costAqi">—</div>
+          <div class="highlight" id="costUsd">—</div>
+          <div class="sub">AQI price: <span id="aqiPrice">—</span></div>
+        </article>
+        <article class="zcard gold">
+          <div class="stat-label">Burn 1 ZODIAC · reward value</div>
+          <div class="zvalue" id="payoutValue">—</div>
+          <div class="sub" id="payoutSub">—</div>
+        </article>
+        <article class="zcard green">
+          <div class="stat-label">Profit multiple</div>
+          <div class="zvalue" id="multipleValue">—</div>
+          <div class="sub" id="multipleSub">—</div>
+        </article>
+      </section>
+
+      <div class="two">
+        <section class="card panel glow-violet">
+          <div class="eyebrow">THE REWARD BASKET</div>
+          <h2>What burning 1 ZODIAC pays</h2>
+          <div class="reward">
+            <div class="reward-head"><strong>222 MINTER</strong><strong id="reward-MINTER">—</strong></div>
+            <div class="sub" id="unit-MINTER">—</div>
+            <div class="bar"><div id="bar-MINTER"></div></div>
+          </div>
+          <div class="reward">
+            <div class="reward-head"><strong>369 CV</strong><strong id="reward-CV">—</strong></div>
+            <div class="sub" id="unit-CV">—</div>
+            <div class="bar"><div id="bar-CV"></div></div>
+          </div>
+          <div class="reward">
+            <div class="reward-head"><strong>9 FUSEr</strong><strong id="reward-FUSEr">—</strong></div>
+            <div class="sub" id="unit-FUSEr">—</div>
+            <div class="bar"><div id="bar-FUSEr"></div></div>
+          </div>
+          <div class="helpers">
+            <div>✦ 1 ZODIAC = 369 CV = 1 NFT on minter.finance</div>
+            <div>✦ 41 ZODIAC = 369 FUSEr = 1 fuse</div>
+            <div>◷ Each ZODIAC can be burned for rewards 30 days after minting.</div>
+          </div>
+        </section>
+
+        <div>
+          <section class="card panel glow-cyan">
+            <div class="eyebrow">KNOW YOUR NUMBERS</div>
+            <h2>Break-even points</h2>
+            <div class="breaks">
+              <div class="break">
+                <div class="stat-label">Break-even AQI price</div>
+                <strong id="breakAqi">—</strong>
+                <p class="sub">Mining is profitable while AQI is below this price, at the current reward value.</p>
+                <div class="sub" id="breakAqiNow">—</div>
+              </div>
+              <div class="break">
+                <div class="stat-label">Break-even reward-basket value</div>
+                <strong id="breakBasket">—</strong>
+                <p class="sub">Mining is profitable while the three rewards together are worth more than this.</p>
+                <div class="sub" id="breakBasketNow">—</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel glow-gold">
+            <div class="eyebrow">COMPARE YOUR OPTIONS</div>
+            <h2>Cheaper to buy or mine?</h2>
+            <div class="market-values">
+              <div><span>Mine with AQI</span><strong id="marketMint">—</strong></div>
+              <div><span>ZODIAC market</span><strong id="marketPrice">—</strong></div>
+              <div><span>Burn value</span><strong id="marketBurn">—</strong></div>
+            </div>
+            <div id="buyDecision" class="decision">—</div>
+            <div id="exitDecision" class="decision">—</div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card panel glow-cyan">
+        <div class="eyebrow">22 CYCLES · 2,222 ZODIAC</div>
+        <div class="table-title">
+          <div>
+            <h2>The 22 ZODIAC cycles</h2>
+            <p class="sub">Each cycle has 101 ZODIAC. Every cycle pays the same rewards; the AQI burned increases from 11,111 to 44,444 per ZODIAC. All values use current live prices.</p>
+          </div>
+          <div class="pill gold">Full mint: <span id="totalBurn">—</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Cycle</th><th>ZODIAC #</th><th>AQI per ZODIAC</th><th>USD cost</th><th>Profit multiple</th><th>Cumulative AQI*</th><th>Live status</th></tr></thead>
+            <tbody id="cycleRows"></tbody>
+          </table>
+        </div>
+        <p class="sub footnote">* Cumulative AQI burned once that cycle is fully mined.</p>
+      </section>
+
+      <section class="card panel">
+        <h2>Price sources</h2>
+        <div id="sources" class="sources"></div>
+        <p class="sub footnote">USD values are spot estimates before gas, trading fees, and price impact. Reward prices can change during the 30-day wait. Research, not financial advice.</p>
+      </section>
+    </main>
+    <footer class="footer">✦ Aquarian Innovation (AQI) · PulseChain ✦<br><a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener noreferrer">Join Aquarian Innovation on Telegram</a></footer>
+  </div>
+  <script src="./banner.js"></script>
+</body>
+</html>
