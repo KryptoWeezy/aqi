@@ -316,3 +316,53 @@ footer {
   .card { padding: 16px; }
   .stat-val { font-size: 1.2rem; }
 }
+
+/* Live AQI burn feed */
+.burn-ticker {
+  display: flex; align-items: center; overflow: hidden;
+  margin: 0 0 16px; min-height: 46px; border-radius: 14px;
+  background: linear-gradient(90deg, var(--bg-navy), rgba(24,56,200,.32), var(--bg-navy));
+  border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(24,56,200,.15);
+}
+.burn-ticker-label {
+  flex: 0 0 auto; align-self: stretch; border: 0;
+  border-right: 1px solid var(--border); padding: 10px 14px;
+  background: var(--cobalt); color: var(--text);
+  font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.burn-ticker-window { flex: 1; min-width: 0; overflow: hidden; padding: 8px 10px; }
+.burn-ticker-track { display: flex; width: max-content; align-items: center; color: var(--muted); font-size: .84rem; white-space: nowrap; }
+.burn-ticker-track.moving { animation: burnMarquee 48s linear infinite; }
+.burn-ticker:hover .burn-ticker-track, .burn-ticker:focus-within .burn-ticker-track,
+body.live-paused .burn-ticker-track { animation-play-state: paused; }
+.burn-ticker-group { display: flex; flex: 0 0 auto; align-items: center; }
+.burn-ticker-item {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-right: 12px; padding: 3px 12px; border-radius: 999px;
+  background: rgba(8,8,24,.45); border: 1px solid rgba(104,232,248,.16);
+}
+.burn-ticker-item strong { color: var(--ice); }
+.burn-time { color: var(--muted); }
+@keyframes burnMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes burnPulse {
+  0% { color: var(--ice); }
+  35% { color: #fff; text-shadow: 0 0 14px var(--aqua), 0 0 28px var(--cobalt-bright); }
+  100% { color: var(--ice); }
+}
+@keyframes burnNew {
+  0% { opacity: .15; transform: scale(.96); background: rgba(104,232,248,.42); }
+  30% { opacity: 1; transform: scale(1); background: rgba(24,72,216,.48); }
+  100% { opacity: 1; transform: none; background: transparent; }
+}
+.burn-pulse { animation: burnPulse 1.2s ease; display: inline-block; }
+.burn-new { animation: burnNew 2.4s ease; }
+body.live-paused .burn-ticker-track { animation-play-state: paused; }
+@media (max-width: 680px) {
+  .burn-ticker-label { padding: 8px 9px; font-size: .72rem; white-space: normal; max-width: 86px; }
+  .burn-ticker-track.moving { animation-duration: 65s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burn-ticker-track.moving { animation: none; }
+  .burn-ticker-window { overflow-x: auto; }
+  .burn-pulse, .burn-new { animation: none; }
+}

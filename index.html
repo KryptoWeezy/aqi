@@ -7,10 +7,10 @@
   <meta name="description" content="Official Aquarian Innovation (AQI) hub on PulseChain: How to buy AQI, AQI DEX + Aggregator, Permanent LP Vault, .aqi Name Service, Trustless ERC-721 Marketplace, Live Stats, and Weekly Newsletter.">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=burn1">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
   <script src="./dex/config.js" defer></script>
-  <script src="./site.js" defer></script>
+  <script src="./site.js?v=burn1" defer></script>
 <style>
 .aqi-credits { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #080828, #182848); border: 1px solid rgba(104,232,248,.28); color: #EBF7FF; box-shadow: 0 8px 24px rgba(8,8,24,.35); overflow-wrap: anywhere; }
 .aqi-credits h2 { margin: 0 0 10px !important; font-size: 1.02rem !important; color: #88F8F8; }
@@ -83,6 +83,13 @@
 
     <!-- ==================== TAB 1: HOME / HOW TO BUY ==================== -->
     <section id="panel-home" class="panel active" role="tabpanel">
+      <div class="burn-ticker" aria-label="Live Burn Feed">
+        <button type="button" class="burn-ticker-label" data-tab-link="stats">🔥 Live Burn Feed</button>
+        <div class="burn-ticker-window">
+          <div id="burnTickerTrack" class="burn-ticker-track">Loading recent burns…</div>
+        </div>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">Live AQI Price</div>
@@ -415,6 +422,17 @@
             <div class="stat-val">1,000,000,000</div>
             <div class="stat-sub">Fixed · 0% tax · 18 decimals</div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Live Burn Feed <span class="pill" id="burnFeedStatus">Fetching…</span></h2>
+        <p class="muted">The 10 most recent transfers of AQI to burn addresses. New burns appear automatically.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Amount burned</th><th>Time</th><th>Transaction</th></tr></thead>
+            <tbody id="burnFeedRows"><tr><td colspan="3" class="muted">Loading recent burns…</td></tr></tbody>
+          </table>
         </div>
       </div>
 

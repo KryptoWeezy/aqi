@@ -227,21 +227,25 @@
       const v3VaultPools = (C.vaultV1Positions || []).map((x) => x.pool.toLowerCase());
       const allPools = [...new Set((C.allAqiPools || []).map((x) => x.toLowerCase()))];
 
+      let burnedOk = true;
+      let poolsOk = true;
       const [burnBals, poolBals, aqinsReg, aqinsBurn] = await Promise.all([
-        Promise.all(burnAddrs.map((a) => aqi.balanceOf(a).catch(() => 0n))),
-        Promise.all(allPools.map((a) => aqi.balanceOf(a).catch(() => 0n))),
+        Promise.all(burnAddrs.map((a) => aqi.balanceOf(a).catch(() => { burnedOk = false; return 0n; }))),
+        Promise.all(allPools.map((a) => aqi.balanceOf(a).catch(() => { poolsOk = false; return 0n; }))),
         new ethers.Contract(AQINS, AQINS_ABI, p).totalRegistered().catch(() => null),
         new ethers.Contract(AQINS, AQINS_ABI, p).totalAQIBurned().catch(() => null)
       ]);
 
       const burnedWei = burnBals.reduce((a, b) => a + b, 0n);
       const burned = Number(ethers.formatUnits(burnedWei, 18));
-      setText("homeBurned", fmtNum(burned) + " AQI");
-      setText("statBurned", fmtNum(burned) + " AQI");
-      const bp = ((burned / TOTAL_SUPPLY) * 100).toFixed(2) + "% of initial supply";
-      setText("homeBurnedPct", bp);
-      setText("statBurnedPct", bp);
+      if (burnedOk) {
+        showBurned(burned);
+        const bp = ((burned / TOTAL_SUPPLY) * 100).toFixed(2) + "% of initial supply";
+        setText("homeBurnedPct", bp);
+        setText("statBurnedPct", bp);
+      }
 
+      let vaultReadsOk = true;
       const totalPoolAqi = poolBals.reduce((acc, b) => acc + Number(ethers.formatUnits(b || 0n, 18)), 0);
       const npmAbi = ["function positions(uint256) view returns (uint96,address,address,address,uint24,int24,int24,uint128,uint256,uint256,uint128,uint128)"];
       const poolAbi = ["function slot0() view returns (uint160,int24,uint16,uint16,uint16,uint8,bool)"];
@@ -263,19 +267,27 @@
           else amt1 = liq * (sqrtB - sqrtA);
           const aqiIs0 = vp.token0.toLowerCase() === AQI.toLowerCase();
           vaultAqi += (aqiIs0 ? amt0 : amt1) / 1e18;
-        } catch {}
+        } catch { vaultReadsOk = false; }
       }));
       const circ = Math.max(0, totalPoolAqi - vaultAqi);
-      setText("homeCirc", fmtNum(circ) + " AQI");
-      setText("statCirc", fmtNum(circ) + " AQI");
-      setText("statCircPct", ((circ / TOTAL_SUPPLY) * 100).toFixed(2) + "% of supply in open pools");
-      setText("statVault", fmtNum(vaultAqi) + " AQI");
-      setText("vaultLockedAqi", fmtNum(vaultAqi) + " AQI");
+      if (poolsOk && vaultReadsOk) {
+        setText("homeCirc", fmtNum(circ) + " AQI");
+        setText("statCirc", fmtNum(circ) + " AQI");
+        setText("statCircPct", ((circ / TOTAL_SUPPLY) * 100).toFixed(2) + "% of supply in open pools");
+        setText("statVault", fmtNum(vaultAqi) + " AQI");
+        setText("vaultLockedAqi", fmtNum(vaultAqi) + " AQI");
+      }
 
       if (aqinsReg !== null) setText("aqinsCount", fmtNum(Number(aqinsReg)));
       if (aqinsBurn !== null) setText("aqinsBurned", fmtNum(Number(ethers.formatUnits(aqinsBurn, 18))) + " AQI");
-      setText("statsUpdated", "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-    } catch {}
+      setText("statsUpdated", "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " · every 15 sec");
+    } catch {
+      // Let the next refresh try the RPC list again.
+      if (provider) {
+        try { provider.destroy(); } catch {}
+        provider = null;
+      }
+    }
   }
 
   // ---- Marketplace ----
@@ -448,9 +460,328 @@
     }
   });
 
+  // ---- Animated burned total ----
+  let lastBurned = null;
+  let burnAnimation = 0;
+  function showBurned(value) {
+    const ids = ["homeBurned", "statBurned"];
+    if (lastBurned === value) return;
+    const previous = lastBurned;
+    lastBurned = value;
+    cancelAnimationFrame(burnAnimation);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (previous === null || reduced || document.hidden) {
+      ids.forEach((id) => setText(id, fmtNum(value) + " AQI"));
+      return;
+    }
+    ids.forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.classList.remove("burn-pulse");
+      void el.offsetWidth;
+      el.classList.add("burn-pulse");
+    });
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 1000);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = t === 1 ? value : previous + (value - previous) * eased;
+      ids.forEach((id) => setText(id, fmtNum(current) + " AQI"));
+      if (t < 1) burnAnimation = requestAnimationFrame(step);
+    };
+    burnAnimation = requestAnimationFrame(step);
+  }
+
+  // ---- Live Burn Feed ----
+  const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  const FEED_BURNS = (C.burnAddresses || [
+    "0x000000000000000000000000000000000000dEaD",
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000369"
+  ]).map((a) => a.toLowerCase());
+  const burnEvents = new Map();
+  let feedBusy = false;
+  let feedReady = false;
+  const blockTimes = new Map();
+
+  async function feedJson(url, options = {}) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const res = await fetch(url, { ...options, signal: ctl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function scanBurns() {
+    const results = await Promise.allSettled(FEED_BURNS.map((dest) =>
+      feedJson("https://api.scan.pulsechain.com/api/v2/addresses/" + dest +
+        "/token-transfers?type=ERC-20&filter=to&token=" + AQI)
+    ));
+    if (!results.some((x) => x.status === "fulfilled" && Array.isArray(x.value.items))) {
+      throw new Error("PulseScan unavailable");
+    }
+    const out = [];
+    results.forEach((res) => {
+      if (res.status !== "fulfilled" || !Array.isArray(res.value.items)) return;
+      res.value.items.forEach((x) => {
+        try {
+          const token = String(x.token?.address_hash || x.token?.address || "").toLowerCase();
+          const to = String(x.to?.hash || "").toLowerCase();
+          const tx = String(x.transaction_hash || x.tx_hash || "").toLowerCase();
+          const time = Date.parse(x.timestamp);
+          if (token !== AQI.toLowerCase() || !FEED_BURNS.includes(to)) return;
+          if (!/^0x[0-9a-f]{64}$/.test(tx) || !Number.isFinite(time)) return;
+          const index = Number(x.log_index || 0);
+          out.push({ id: tx + ":" + index, tx, time, index, amount: BigInt(x.total.value) });
+        } catch {}
+      });
+    });
+    return out;
+  }
+
+  function feedRpc(method, params) {
+    return (async () => {
+      const p = await getReadProvider();
+      if (!p) throw new Error("RPC unavailable");
+      return p.send(method, params);
+    })();
+  }
+
+  let lastLogBlock = null;
+  async function recentLogBurns(initial) {
+    const latest = parseInt(await feedRpc("eth_blockNumber", []), 16);
+    let from = initial || lastLogBlock === null ? Math.max(0, latest - 100000) : Math.max(0, lastLogBlock - 2);
+    if (!initial && latest - from > 100000) from = latest - 100000;
+    const logs = await feedRpc("eth_getLogs", [{
+      address: AQI,
+      fromBlock: "0x" + from.toString(16),
+      toBlock: "0x" + latest.toString(16),
+      topics: [TRANSFER_TOPIC, null, FEED_BURNS.map((a) => ethers.zeroPadValue(a, 32))]
+    }]);
+    lastLogBlock = latest;
+    const selected = logs.filter((l) => !l.removed && String(l.address).toLowerCase() === AQI.toLowerCase())
+      .sort((a, b) => (parseInt(b.blockNumber, 16) - parseInt(a.blockNumber, 16)) ||
+        (parseInt(b.logIndex, 16) - parseInt(a.logIndex, 16)))
+      .slice(0, 10);
+    const blocks = [...new Set(selected.map((l) => l.blockNumber))];
+    await Promise.all(blocks.map(async (b) => {
+      if (blockTimes.has(b)) return;
+      const block = await feedRpc("eth_getBlockByNumber", [b, false]);
+      if (block) blockTimes.set(b, parseInt(block.timestamp, 16) * 1000);
+    }));
+    return selected.filter((l) => blockTimes.has(l.blockNumber)).map((l) => {
+      const tx = l.transactionHash.toLowerCase();
+      const index = parseInt(l.logIndex, 16);
+      return { id: tx + ":" + index, tx, time: blockTimes.get(l.blockNumber), index, amount: BigInt(l.data) };
+    });
+  }
+
+  function ago(time) {
+    const sec = Math.max(0, Math.floor((Date.now() - time) / 1000));
+    if (sec < 60) return "just now";
+    const min = Math.floor(sec / 60);
+    if (min < 60) return min + " min ago";
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return hr + (hr === 1 ? " hr ago" : " hrs ago");
+    const d = Math.floor(hr / 24);
+    return d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function burnAmount(wei) {
+    const n = Number(ethers.formatUnits(wei, 18));
+    if (n > 0 && n < 0.01) return "<0.01 AQI";
+    return n.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " AQI";
+  }
+
+  function burnTimeEl(b) {
+    const el = document.createElement("time");
+    el.className = "burn-time";
+    el.dateTime = new Date(b.time).toISOString();
+    el.dataset.time = String(b.time);
+    el.title = new Date(b.time).toLocaleString("en-US", { timeZone: "America/New_York" }) + " ET";
+    el.textContent = ago(b.time);
+    return el;
+  }
+
+  function burnLink(b, duplicate) {
+    const a = document.createElement("a");
+    a.href = "https://scan.pulsechain.com/tx/" + b.tx;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "View tx ↗";
+    if (duplicate) a.tabIndex = -1;
+    return a;
+  }
+
+  function updateBurnTimes() {
+    document.querySelectorAll(".burn-time").forEach((el) => {
+      el.textContent = ago(Number(el.dataset.time));
+    });
+  }
+
+  function renderBurns(newIds) {
+    const list = [...burnEvents.values()]
+      .sort((a, b) => (b.time - a.time) || (b.index - a.index))
+      .slice(0, 10);
+    const rows = $("burnFeedRows");
+    const track = $("burnTickerTrack");
+    if (!rows || !track) return;
+
+    rows.replaceChildren();
+    track.replaceChildren();
+    if (!list.length) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 3;
+      td.className = "muted";
+      td.textContent = "No recent burns found.";
+      tr.appendChild(td);
+      rows.appendChild(tr);
+      track.classList.remove("moving");
+      track.textContent = "No recent burns found.";
+      return;
+    }
+
+    list.forEach((b) => {
+      const tr = document.createElement("tr");
+      if (newIds.has(b.id)) tr.className = "burn-new";
+      const cells = [document.createElement("td"), document.createElement("td"), document.createElement("td")];
+      const amount = document.createElement("strong");
+      amount.textContent = "🔥 " + burnAmount(b.amount);
+      cells[0].appendChild(amount);
+      cells[1].appendChild(burnTimeEl(b));
+      cells[2].appendChild(burnLink(b, false));
+      tr.append(...cells);
+      rows.appendChild(tr);
+    });
+
+    // Repeat short lists so even a single burn fills the scrolling strip.
+    const repeats = Math.max(1, Math.ceil(6 / list.length));
+    for (let copy = 0; copy < 2; copy++) {
+      const group = document.createElement("div");
+      group.className = "burn-ticker-group";
+      const hidden = copy === 1;
+      if (hidden) group.setAttribute("aria-hidden", "true");
+      for (let k = 0; k < repeats; k++) {
+        list.forEach((b) => {
+          const item = document.createElement("span");
+          item.className = "burn-ticker-item" + (newIds.has(b.id) ? " burn-new" : "");
+          const duplicated = hidden || k > 0;
+          if (k > 0 && !hidden) item.setAttribute("aria-hidden", "true");
+          const amount = document.createElement("strong");
+          amount.textContent = "🔥 " + burnAmount(b.amount);
+          item.append(amount, burnTimeEl(b), burnLink(b, duplicated));
+          group.appendChild(item);
+        });
+      }
+      track.appendChild(group);
+    }
+    track.classList.add("moving");
+  }
+
+  async function loadBurns() {
+    if (feedBusy || document.hidden) return;
+    feedBusy = true;
+    try {
+      let incoming = [];
+      // After the backfill, check the chain directly so new burns appear without waiting for the explorer.
+      let scanOk = false;
+      let rpcOk = false;
+      if (!feedReady) {
+        try {
+          incoming = await scanBurns();
+          scanOk = true;
+          try { lastLogBlock = parseInt(await feedRpc("eth_blockNumber", []), 16) - 5; } catch {}
+        } catch {
+          incoming = await recentLogBurns(true);
+          rpcOk = true;
+        }
+      } else {
+        const [scan, logs] = await Promise.allSettled([
+          scanBurns(),
+          recentLogBurns(lastLogBlock === null)
+        ]);
+        if (scan.status === "fulfilled") { incoming.push(...scan.value); scanOk = true; }
+        if (logs.status === "fulfilled") { incoming.push(...logs.value); rpcOk = true; }
+        if (!scanOk && !rpcOk) throw new Error("Burn feed unavailable");
+      }
+
+      const newIds = new Set();
+      incoming.forEach((b) => {
+        if (!burnEvents.has(b.id)) {
+          burnEvents.set(b.id, b);
+          if (feedReady) newIds.add(b.id);
+        }
+      });
+      if (!feedReady || newIds.size) renderBurns(newIds);
+      else updateBurnTimes();
+      feedReady = true;
+      setText("burnFeedStatus", "Live · every 15 sec");
+      if (newIds.size) refreshLive();
+    } catch {
+      setText("burnFeedStatus", "Retrying…");
+      if (!feedReady) {
+        setText("burnTickerTrack", "Burn feed temporarily unavailable. Retrying…");
+        const cell = document.querySelector("#burnFeedRows td");
+        if (cell) cell.textContent = "Burn feed temporarily unavailable. Retrying…";
+      }
+    } finally {
+      feedBusy = false;
+    }
+  }
+
+  // ---- Auto-refresh while this page is visible ----
+  let refreshTimer = null;
+  let statsBusy = false;
+  let statsAgain = false;
+
+  function refreshStats() {
+    if (document.hidden) return;
+    if (statsBusy) { statsAgain = true; return; }
+    statsBusy = true;
+    loadLiveStats().catch(() => {}).finally(() => {
+      statsBusy = false;
+      if (statsAgain) {
+        statsAgain = false;
+        refreshStats();
+      }
+    });
+  }
+
+  function refreshLive() {
+    refreshStats();
+  }
+
+  function liveTick() {
+    if (document.hidden) return;
+    updateBurnTimes();
+    refreshStats();
+    loadBurns();
+  }
+
+  function startLive() {
+    if (document.hidden || refreshTimer !== null) return;
+    liveTick();
+    refreshTimer = setInterval(liveTick, 15000);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    document.body.classList.toggle("live-paused", document.hidden);
+    if (document.hidden) {
+      if (refreshTimer !== null) clearInterval(refreshTimer);
+      refreshTimer = null;
+    } else {
+      startLive();
+    }
+  });
+
   // ---- Init ----
   renderStaticTables();
   updateMarketplaceButtons();
   activateTab(location.hash.replace("#", "") || "home", false);
-  loadLiveStats();
+  startLive();
 })();
