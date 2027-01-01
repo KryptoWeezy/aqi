@@ -9,6 +9,18 @@
 <meta property="og:title" content="Aquarian Innovation: The Self-Retirement Ecosystem">
 <meta property="og:description" content="One token at the center. An entire ecosystem built around it. Discover Aquarian Innovation on PulseChain.">
 <meta property="og:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kryptoweezy.github.io/aqi/ecosystem/">
+<meta property="og:site_name" content="Aquarian Innovation">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Aquarian Innovation Cosmic Water Bearer Banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aquarian Innovation: The Self-Retirement Ecosystem">
+<meta name="twitter:description" content="One token at the center. An entire ecosystem built around it. Discover Aquarian Innovation on PulseChain.">
+<meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+<meta name="twitter:image:alt" content="Aquarian Innovation Cosmic Water Bearer Banner">
 <link rel="canonical" href="https://kryptoweezy.github.io/aqi/ecosystem/">
 <link rel="icon" href="../favicon.ico">
 <style>
@@ -252,6 +264,13 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 }
 /* Keep reduced motion preferences effective after visual overrides. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#tab-mystery{padding-top:12px;background:radial-gradient(circle at 50% 30%,#21104d,#080818 75%)}
+#tab-mystery .tab-arrow{display:none}
+.zodiac-card-logo{display:block;width:112px;height:112px;object-fit:contain;border-radius:18px;margin:0 0 5px;box-shadow:0 0 18px rgba(168,85,247,.55),0 0 36px rgba(104,232,248,.22)}
+.zodiac-teaser-logo{display:block;width:min(100%,170px);height:auto;margin:0 auto 14px;border-radius:20px;box-shadow:0 0 28px rgba(192,132,252,.55),0 0 50px rgba(104,232,248,.2)}
+.zodiac-panel-logo{display:block;width:min(78vw,320px);height:auto;margin:28px auto 28px;border-radius:24px;box-shadow:0 0 35px rgba(192,132,252,.6),0 0 80px rgba(104,232,248,.3)}
+.mystery::before{display:none}
 </style>
 </head>
 <body>
@@ -295,7 +314,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 <button class="tab" type="button" role="tab" id="tab-inspirations" aria-controls="panel-inspirations" aria-selected="false" tabindex="-1" data-tab="inspirations"><span class="card-art" style="background-image:url(./card-inspirations.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">✦</span><span class="tab-title">Inspirations</span><span class="tab-sub">Our Foundation</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-holders" aria-controls="panel-holders" aria-selected="false" tabindex="-1" data-tab="holders"><span class="card-art" style="background-image:url(./card-names.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🐋</span><span class="tab-title">Holders</span><span class="tab-sub">Ocean Tier Guide</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <a class="nav-card" href="../newsletter/"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">📰</span><span class="tab-title">Newsletter</span><span class="tab-sub">Aquarian Innovation Weekly</span><span class="tab-arrow" aria-hidden="true">›</span></a>
-<button class="tab" type="button" role="tab" id="tab-mystery" aria-controls="panel-mystery" aria-selected="false" tabindex="-1" data-tab="mystery"><span class="card-art" style="background-image:url(./card-mystery.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">✧</span><span class="tab-title">ZODIAC</span><span class="tab-sub">The Next Chapter</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-mystery" aria-controls="panel-mystery" aria-selected="false" tabindex="-1" data-tab="mystery"><img class="zodiac-card-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy"><span class="tab-title">ZODIAC</span><span class="tab-sub">Mystery Mining Contract dropping February 3rd.</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1" data-tab="roadmap"><span class="card-art" style="background-image:url(./card-roadmap.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🚀</span><span class="tab-title">Roadmap</span><span class="tab-sub">The Future</span><span class="tab-arrow" aria-hidden="true">›</span></button></div>
 </section>
 
@@ -318,8 +337,8 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </div>
 <button type="button" class="coin-button" data-go="vision" aria-label="AQI, the center of the ecosystem"><img src="./aqi-ocean-coin.webp" alt="Glowing AQI coin surrounded by ocean water" width="372" height="265"></button>
 <div class="overview-card mystery-box">
-<div class="mystery-symbol" aria-hidden="true">✧</div>
-<h2>Mystery Token Coming February 3, 2027</h2>
+<img class="zodiac-teaser-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy">
+<h2>Mystery Mining Contract dropping February 3rd.</h2>
 </div>
 </section>
 <div class="flow">
@@ -423,7 +442,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </section>
 
 <section class="panel" id="panel-mystery" role="tabpanel" aria-labelledby="tab-mystery" tabindex="0" hidden>
-<div class="mystery"><div><p>Mystery Token Coming February 3, 2027</p><p class="mystery-second">Mystery Mining Contract dropping February 3rd.</p></div></div>
+<div class="mystery"><div><img class="zodiac-panel-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy"><p>Mystery Mining Contract dropping February 3rd.</p></div></div>
 </section>
 </div>
 
