@@ -238,7 +238,7 @@
     const t = currentToken();
     $("routeV2")?.classList.toggle("active", routeVer === "V2");
     $("routeV3")?.classList.toggle("active", routeVer === "V3");
-    if ($("v2StatusText")) $("v2StatusText").textContent = t.v2Pool ? "Owner LP · " + shortAddr(t.v2Pool) : "Pair pending owner creation";
+    if ($("v2StatusText")) $("v2StatusText").textContent = t.v2Pool ? "PulseX V2 · " + shortAddr(t.v2Pool) : "Pair not yet active";
     if ($("v3StatusText")) $("v3StatusText").textContent = t.v3Pool ? "Vault LP · " + shortAddr(t.v3Pool) : "Pair pending owner creation";
   }
 
@@ -257,7 +257,7 @@
         $("swapBtn").textContent = routeVer + " Pair Pending Owner Creation";
         $("swapBtn").disabled = true;
       } else {
-        $("swapBtn").textContent = walletAddr ? `Swap via ${routeVer} (${routeVer === "V2" ? "Owner LP" : "Vault LP"})` : "Connect Wallet to Swap";
+        $("swapBtn").textContent = walletAddr ? `Swap via ${routeVer} (${routeVer === "V2" ? "V2 Pool" : "V3 Vault"})` : "Connect Wallet to Swap";
         $("swapBtn").disabled = false;
       }
     }

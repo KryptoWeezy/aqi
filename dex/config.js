@@ -20,9 +20,8 @@ window.AQI_CONFIG = {
   // Deployed V2 Contracts (leave empty until owner deploys from /deploy/)
   routerAddress: "",
   vaultV2Address: "",
-
-  // Owner Wallets
-  dexFeeWallet: "0xadB91557Ea3ff4F174F8E146781c6Ae7022fD9eC",
+  marketplaceAddress: "",
+  // Community Donation & Protocol Config
   donationWallet: "0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8",
   dexFeeBps: 30, // Fixed 0.30% immutable DEX fee
 
@@ -42,18 +41,15 @@ window.AQI_CONFIG = {
     "0x0000000000000000000000000000000000000369"
   ],
 
-  // Approved Paired Tokens (V2 = Owner LP, V3 = Vault LP for .aqi holders)
+  // Approved Paired Tokens (V2 = PulseX V2 Pool, V3 = LibertySwap V3 Vault Pool)
   tokens: [
     { symbol: "pDAI", name: "DAI from Ethereum (pDAI)", address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18, v2Pool: "0x45288EB1C40E952B0c08410D29140411Db06885B", v2FeeBps: 29, v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", v3FeeTier: 10000 },
     { symbol: "PLS", name: "Pulse / Wrapped PLS", address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", decimals: 18, isNative: true, v2Pool: "0xeD56dff45E813199164071d42Cb1E881933F55f4", v2FeeBps: 29, v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", v3FeeTier: 10000 },
     { symbol: "pHEX", name: "HEX (PulseChain)", address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", decimals: 8, isNew: true, v2Pool: "0x9210ee37d958C21Ca2657A320D861F980Fd08132", v2FeeBps: 29, v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31", v3FeeTier: 10000 },
     { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, isNew: true, v2Pool: "0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
-    { symbol: "ATROPA", name: "Atropa", address: "0xCc78A0acDF847A2C1714D2A925bB4477df5d48a6", decimals: 18, isNew: true, v2Pool: "", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
-    { symbol: "TEDDY", name: "Teddy Bear", address: "0xd6c31bA0754C4383A41c0e9DF042C62b5e918f6d", decimals: 18, isNew: true, v2Pool: "", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
     { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, isNew: true, v2Pool: "0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995", v2FeeBps: 29, v3Pool: "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3", v3FeeTier: 10000 },
     { symbol: "MINTCOIN", name: "Mint Coin (MC)", address: "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2", decimals: 18, isNew: true, v2Pool: "0x65bAaaFEDc89a86Ed3C29175eED3327dcf192138", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
     { symbol: "CV", name: "Commitment Value", address: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", decimals: 18, v2Pool: "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b", v2FeeBps: 29, v3Pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", v3FeeTier: 10000 },
-    { symbol: "pMINT", name: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", decimals: 18, v2Pool: "0xA4910e47803374CA4f13031EB44c198dAFF92470", v2FeeBps: 29, v3Pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31", v3FeeTier: 10000 },
     { symbol: "PLSX", name: "PulseX", address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", decimals: 18, v2Pool: "", v2FeeBps: 29, v3Pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", v3FeeTier: 10000 },
     { symbol: "PRVX", name: "ProveX", address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", decimals: 18, v2Pool: "", v2FeeBps: 29, v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", v3FeeTier: 10000 },
     { symbol: "PCOCK", name: "Peacock", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", decimals: 18, v2Pool: "0x88dC214f1663215B0d178f060f109acC6A2d2E7F", v2FeeBps: 29, v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", v3FeeTier: 10000 }
@@ -63,7 +59,6 @@ window.AQI_CONFIG = {
   vaultV1Positions: [
     { tokenId: 6077, pair: "AQI / pDAI", pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x6B175474E89094C44Da98b954EedeAC495271d0F", sym0: "AQI", sym1: "pDAI", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6076, pair: "AQI / WPLS", pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", sym0: "AQI", sym1: "WPLS", dec0: 18, dec1: 18, feeTier: "1%" },
-    { tokenId: 6136, pair: "AQI / pMINT", pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", sym0: "AQI", sym1: "pMINT", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6137, pair: "AQI / CV", pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", sym0: "AQI", sym1: "CV", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6139, pair: "AQI / PLSX", pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", sym0: "AQI", sym1: "PLSX", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6140, pair: "AQI / PRVX", pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", sym0: "AQI", sym1: "PRVX", dec0: 18, dec1: 18, feeTier: "1%" },

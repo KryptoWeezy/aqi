@@ -1,24 +1,24 @@
 :root {
-  --bg: #040712;
-  --bg2: #0a1026;
-  --card: rgba(12, 19, 43, 0.84);
-  --card-border: rgba(88, 196, 255, 0.24);
-  --cyan: #38e8ff;
-  --violet: #9b6bff;
+  --bg: #080818;
+  --bg2: #080828;
+  --card: rgba(14, 24, 56, 0.88);
+  --card-border: rgba(104, 232, 248, 0.26);
+  --cyan: #68E8F8;
+  --violet: #1848D8;
   --gold: #fbbf24;
   --green: #34d399;
   --red: #f87171;
-  --text: #eef6ff;
-  --muted: #93a8cc;
+  --text: #EBF7FF;
+  --muted: #9AB8D8;
   --radius: 18px;
 }
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-  background: radial-gradient(circle at 18% 12%, rgba(56,232,255,0.14), transparent 42%),
-              radial-gradient(circle at 82% 8%, rgba(155,107,255,0.18), transparent 44%),
-              radial-gradient(circle at 50% 95%, rgba(251,191,36,0.08), transparent 40%),
+  background: radial-gradient(circle at 18% 12%, rgba(104,232,248,0.14), transparent 42%),
+              radial-gradient(circle at 82% 8%, rgba(24,56,200,0.26), transparent 44%),
+              radial-gradient(circle at 50% 95%, rgba(136,248,248,0.07), transparent 40%),
               var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -70,7 +70,7 @@ a:hover { text-decoration: underline; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700;
   padding: 5px 11px; border-radius: 999px;
-  background: rgba(56,232,255,0.14); border: 1px solid rgba(56,232,255,0.35); color: #d7f7ff;
+  background: rgba(104,232,248,0.14); border: 1px solid rgba(56,232,255,0.35); color: #d7f7ff;
 }
 .pill.gold { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.4); color: #fde68a; }
 .pill.green { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
@@ -159,7 +159,7 @@ a:hover { text-decoration: underline; }
   color: #fff; font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 .swap-row select, .token-badge {
-  background: rgba(56,232,255,0.14); border: 1px solid rgba(56,232,255,0.38);
+  background: rgba(104,232,248,0.14); border: 1px solid rgba(56,232,255,0.38);
   color: #fff; font-weight: 800; font-size: 0.95rem; padding: 8px 12px; border-radius: 11px;
 }
 .swap-row select option { background: #0a1026; color: #fff; }

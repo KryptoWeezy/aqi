@@ -29,7 +29,7 @@
         <h1>One-Tap Deploy: Vault V2 &amp; AQI DEX Router</h1>
         <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing V2/V3 pools.</p>
         <div class="pill-row">
-          <span class="pill gold">DEX Fee Wallet: 0xadB9…D9eC (0.30%)</span>
+          <span class="pill gold">Fixed 0.30% DEX Fee</span>
           <span class="pill">Donation Wallet: 0x8aad…0fC8</span>
         </div>
       </div>
@@ -37,7 +37,7 @@
 
     <div class="card">
       <h2>Step 1 — Deploy AQIPermanentLPVaultV2</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Owner-only LP locking &amp; adding. Approves all 13 paired tokens (pDAI, WPLS, pHEX, eHEX, ATROPA, TEDDY, CLOVER, MINTCOIN, CV, pMINT, PLSX, PRVX, PCOCK). All V3 fees go to <code>.aqi</code> holders.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Permanent LP locking &amp; adding. Approves all 10 paired tokens (pDAI, WPLS, pHEX, eHEX, CLOVER, MINTCOIN, CV, PLSX, PRVX, PCOCK). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
       <button id="deployVaultBtn" class="btn">Deploy AQIPermanentLPVaultV2</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Vault V2 Address:</label>
@@ -47,7 +47,7 @@
 
     <div class="card">
       <h2>Step 2 — Deploy AQIDexRouter</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee to your personal wallet <code>0xadB91557Ea3ff4F174F8E146781c6Ae7022fD9eC</code>. Prefilled with all 9 existing PulseX V2 AQI pairs (29 bps) and all 9 existing LibertySwap V3 AQI pools.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). Prefilled with the verified PulseX V2 AQI pairs (29 bps) and LibertySwap V3 AQI pools.</p>
       <button id="deployRouterBtn" class="btn">Deploy AQIDexRouter</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Router Address:</label>
@@ -57,7 +57,7 @@
 
     <div class="card">
       <h2>Step 3 — Register New Pools After Creating Remaining Pairs</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">After you create the remaining pairs (eHEX V3, ATROPA V2+V3, TEDDY V2+V3, MINTCOIN V3), paste their addresses below (one per line) and register them before freezing.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">After you create the remaining pairs (eHEX V3, MINTCOIN V3), paste their addresses below (one per line) and register them before freezing.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
         <div>
           <h3>Register Extra V2 Pairs</h3>
@@ -94,6 +94,19 @@
 
     <div class="card">
       <h3>Console Log</h3>
+      
+    <div class="card">
+      <h2>Step 5 — Deploy AQIMarketplace (Trustless ERC-721 Marketplace)</h2>
+      <p style="color:var(--muted);font-size:0.86rem;">Non-custodial ERC-721 marketplace (supports <code>.aqi</code> Names &amp; any PulseChain ERC-721). Sellers keep NFTs in their wallet until purchased; buyers pay in PLS, AQI, pDAI, or DAI. No admin, no pause, no withdrawals, immutable fee.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <label style="font-size:0.84rem;color:var(--muted);">Immutable Fee (bps, 100 = 1%, 0 = free, max 500):
+          <input id="mktFeeBpsInput" type="number" min="0" max="500" value="100" style="width:76px;background:#080818;color:#fff;border:1px solid #1838C8;border-radius:8px;padding:6px;margin-left:6px;">
+        </label>
+        <button id="deployMktBtn" class="btn btn-sm">Deploy AQIMarketplace</button>
+      </div>
+      <input id="mktAddrInput" type="text" placeholder="Deployed AQIMarketplace address (0x…)" style="width:100%;background:#080818;color:#68E8F8;border:1px solid #1838C8;border-radius:10px;padding:9px;font-family:monospace;font-size:0.84rem;">
+    </div>
+
       <div id="deployLog" class="code-block" style="min-height:90px;">Ready. Connect your owner wallet on PulseChain (369).</div>
     </div>
   </div>
@@ -144,9 +157,10 @@
         if (!signer) await connect();
         const v2Pools = C.tokens.map((t) => t.v2Pool).filter(Boolean);
         const v3Pools = C.tokens.map((t) => t.v3Pool).filter(Boolean);
-        log("Deploying AQIDexRouter (feeWallet=" + C.dexFeeWallet + ", " + v2Pools.length + " V2 pools, " + v3Pools.length + " V3 pools)...");
+        const feeRecip = await signer.getAddress();
+        log("Deploying AQIDexRouter (" + v2Pools.length + " V2 pools, " + v3Pools.length + " V3 pools)...");
         const f = new ethers.ContractFactory(A.AQIDexRouter.abi, A.AQIDexRouter.bytecode, signer);
-        const c = await f.deploy(C.dexFeeWallet, v2Pools, 29, v3Pools);
+        const c = await f.deploy(feeRecip, v2Pools, 29, v3Pools);
         log("Tx sent: " + c.deploymentTransaction().hash);
         await c.waitForDeployment();
         const addr = await c.getAddress();
@@ -215,6 +229,25 @@
       } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
     });
   
-</script>
+
+    if ($("mktAddrInput")) $("mktAddrInput").value = localStorage.getItem("aqi_custom_marketplace") || C.marketplaceAddress || "";
+    if ($("deployMktBtn")) $("deployMktBtn").addEventListener("click", async () => {
+      try {
+        if (!signer) await connect();
+        const feeBps = Math.max(0, Math.min(500, parseInt($("mktFeeBpsInput").value || "100", 10)));
+        const feeRecip = feeBps > 0 ? await signer.getAddress() : ethers.ZeroAddress;
+        log("Deploying AQIMarketplace (immutable fee " + (feeBps / 100).toFixed(2) + "%)...");
+        const f = new ethers.ContractFactory(A.AQIMarketplace.abi, A.AQIMarketplace.bytecode, signer);
+        const c = await f.deploy(feeRecip, feeBps);
+        log("Tx sent: " + c.deploymentTransaction().hash);
+        await c.waitForDeployment();
+        const addr = await c.getAddress();
+        $("mktAddrInput").value = addr;
+        localStorage.setItem("aqi_custom_marketplace", addr);
+        log("SUCCESS! AQIMarketplace deployed at: " + addr);
+      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
+    });
+
+  </script>
 </body>
 </html>

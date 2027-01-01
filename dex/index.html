@@ -19,6 +19,9 @@
         <a href="../zodiac/">ZODIAC</a>
         <a href="../vault/" class="">LP Vault</a>
         <a href="../domains/">.aqi Names</a>
+        <a href="../#marketplace">Marketplace</a>
+        <a href="../newsletter/">Newsletter</a>
+        <a href="../zodiac/">ZODIAC</a>
         <a href="../deploy/">Deploy</a>
         <a href="https://t.me/AquarianInnovation" target="_blank">Telegram</a>
       </nav>
@@ -31,7 +34,7 @@
       <img src="../domains/aqi-banner.jpg" onerror="this.onerror=null;this.src='./aqi-banner.jpg';" alt="Aquarian Innovation Water Bearer Cosmic Banner">
       <div class="hero-overlay">
         <h1>AQI DEX · Permanent LP Vault · All-in-One App</h1>
-        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Choose V2 (Owner LP) or V3 (Vault LP for .aqi holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
+        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Choose PulseX V2 or LibertySwap V3 pools (V3 vault LP fees reward .aqi name holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
         <div class="pill-row">
           <span class="pill">Chain 369 · PulseChain</span>
           <span class="pill gold">0.30% Fixed DEX Fee</span>
@@ -108,7 +111,7 @@
 
           <div class="route-toggle">
             <button id="routeV2" class="route-opt" type="button">
-              <strong>V2 Route (Owner LP)</strong>
+              <strong>V2 Route (PulseX V2)</strong>
               <span id="v2StatusText">Checking…</span>
             </button>
             <button id="routeV3" class="route-opt active" type="button">
@@ -118,14 +121,13 @@
           </div>
 
           <div class="route-note">
-            <strong>How V2 vs V3 Fees Work:</strong> V2 routes trade through Keweecise's own V2 LPs, so those LP fees go to him. V3 routes trade through the LibertySwap pools locked in the AQI Vault, so those fees go to .aqi holders. Every swap pays a fixed 0.30% DEX fee to the owner's wallet.
+            <strong>How V2 vs V3 Works:</strong> Choose between verified PulseX V2 pools and LibertySwap V3 pools. V3 vault LP fees reward .aqi name holders. Every swap uses a fixed 0.30% protocol DEX fee.
           </div>
 
           <div class="quote-meta">
             <div><span>Selected Pool</span><strong id="quotePool" class="mono">—</strong></div>
             <div><span>Fixed DEX Fee (0.30% → Owner)</span><strong id="quoteFee">0.30%</strong></div>
             <div><span>Pool LP Fee Destination</span><strong id="quoteLpFee">—</strong></div>
-            <div><span>Owner Fee Wallet</span><strong class="mono">0xadB9…D9eC</strong></div>
           </div>
 
           <button id="swapBtn" class="btn btn-primary">Router Launching Soon (Quotes Live)</button>
@@ -136,7 +138,7 @@
           <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. Once the owner finishes adding the final V2 &amp; V3 pairs and calls <code>freezePools()</code>, the registry locks forever and ownership is renounced.</p>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Pair</th><th>V2 (Owner LP)</th><th>V3 (Vault LP)</th></tr></thead>
+              <thead><tr><th>Pair</th><th>V2 (PulseX V2)</th><th>V3 (Vault LP)</th></tr></thead>
               <tbody id="pairsTbody"></tbody>
             </table>
           </div>
