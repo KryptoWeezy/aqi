@@ -15,17 +15,14 @@ pragma solidity ^0.8.20;
 //  TOKEN ALLOWLIST (enforced on-chain, not by the front end):
 //   - A pool can be registered ONLY if its non-AQI token is on the owner's
 //     approved pair-token allowlist.
-//   - The owner sets the allowlist only during the setup window (constructor,
-//     allowPairToken / allowPairTokens). The list is configurable at setup and
-//     is not hardcoded.
-//   - freezePools() freezes the allowlist together with the pool registry.
+//   - ONLY the owner can add pair tokens, at deploy (constructor) or at any time
+//     afterwards with allowPairToken / allowPairTokens. The list is not hardcoded.
 //
-//  REGISTRY:
-//   - Owner registers LibertySwap V3 AQI pools during the setup window.
-//   - Owner may remove a pool only during the setup window.
-//   - freezePools() is one-way: locks the registry forever and renounces ownership
-//     (owner = address(0)). After that no pool can ever be added or removed and
-//     no admin function remains.
+//  REGISTRY (owner-only, add-only, forever):
+//   - ONLY the original deployer can register LibertySwap V3 AQI pools, at deploy
+//     or at any time afterwards.
+//   - No pool or pair token can ever be removed or replaced.
+//   - There is no freeze and no way to renounce or transfer ownership.
 //
 //  FEE & SECURITY:
 //   - Fixed 0.30% router protocol fee (constant FEE_BPS = 30), sent directly to the
@@ -76,8 +73,8 @@ contract AQIDexRouter {
     /// @notice Owner fee wallet (set at deploy) receiving the fixed 0.30% router protocol fee.
     address public immutable feeWallet;
 
-    address public owner;
-    bool public frozen;
+    /// @notice The deployer. Permanent: ownership cannot be renounced or transferred.
+    address public immutable owner;
 
     struct Pool {
         address token0;
@@ -101,8 +98,6 @@ contract AQIDexRouter {
 
     event PairTokenAllowed(address indexed token);
     event PoolRegistered(address indexed pool, address token0, address token1, uint24 fee);
-    event PoolRemoved(address indexed pool);
-    event PoolsFrozen(uint256 poolCount);
     event Swap(
         address indexed sender,
         address indexed pool,
@@ -115,7 +110,7 @@ contract AQIDexRouter {
     );
 
     modifier onlyOwner() {
-        require(msg.sender == owner && !frozen, "not owner");
+        require(msg.sender == owner, "not owner");
         _;
     }
 
@@ -127,7 +122,7 @@ contract AQIDexRouter {
     }
 
     /// @param _feeWallet Owner fee wallet (set at deploy) receiving the fixed 0.30% router protocol fee.
-    /// @param _initialAllowedTokens Initial approved non-AQI pair tokens (may be empty; owner can add more before freezePools()).
+    /// @param _initialAllowedTokens Initial approved non-AQI pair tokens (may be empty; owner can add more at any time).
     /// @param _initialV3Pools Initial LibertySwap V3 AQI pools to register (may be empty; each pool's other token must be allowed).
     constructor(address _feeWallet, address[] memory _initialAllowedTokens, address[] memory _initialV3Pools) {
         require(_feeWallet != address(0), "zero fee wallet");
@@ -148,15 +143,15 @@ contract AQIDexRouter {
     }
 
     // =========================================================================
-    //  Registry (owner, setup window only — permanently locked by freezePools())
+    //  Registry (owner only, add-only, forever)
     // =========================================================================
 
-    /// @notice Approve a non-AQI token for AQI pools. Only before freezePools().
+    /// @notice Approve a non-AQI token for AQI pools. Owner only, at any time.
     function allowPairToken(address token) external onlyOwner {
         _allowPairToken(token);
     }
 
-    /// @notice Batch-approve non-AQI tokens for AQI pools. Only before freezePools().
+    /// @notice Batch-approve non-AQI tokens for AQI pools. Owner only, at any time.
     function allowPairTokens(address[] calldata tokens) external onlyOwner {
         for (uint256 i = 0; i < tokens.length; i++) {
             _allowPairToken(tokens[i]);
@@ -179,28 +174,6 @@ contract AQIDexRouter {
         for (uint256 i = 0; i < list.length; i++) {
             _registerV3Pool(list[i]);
         }
-    }
-
-    /// @notice Remove a pool during the setup window only.
-    function removePool(address pool) external onlyOwner {
-        require(pools[pool].registered, "not registered");
-        delete pools[pool];
-        uint256 n = _poolList.length;
-        for (uint256 i = 0; i < n; i++) {
-            if (_poolList[i] == pool) {
-                _poolList[i] = _poolList[n - 1];
-                _poolList.pop();
-                break;
-            }
-        }
-        emit PoolRemoved(pool);
-    }
-
-    /// @notice One-way: locks the pool registry AND the pair-token allowlist forever, and renounces ownership.
-    function freezePools() external onlyOwner {
-        frozen = true;
-        owner = address(0);
-        emit PoolsFrozen(_poolList.length);
     }
 
     function _registerV3Pool(address pool) internal {

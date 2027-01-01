@@ -42,7 +42,7 @@ window.AQI_CONFIG = {
   // Approved Paired Tokens (V3 only: LibertySwap V3 Vault pools). Final list confirmed by the owner.
   tokens: [
     { symbol: "pDAI", name: "DAI from Ethereum (pDAI)", address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18, v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", v3FeeTier: 10000 },
-    { symbol: "pMINT", name: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", decimals: 18, v3Pool: "0x0cEc5C5Db2ecF572F0380bB9F7f524dfbA2e5D31", v3FeeTier: 10000 },
+    { symbol: "pMINT", name: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", decimals: 18, v3Pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31", v3FeeTier: 10000 },
     { symbol: "PLS", name: "Pulse / Wrapped PLS", address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", decimals: 18, isNative: true, v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", v3FeeTier: 10000 },
     { symbol: "pHEX", name: "HEX (PulseChain)", address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", decimals: 8, isNew: true, v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31", v3FeeTier: 10000 },
     { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, isNew: true, v3Pool: "", v3FeeTier: 10000 },
@@ -53,6 +53,19 @@ window.AQI_CONFIG = {
     { symbol: "PRVX", name: "ProveX", address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", decimals: 18, v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", v3FeeTier: 10000 },
     { symbol: "PCOCK", name: "Peacock", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", decimals: 18, v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", v3FeeTier: 10000 },
     { symbol: "WINTER", name: "WINTER", address: "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f", decimals: 18, v3Pool: "", v3FeeTier: 10000, note: "V3 pool added when the owner creates the vault WINTER position" }
+  ],
+
+  // Initial router deployment: only pairs with liquidity in LP Vault V1 (verified on-chain).
+  // The owner alone can add more tokens and pools later.
+  routerInitialTokens: [
+    { symbol: "pDAI",  address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67" },
+    { symbol: "WPLS",  address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8" },
+    { symbol: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", v3Pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31" },
+    { symbol: "CV",    address: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", v3Pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1" },
+    { symbol: "PLSX",  address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", v3Pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d" },
+    { symbol: "PRVX",  address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8" },
+    { symbol: "pHEX",  address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31" },
+    { symbol: "PCOCK", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550" }
   ],
 
   // Existing Vault V1 Locked Positions (0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95)

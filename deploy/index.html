@@ -27,7 +27,7 @@
       <img src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Banner">
       <div class="hero-overlay">
         <h1>One-Tap Deploy: Vault V2 &amp; AQI DEX Router</h1>
-        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing LibertySwap V3 AQI pools (V3 only).</p>
+        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets and the LP Vault V1 pairs (V3 only).</p>
         <div class="pill-row">
           <span class="pill gold">Fixed 0.30% DEX Fee</span>
           <span class="pill">Donation Wallet: 0x8aad…0fC8</span>
@@ -47,7 +47,8 @@
 
     <div class="card">
       <h2>Step 2 — Deploy AQIDexRouter</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). V3 only. Prefilled with the approved pair-token allowlist and the verified LibertySwap V3 AQI pools. The router registers a pool only if its non-AQI token is on the allowlist.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). V3 only. The initial allowlist and pools are only the eight pairs with liquidity in LP Vault V1: pDAI, WPLS, pMINT, CV, PLSX, PRVX, pHEX and PCOCK. Before deploying, this page checks those pools against Vault V1 on-chain. The router registers a pool only if its non-AQI token is on the allowlist.</p>
+      <pre id="initialRouterList" class="code-block" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.78rem;"></pre>
       <button id="deployRouterBtn" class="btn">Deploy AQIDexRouter</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Router Address:</label>
@@ -56,12 +57,12 @@
     </div>
 
     <div class="card">
-      <h2>Step 3 — Register New Pools After Creating Remaining Pairs</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">After you create the remaining V3 pools (eHEX, MINTCOIN, WINTER), paste their addresses below (one per line) and register them before freezing.</p>
+      <h2>Step 3 — Add More Tokens and Pools Later (Owner Only)</h2>
+      <p style="color:var(--muted);font-size:0.86rem;">Only the owner can add tokens and pools, at any time after launch. Every addition is permanent: pools cannot be removed or replaced. Add the token to the allowlist first, then register its LibertySwap V3 pool. Planned later additions: eHEX, CLOVER, MINTCOIN and WINTER.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
         <div>
-          <h3>Approved Pair-Token Allowlist (Router)</h3>
-          <p style="color:var(--muted);font-size:0.82rem;margin-top:0;">Set at router deploy from the approved list below. Add more tokens only before freezing.</p>
+          <h3>Add Pair Tokens to the Router Allowlist</h3>
+          <p style="color:var(--muted);font-size:0.82rem;margin-top:0;">Prefilled with the later tokens (eHEX, CLOVER, MINTCOIN, WINTER). Nothing is added until you press the button and sign.</p>
           <textarea id="allowlistInput" rows="4" placeholder="0x... (one approved non-AQI token address per line)" style="width:100%;background:#040712;color:#fff;border:1px solid #334155;border-radius:10px;padding:9px;font-family:monospace;font-size:0.82rem;"></textarea>
           <div style="margin-top:8px;">
             <button id="allowBtn" class="btn btn-sm">Add Tokens to Allowlist</button>
@@ -78,15 +79,13 @@
     </div>
 
     <div class="card" style="border-color:rgba(248,113,113,0.55);background:rgba(40,10,18,0.75);">
-      <h2 style="color:var(--red);">Step 4 — Permanent One-Way Freeze (IRREVERSIBLE)</h2>
-      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> Only click these AFTER every final V3 pool has been created and registered!
-        <br>• <code>freezePools()</code> on Router locks the pool list forever AND renounces ownership (<code>owner = 0x0</code>).
-        <br>• <code>freezePairs()</code> on Vault V2 locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).</p>
+      <h2 style="color:var(--red);">Step 4 — Vault V2 Permanent Pair-List Freeze (IRREVERSIBLE)</h2>
+      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> <code>freezePairs()</code> on Vault V2 locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).
+        <br>The router has no freeze. You remain its permanent owner and only you can add router tokens and pools.</p>
       <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.88rem;color:#fde68a;">
-        <input id="freezeConfirm" type="checkbox"> I confirm all final V3 pools are registered and I want to permanently lock the lists.
+        <input id="freezeConfirm" type="checkbox"> I confirm the Vault V2 pair list is final and I want to permanently lock it.
       </label>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button id="freezeRouterBtn" class="btn btn-danger">Freeze Router Pools Forever (freezePools)</button>
         <button id="freezeVaultBtn" class="btn btn-danger">Freeze Vault Pair List Forever (freezePairs)</button>
       </div>
     </div>
@@ -108,8 +107,8 @@
     </div>
   </div>
 
-  <script src="../dex/config.js"></script>
-  <script src="./artifacts.js?v=aqi-v3only"></script>
+  <script src="../dex/config.js?v=aqi-addonly"></script>
+  <script src="./artifacts.js?v=aqi-addonly"></script>
   <script>
     const C = window.AQI_CONFIG;
     const A = window.AQI_ARTIFACTS;
@@ -152,8 +151,38 @@
     $("deployRouterBtn").addEventListener("click", async () => {
       try {
         if (!signer) await connect();
-        const allowedTokens = C.tokens.map((t) => t.address);
-        const v3Pools = C.tokens.map((t) => t.v3Pool).filter(Boolean);
+        const allowedTokens = C.routerInitialTokens.map((t) => t.address);
+        const v3Pools = C.routerInitialTokens.map((t) => t.v3Pool);
+        log("Checking initial pools against LP Vault V1 on-chain...");
+        const v1 = new ethers.Contract(C.vaultV1Address, [
+          "function lockedPositionCount() view returns (uint256)",
+          "function lockedPosition(uint256) view returns (address manager, uint256 tokenId, address token0, address token1)"
+        ], signer);
+        const managerAbi = [
+          "function ownerOf(uint256) view returns (address)",
+          "function factory() view returns (address)",
+          "function positions(uint256) view returns (uint96 nonce, address operator, address token0, address token1, uint24 fee, int24 tickLower, int24 tickUpper, uint128 liquidity, uint256 feeGrowthInside0LastX128, uint256 feeGrowthInside1LastX128, uint128 tokensOwed0, uint128 tokensOwed1)"
+        ];
+        const eligible = new Map();
+        const count = Number(await v1.lockedPositionCount());
+        for (let i = 0; i < count; i++) {
+          const lp = await v1.lockedPosition(i);
+          const m = new ethers.Contract(lp.manager, managerAbi, signer);
+          const pos = await m.positions(lp.tokenId);
+          const holder = await m.ownerOf(lp.tokenId);
+          if (pos.liquidity === 0n || holder.toLowerCase() !== C.vaultV1Address.toLowerCase()) continue;
+          if (lp.manager.toLowerCase() !== C.libertyNpm.toLowerCase()) continue;
+          const factoryAddr = C.libertyFactory;
+          const fac = new ethers.Contract(factoryAddr, ["function getPool(address,address,uint24) view returns (address)"], signer);
+          const pool = await fac.getPool(pos.token0, pos.token1, pos.fee);
+          const partner = pos.token0.toLowerCase() === C.aqi.toLowerCase() ? pos.token1 : pos.token0;
+          eligible.set(pool.toLowerCase(), partner.toLowerCase());
+        }
+        for (const t of C.routerInitialTokens) {
+          if (eligible.get(t.v3Pool.toLowerCase()) !== t.address.toLowerCase()) {
+            throw new Error(t.symbol + " has no matching liquidity in LP Vault V1. Router not deployed.");
+          }
+        }
         const feeRecip = await signer.getAddress();
         log("Deploying V3-only AQIDexRouter (" + allowedTokens.length + " approved pair tokens, " + v3Pools.length + " V3 pools)...");
         const f = new ethers.ContractFactory(A.AQIDexRouter.abi, A.AQIDexRouter.bytecode, signer);
@@ -169,7 +198,14 @@
 
     const parseAddrs = (txt) => txt.split(/[\s,]+/).map((s) => s.trim()).filter((s) => /^0x[0-9a-fA-F]{40}$/.test(s));
 
-    if ($("allowlistInput")) $("allowlistInput").value = C.tokens.map((t) => t.symbol + "  " + t.address).join("\n");
+    if ($("initialRouterList")) $("initialRouterList").textContent = C.routerInitialTokens.map((t) => "AQI / " + t.symbol + "\n  token " + t.address + "\n  pool  " + t.v3Pool).join("\n");
+    if ($("allowlistInput")) {
+      const initial = new Set(C.routerInitialTokens.map((t) => t.address.toLowerCase()));
+      $("allowlistInput").value = C.tokens.filter((t) => !initial.has(t.address.toLowerCase())).map((t) => t.symbol + "  " + t.address).join("\n");
+    }
+
+    const routerAddr = () => $("routerAddrInput").value.trim() || localStorage.getItem("aqi_custom_router") || C.routerAddress || "";
+    if ($("routerAddrInput")) $("routerAddrInput").value = routerAddr();
 
     $("allowBtn").addEventListener("click", async () => {
       try {
@@ -196,20 +232,6 @@
         log("Registering " + list.length + " V3 pools... tx: " + tx.hash);
         await tx.wait();
         log("V3 pools registered!");
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-
-    $("freezeRouterBtn").addEventListener("click", async () => {
-      if (!$("freezeConfirm").checked) return log("Check the confirmation box first.");
-      try {
-        if (!signer) await connect();
-        const rAddr = $("routerAddrInput").value.trim();
-        if (!rAddr) return log("Enter deployed Router address.");
-        const r = new ethers.Contract(rAddr, A.AQIDexRouter.abi, signer);
-        const tx = await r.freezePools();
-        log("Freezing Router pools forever... tx: " + tx.hash);
-        await tx.wait();
-        log("ROUTER FROZEN FOREVER! Owner is now 0x0.");
       } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
     });
 
