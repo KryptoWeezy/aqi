@@ -8,6 +8,14 @@
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="./style.css">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
+<style>
+.aqi-credits { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #080828, #182848); border: 1px solid rgba(104,232,248,.28); color: #EBF7FF; box-shadow: 0 8px 24px rgba(8,8,24,.35); overflow-wrap: anywhere; }
+.aqi-credits h2 { margin: 0 0 10px !important; font-size: 1.02rem !important; color: #88F8F8; }
+.aqi-credits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px 20px; }
+.aqi-credits p { margin: 0; font-size: .84rem; line-height: 1.55; color: #D5ECFF; }
+.aqi-credits a { color: #68E8F8; font-weight: 600; }
+.aqi-credits .aqi-credits-thanks { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(24,56,200,.65); color: #88F8F8; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -215,6 +223,15 @@
 # 3. Click "Local Light RPC (8545)" in the RPC bar at the top of this page!</div>
       </div>
     </section>
+
+<aside class="aqi-credits" id="credits-inspiration" aria-labelledby="aqi-credits-title">
+  <h2 id="aqi-credits-title">♒ Credits &amp; Inspiration</h2>
+  <div class="aqi-credits-grid">
+    <p>Shout-out to <a href="https://x.com/CrusherHODL" target="_blank" rel="noopener">@CrusherHODL</a>, builder of <strong>Starfire-X</strong>, a privacy-first local DEX aggregator with no APIs that lets you bring your own RPC. Starfire-X inspired the AQI DEX aggregator. <a href="https://x.com/CrusherHODL/status/2138583443428852157" target="_blank" rel="noopener">View post ↗</a></p>
+    <p>Shout-out to <a href="https://x.com/DevJuyoung" target="_blank" rel="noopener">@DevJuyoung</a> and <strong>PlsDashboard</strong>: “Run your own portfolio tracker, run your own RPC, run your own aggregator.” This inspired our all-in-one app (portfolio tracker + DEX + aggregator) and our run-your-own light RPC kit. <a href="https://x.com/DevJuyoung/status/2135806026901303668" target="_blank" rel="noopener">View post ↗</a></p>
+  </div>
+  <p class="aqi-credits-thanks">Thank you for inspiring us. — Aquarian Innovation</p>
+</aside>
 
     <footer class="footer">
       Aquarian Innovation (AQI) · PulseChain (369) · 100% Free &amp; Open · <a href="https://t.me/AquarianInnovation" target="_blank">t.me/AquarianInnovation</a>
