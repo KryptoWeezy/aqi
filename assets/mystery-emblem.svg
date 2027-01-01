@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Cosmic mystery emblem">
+<defs>
+<radialGradient id="bg" cx="50%" cy="43%" r="70%"><stop offset="0" stop-color="#5423a8"/><stop offset=".48" stop-color="#21145e"/><stop offset="1" stop-color="#05091f"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#88f8f8"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+<linearGradient id="q" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f3fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="64" fill="url(#bg)"/>
+<g fill="#dffaff"><circle cx="54" cy="83" r="2.5"/><circle cx="444" cy="62" r="3"/><circle cx="466" cy="290" r="2"/><circle cx="70" cy="370" r="2"/><circle cx="403" cy="443" r="2.5"/><circle cx="119" cy="455" r="3"/><circle cx="29" cy="224" r="2"/><circle cx="350" cy="37" r="2"/><circle cx="482" cy="166" r="2"/><circle cx="170" cy="48" r="1.5"/><circle cx="281" cy="477" r="2"/></g>
+<g fill="none" stroke="url(#ring)"><circle cx="256" cy="256" r="207" stroke-width="3"/><circle cx="256" cy="256" r="190" stroke-width="1" stroke-dasharray="3 12"/><circle cx="256" cy="256" r="155" stroke-width="2" opacity=".7"/><ellipse cx="256" cy="256" rx="238" ry="91" transform="rotate(-28 256 256)" stroke-width="3"/></g>
+<circle cx="256" cy="256" r="132" fill="#0c1038" fill-opacity=".82" stroke="#68e8f8" stroke-opacity=".5" stroke-width="2"/>
+<g filter="url(#glow)" fill="none" stroke="url(#q)" stroke-width="39" stroke-linecap="round"><path d="M190 193c0-48 30-72 69-72 43 0 70 26 70 62 0 31-18 46-43 59-22 12-28 24-28 47"/></g>
+<circle cx="258" cy="351" r="23" fill="url(#q)" filter="url(#glow)"/>
+<g fill="#e0fbff"><path d="M438 354l9 25 25 9-25 9-9 25-9-25-25-9 25-9z"/><path d="M75 142l6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/><path d="M256 20l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+<path d="M157 410c18-15 33-15 50 0s32 15 49 0 32-15 49 0 32 15 50 0" fill="none" stroke="#68e8f8" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+</svg>

@@ -267,11 +267,12 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 
 #tab-mystery{padding-top:12px;background:radial-gradient(circle at 50% 30%,#21104d,#080818 75%)}
 #tab-mystery .tab-arrow{display:none}
-.zodiac-card-logo{display:block;width:112px;height:112px;object-fit:contain;border-radius:18px;margin:0 0 5px;box-shadow:0 0 18px rgba(168,85,247,.55),0 0 36px rgba(104,232,248,.22)}
-.zodiac-teaser-logo{display:block;width:min(100%,170px);height:auto;margin:0 auto 14px;border-radius:20px;box-shadow:0 0 28px rgba(192,132,252,.55),0 0 50px rgba(104,232,248,.2)}
-.zodiac-panel-logo{display:block;width:min(78vw,320px);height:auto;margin:28px auto 28px;border-radius:24px;box-shadow:0 0 35px rgba(192,132,252,.6),0 0 80px rgba(104,232,248,.3)}
+.mystery-card-logo{display:block;width:112px;height:112px;object-fit:contain;border-radius:18px;margin:0 0 5px;box-shadow:0 0 18px rgba(168,85,247,.55),0 0 36px rgba(104,232,248,.22)}
+.mystery-teaser-logo{display:block;width:min(100%,170px);height:auto;margin:0 auto 14px;border-radius:20px;box-shadow:0 0 28px rgba(192,132,252,.55),0 0 50px rgba(104,232,248,.2)}
+.mystery-panel-logo{display:block;width:min(78vw,320px);height:auto;margin:28px auto 28px;border-radius:24px;box-shadow:0 0 35px rgba(192,132,252,.6),0 0 80px rgba(104,232,248,.3)}
 .mystery::before{display:none}
 </style>
+<link rel="stylesheet" href="../assets/transparency.css?v=20270101-2">
 </head>
 <body>
 <div class="wrap">
@@ -290,13 +291,14 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 <div>
 <div class="kicker">♒ STANDALONE ECOSYSTEM · PULSECHAIN</div>
 <h1 id="hero-title"><span class="brand-title">Aquarian Innovation:</span> <span class="grad ecosystem-title">The Self-Retirement Ecosystem</span></h1>
-<div class="tagline">Build. Trade. Earn. Retire.</div>
-<p class="hero-lead">Inspired by great ideas. Built independently. A connected PulseChain ecosystem for working toward financial freedom from your own wallet, with AQI at the center.</p>
+<div class="tagline">Build. Trade. Earn. Grow.</div>
+<p class="hero-lead">Inspired by great ideas. Built independently. A connected PulseChain economy with AQI at the center, built so .aqi holders share real on-chain trading fees.</p>
 <div class="actions"><a class="btn" href="#vision" data-go="vision">Explore the Ecosystem ↓</a><a class="btn ghost" href="../domains/">Claim your .aqi name →</a></div>
 </div>
 </div>
 </section>
 
+<nav class="fd-jump" aria-label="Live ecosystem details"><a href="#earn-lp-fees">💎 How to earn LP fees</a><a href="#live-fees">📊 Live fees &amp; liquidity</a><a href="#phase-2">🚀 Phase 2</a><a href="#tested-transparent">🛡️ Tested &amp; Transparent</a></nav>
 <div class="facts">
 <div class="fact"><b>1,000,000,000</b><span>Initial AQI supply</span></div>
 <div class="fact"><b>0%</b><span>AQI transfer tax</span></div>
@@ -309,18 +311,18 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 <div class="explore-grid"><button class="tab" type="button" role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="true" tabindex="0" data-tab="vision"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🌊</span><span class="tab-title">Vision</span><span class="tab-sub">One Connected Ecosystem</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <a class="nav-card" href="../#whitepapers"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">📜</span><span class="tab-title">White Papers</span><span class="tab-sub">Our Vision &amp; Details</span><span class="tab-arrow" aria-hidden="true">›</span></a>
 <button class="tab" type="button" role="tab" id="tab-dex" aria-controls="panel-dex" aria-selected="false" tabindex="-1" data-tab="dex"><span class="card-art" style="background-image:url(./card-dex.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">⚡</span><span class="tab-title">DEX</span><span class="tab-sub">Trade with AQI</span><span class="tab-arrow" aria-hidden="true">›</span></button>
-<button class="tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault"><span class="card-art" style="background-image:url(./card-vault.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🔒</span><span class="tab-title">LP Vaults</span><span class="tab-sub">V1 &amp; Future V2</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault"><span class="card-art" style="background-image:url(./card-vault.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🔒</span><span class="tab-title">LP Vaults</span><span class="tab-sub">V1 &amp; Phase 2</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-names" aria-controls="panel-names" aria-selected="false" tabindex="-1" data-tab="names"><span class="card-art" style="background-image:url(./card-names.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">💎</span><span class="tab-title">.aqi Names</span><span class="tab-sub">Your Identity</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-inspirations" aria-controls="panel-inspirations" aria-selected="false" tabindex="-1" data-tab="inspirations"><span class="card-art" style="background-image:url(./card-inspirations.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">✦</span><span class="tab-title">Inspirations</span><span class="tab-sub">Our Foundation</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-holders" aria-controls="panel-holders" aria-selected="false" tabindex="-1" data-tab="holders"><span class="card-art" style="background-image:url(./card-names.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🐋</span><span class="tab-title">Holders</span><span class="tab-sub">Ocean Tier Guide</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <a class="nav-card" href="../newsletter/"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">📰</span><span class="tab-title">Newsletter</span><span class="tab-sub">Aquarian Innovation Weekly</span><span class="tab-arrow" aria-hidden="true">›</span></a>
-<button class="tab" type="button" role="tab" id="tab-mystery" aria-controls="panel-mystery" aria-selected="false" tabindex="-1" data-tab="mystery"><img class="zodiac-card-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy"><span class="tab-title">ZODIAC</span><span class="tab-sub">Mystery Mining Contract dropping February 3rd.</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-mystery" aria-controls="panel-mystery" aria-selected="false" tabindex="-1" data-tab="mystery"><img class="mystery-card-logo" src="../assets/mystery-emblem.svg" alt="Cosmic mystery emblem" width="1024" height="1024" loading="lazy"><span class="tab-title">Mystery</span><span class="tab-sub">Mystery Mining Contract dropping February 3rd.</span><span class="tab-arrow" aria-hidden="true">›</span></button>
 <button class="tab" type="button" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1" data-tab="roadmap"><span class="card-art" style="background-image:url(./card-roadmap.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🚀</span><span class="tab-title">Roadmap</span><span class="tab-sub">The Future</span><span class="tab-arrow" aria-hidden="true">›</span></button></div>
 </section>
 
 <div class="explorer" id="explore">
 <nav class="tabs-wrap" aria-label="Self-Retirement Ecosystem">
-<div class="tabs"><button type="button" class="mini-tab" data-mini="vision" aria-controls="panel-vision">♒ Vision</button><a class="mini-tab" href="../#whitepapers">📜 White Papers ↗</a><button type="button" class="mini-tab" data-mini="dex" aria-controls="panel-dex">⚡ DEX</button><button type="button" class="mini-tab" data-mini="vault" aria-controls="panel-vault">🔒 LP Vaults</button><button type="button" class="mini-tab" data-mini="names" aria-controls="panel-names">💎 .aqi Names</button><button type="button" class="mini-tab" data-mini="inspirations" aria-controls="panel-inspirations">✦ Inspirations</button><button type="button" class="mini-tab" data-mini="holders" aria-controls="panel-holders">🐋 Holders</button><a class="mini-tab" href="../newsletter/">📰 Newsletter ↗</a><button type="button" class="mini-tab" data-mini="mystery" aria-controls="panel-mystery">✧ ZODIAC</button><button type="button" class="mini-tab" data-mini="roadmap" aria-controls="panel-roadmap">🚀 Roadmap</button></div>
+<div class="tabs"><button type="button" class="mini-tab" data-mini="vision" aria-controls="panel-vision">♒ Vision</button><a class="mini-tab" href="../#whitepapers">📜 White Papers ↗</a><button type="button" class="mini-tab" data-mini="dex" aria-controls="panel-dex">⚡ DEX</button><button type="button" class="mini-tab" data-mini="vault" aria-controls="panel-vault">🔒 LP Vaults</button><button type="button" class="mini-tab" data-mini="names" aria-controls="panel-names">💎 .aqi Names</button><button type="button" class="mini-tab" data-mini="inspirations" aria-controls="panel-inspirations">✦ Inspirations</button><button type="button" class="mini-tab" data-mini="holders" aria-controls="panel-holders">🐋 Holders</button><a class="mini-tab" href="../newsletter/">📰 Newsletter ↗</a><button type="button" class="mini-tab" data-mini="mystery" aria-controls="panel-mystery">✧ Mystery</button><button type="button" class="mini-tab" data-mini="roadmap" aria-controls="panel-roadmap">🚀 Roadmap</button></div>
 </nav>
 
 <section class="panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" tabindex="0">
@@ -337,8 +339,8 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </div>
 <button type="button" class="coin-button" data-go="vision" aria-label="AQI, the center of the ecosystem"><img src="./aqi-ocean-coin.webp" alt="Glowing AQI coin surrounded by ocean water" width="372" height="265"></button>
 <div class="overview-card mystery-box">
-<img class="zodiac-teaser-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy">
-<h2>Mystery Mining Contract dropping February 3rd.</h2>
+<img class="mystery-teaser-logo" src="../assets/mystery-emblem.svg" alt="Cosmic mystery emblem" width="1024" height="1024" loading="lazy">
+<h2>Mystery Mining Contract dropping February 3rd.</h2><a class="link" href="../mystery/">Enter the mystery →</a>
 </div>
 </section>
 <div class="flow">
@@ -358,7 +360,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 <article class="card"><div class="card-top"><span class="icon">💻</span><span class="badge live">Live</span></div><h3>Downloadable App &amp; Light RPC</h3><p>Download the AQI app and run it locally with your own lightweight PulseChain RPC.</p><a class="link" href="../dex/#selfhost">Get the App →</a></article>
 <article class="card"><div class="card-top"><span class="icon">📰</span><span class="badge live">Live</span></div><h3>Aquarian Innovation Weekly</h3><p>A free newsletter every Monday and Friday covering AQI, HexBond and minter.finance.</p><a class="link" href="../newsletter/">Read the Newsletter →</a></article>
 <article class="card"><div class="card-top"><span class="icon">🛡️</span><span class="badge live">Live</span></div><h3>Self-Custody &amp; Transparency</h3><p>You hold your assets and sign from your own wallet. The project owner signs every owner transaction, and those actions are visible on-chain for anyone to verify.</p><a class="link" href="https://github.com/KryptoWeezy/aqi" target="_blank" rel="noopener">View the Source →</a></article>
-<article class="card"><div class="card-top"><span class="icon">🚀</span><span class="badge planned">Planned</span></div><h3>V2 Expansion</h3><p>More AQI pairs and a separate liquidity vault, planned for February 14, 2027.</p><button class="link" type="button" data-go="roadmap">See the Roadmap →</button></article>
+<article class="card"><div class="card-top"><span class="icon">🚀</span><span class="badge planned">Phase 2: In Development 🚧 — launching Feb 14</span></div><h3>AQI DEX Phase 2 (Feb 14) — still V3-only</h3><p>More AQI pairs and a separate liquidity vault, planned for February 14, 2027.</p><button class="link" type="button" data-go="roadmap">See the Roadmap →</button></article>
 </div>
 </section>
 
@@ -376,13 +378,13 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 
 <section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" tabindex="0" hidden>
 <div class="section-head"><div class="kicker">03 · Liquidity Vault</div><h2>Locked forever. <span class="grad">Rewarding the community.</span></h2><p>Permanent LP Vault V1 is the liquidity foundation of Aquarian Innovation.</p></div>
-<article class="card feature"><div class="card-top"><h3 style="margin:0">Permanent LP Vault V1</h3><span class="badge live">Live</span></div><p>Sealed with eight pairs. No new pairs will be added to V1, while liquidity can always be added to the existing ones.</p><div class="pairs"><span class="pair"><small>AQI /</small> pDAI</span><span class="pair"><small>AQI /</small> WPLS</span><span class="pair"><small>AQI /</small> pMINT</span><span class="pair"><small>AQI /</small> CV</span><span class="pair"><small>AQI /</small> PLSX</span><span class="pair"><small>AQI /</small> PRVX</span><span class="pair"><small>AQI /</small> pHEX</span><span class="pair"><small>AQI /</small> PCOCK</span></div><a class="link" href="../vault/">Open Permanent LP Vault →</a></article>
+<article class="card feature"><div class="card-top"><h3 style="margin:0">Permanent LP Vault V1</h3><span class="badge live">Live · Sealed, 8 pairs</span></div><p>Sealed with eight pairs. No new pairs will be added to V1, while liquidity can always be added to the existing ones.</p><div class="pairs"><span class="pair"><small>AQI /</small> pDAI</span><span class="pair"><small>AQI /</small> WPLS</span><span class="pair"><small>AQI /</small> pMINT</span><span class="pair"><small>AQI /</small> CV</span><span class="pair"><small>AQI /</small> PLSX</span><span class="pair"><small>AQI /</small> PRVX</span><span class="pair"><small>AQI /</small> pHEX</span><span class="pair"><small>AQI /</small> PCOCK</span></div><a class="link" href="../vault/">Open Permanent LP Vault →</a></article>
 <div class="grid">
 <article class="card"><div class="card-top"><span class="icon">♾️</span><span class="badge live">Live</span></div><h3>Permanent principal</h3><p>Once liquidity enters the vault, the principal can never be withdrawn.</p></article>
 <article class="card"><div class="card-top"><span class="icon">＋</span><span class="badge live">Live</span></div><h3>Always open to more LP</h3><p>Add liquidity to any of the eight existing pairs at any time, and strengthen the foundation.</p></article>
 <article class="card"><div class="card-top"><span class="icon">✧</span><span class="badge live">Live</span></div><h3>100% to .aqi holders</h3><p>All V3 LP fees earned by positions in the vault go to registered .aqi name holders, who can claim their rewards.</p><a class="link" href="../domains/">Get a .aqi name →</a></article>
 </div>
-<article class="card" style="margin-top:18px"><div class="card-top"><h3 style="margin:0">LP Vault V2</h3><span class="badge planned">Planned</span></div><p>A separate permanent liquidity vault is planned for February 14, 2027, alongside the V2 expansion. Vault V1 keeps its existing rules.</p><button class="link" type="button" data-go="roadmap">View the V2 Roadmap →</button></article>
+<article class="card" style="margin-top:18px"><div class="card-top"><h3 style="margin:0">Permanent LP Vault Phase 2</h3><span class="badge planned">Planned</span></div><p>A separate permanent liquidity vault is planned for February 14, 2027, alongside the Phase 2 expansion. Vault V1 keeps its existing rules.</p><button class="link" type="button" data-go="roadmap">View the Phase 2 Roadmap →</button></article>
 </section>
 
 <section class="panel" id="panel-names" role="tabpanel" aria-labelledby="tab-names" tabindex="0" hidden>
@@ -409,12 +411,12 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </article>
 <article class="card inspiration"><div class="card-top"><img class="logo" src="https://hexbond.org/hexbond-logo.jpg" alt="HexBond logo" width="76" height="76" loading="lazy"></div><h3>HexBond</h3><p class="label">A shout-out to HexBond — HBE, HBV and cxUSD.</p>
 <div class="inspiration-detail"><h4>What Aquarian Innovation took from it</h4><p>Real, time-based rewards and stable-value thinking, bringing a long-term perspective to the way Aquarian Innovation is built.</p></div>
-<div class="inspiration-detail benefit"><h4>How .aqi holders benefit <span class="badge live">Live</span></h4><p>This shapes AQI’s focus on passive income for .aqi holders, with pDAI as the ecosystem’s stablecoin exit.</p></div>
+<div class="inspiration-detail benefit"><h4>How .aqi holders benefit <span class="badge live">Live</span></h4><p>This shapes AQI’s focus on sharing real on-chain trading fees with .aqi holders, with pDAI as the ecosystem’s stablecoin exit.</p></div>
 </article>
 </div>
 <p class="note">These ecosystems are sources of inspiration only. Aquarian Innovation is independent; no partnership or endorsement is implied.</p>
 <article class="card feature founder"><div class="card-top"><div><div class="kicker" style="margin-bottom:5px">Long-term thinking</div><h3 style="margin:0">Founder Alignment</h3></div></div>
-<p>The founder, <a href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy</a>, holds major long-term positions in each of these ecosystems — pMINT, minter.finance and HexBond — and aims to put that experience and those positions to work for the AQI ecosystem. The goal is to help create more passive income, future mining opportunities and rewards for .aqi holders.</p>
+<p>The founder, <a href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy</a>, holds major long-term positions in each of these ecosystems — pMINT, minter.finance and HexBond — and aims to put that experience and those positions to work for the AQI ecosystem. The goal is to deepen on-chain activity, future mining opportunities and fee-sharing for .aqi holders.</p>
 <p style="margin:0;font-size:.84rem">This describes the founder’s vision and intent. Future features and rewards are goals, not guarantees of returns.</p></article>
 <article class="card feature stable" style="margin-top:24px"><div class="card-top"><span class="icon">💵</span><span class="badge live">Live</span></div><h3>pDAI — the stable exit</h3><p>Stablecoins are central to the long-term plan. pDAI is the stablecoin exit asset of the ecosystem, and AQI / pDAI is one of the eight Permanent LP Vault V1 pairs.</p><a class="link" href="../vault/">View the V1 pairs →</a></article>
 </section>
@@ -432,24 +434,95 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </section>
 
 <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
-<div class="section-head"><div class="kicker">06 · Roadmap</div><h2>V1 lays the foundation. <span class="grad">V2 expands it.</span></h2><p>One generation at a time. V1 keeps its rules, and V2 launches as a separate set of contracts within the same ecosystem.</p></div>
+<div class="section-head"><div class="kicker">06 · Roadmap</div><h2>V1 lays the foundation. <span class="grad">Phase 2 expands it.</span></h2><p><strong>AQI DEX Phase 2 (Feb 14) — still V3-only</strong></p><p>One generation at a time. V1 keeps its rules, and Phase 2 launches as a separate set of contracts within the same ecosystem.</p></div>
 <div class="roadmap">
 <article class="card feature"><div class="card-top"><span class="date" style="margin:0">Phase 1 · Now</span></div><h3>V1 — The Foundation</h3><ul><li><strong>Permanent LP Vault V1</strong> <span class="badge live">Live</span></li><li><strong>.aqi Name Service</strong> <span class="badge live">Live</span></li><li><strong>V3-only DEX router</strong>, sealed to the eight V1 pairs <span class="badge dev">In development</span></li><li><strong>AQI NFT Marketplace</strong>, launching with V1 <span class="badge dev">In development</span></li></ul></article>
-<article class="card"><div class="card-top"><span class="date" style="margin:0">February 3, 2027</span><span class="badge planned">Planned</span></div><h3>A new chapter</h3><p>Something new joins the Aquarian Innovation ecosystem between the V1 foundation and the V2 expansion.</p><button class="link" type="button" data-go="mystery">See the February 3 teaser →</button></article>
-<article class="card feature"><div class="card-top"><span class="date" style="margin:0">February 14, 2027</span><span class="badge planned">Planned</span></div><h3>V2 — The Expansion</h3><p>Separate V2 DEX router contracts and a separate V2 permanent liquidity vault bring more AQI trading pairs, starting with:</p><ul><li><strong>AQI / MINTCOIN</strong></li><li><strong>AQI / WINTER</strong></li><li><strong>AQI / CLOVER</strong></li><li><strong>AQI / eHEX</strong></li></ul><p style="margin:4px 0 0">Additional pairs may follow. V1 remains unchanged.</p></article>
+<article class="card"><div class="card-top"><span class="date" style="margin:0">February 3, 2027</span><span class="badge planned">Planned</span></div><h3>A new chapter</h3><p>Something new joins the Aquarian Innovation ecosystem between the V1 foundation and the Phase 2 expansion.</p><button class="link" type="button" data-go="mystery">See the February 3 teaser →</button></article>
+<article class="card feature"><div class="card-top"><span class="date" style="margin:0">February 14, 2027</span><span class="badge planned">Phase 2: In Development 🚧 — launching Feb 14</span></div><h3>AQI DEX Phase 2 (Feb 14) — still V3-only</h3><p>Separate Phase 2 DEX router contracts and a separate Phase 2 permanent liquidity vault bring more AQI trading pairs, starting with:</p><ul><li><strong>AQI / MINTCOIN</strong></li><li><strong>AQI / WINTER</strong></li><li><strong>AQI / CLOVER</strong></li><li><strong>AQI / eHEX</strong></li></ul><p style="margin:4px 0 0">Additional pairs may follow. V1 remains unchanged.</p></article>
 </div>
 <div class="legend">Status: <span class="badge live">Live</span> <span class="badge dev">In development</span> <span class="badge planned">Planned</span></div>
 </section>
 
 <section class="panel" id="panel-mystery" role="tabpanel" aria-labelledby="tab-mystery" tabindex="0" hidden>
-<div class="mystery"><div><img class="zodiac-panel-logo" src="./zodiac-logo.jpg" alt="ZODIAC logo" width="1024" height="1024" loading="lazy"><p>Mystery Mining Contract dropping February 3rd.</p></div></div>
+<div class="mystery"><div><a href="../mystery/"><img class="mystery-panel-logo" src="../assets/mystery-emblem.svg" alt="Cosmic mystery emblem" width="512" height="512" loading="lazy"></a><p>Mystery Mining Contract dropping February 3rd.</p><a class="btn" href="../mystery/">Enter the mystery →</a></div></div>
 </section>
 </div>
 
 
+<section class="fd-section" id="earn-lp-fees">
+<div class="fd-kicker">💎 .aqi Identity · Vault V1</div>
+<h2>How to earn <span>LP fees</span></h2>
+<p>The Self-Retirement Economy is built so .aqi holders share real on-chain trading fees. 100% of the V3 trading fees earned by vault-locked positions go to registered .aqi holders.</p>
+<div class="fd-grid three">
+<div class="fd-box"><span class="fd-icon">🪪</span><h3>1. Register a .aqi name</h3><p>Create your .aqi name. AQI used for current .aqi registration is burned to dEaD.</p></div>
+<div class="fd-box"><span class="fd-icon">🔒</span><h3>2. Hold it</h3><p>Hold your name and connect it once to Vault V1. On the vault page, connect your wallet and use <strong>Claim .aqi Rewards</strong>; it offers this one-time vault registration. Your name shares in harvests after that registration.</p></div>
+<div class="fd-box"><span class="fd-icon">✨</span><h3>3. Claim your share</h3><p>Claim your share of the Permanent LP Vault's V3 trading fees. Every claim pays the current owner of the .aqi name, while the LP principal stays locked forever.</p></div>
+</div>
+<div class="fd-actions"><a class="fd-btn" href="../domains/">Register a .aqi name →</a><a class="fd-btn ghost" href="../vault/">Open Vault V1 →</a></div>
+</section>
+<section class="fd-section" id="live-fees" data-mode="summary">
+<div class="fd-head"><div><div class="fd-kicker">🌌 Live on PulseChain</div><h2>Live Vault <span>Fee Summary</span></h2></div></div>
+<div class="fd-badges"><span class="fd-badge">🔒 Vault V1 · Sealed, 8 pairs</span><span class="fd-badge">100% of LP fees → registered .aqi holders</span></div>
+<div class="fd-status"><p data-fd="status" aria-live="polite">Connecting to PulseChain…</p><button class="fd-btn ghost" type="button" id="fdRefresh">↻ Refresh</button></div>
+<div class="fd-grid">
+<div class="fd-box fd-stat"><span class="fd-label">🔒 Liquidity locked</span><strong class="fd-value" data-fd="liquidity">Loading…</strong><span class="fd-sub" data-fd="liquiditySub">8 Vault V1 positions</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">✨ Total fees generated</span><strong class="fd-value" data-fd="generated">Loading…</strong><span class="fd-sub">Uncollected + collected fees</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">⏳ Uncollected fees</span><strong class="fd-value" data-fd="uncollected">Loading…</strong><span class="fd-sub">Fees waiting in the 8 V3 positions</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">📥 Collected fees</span><strong class="fd-value" data-fd="collected">Loading…</strong><span class="fd-sub">Harvested into Vault V1</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">💎 Claimed by .aqi holders</span><strong class="fd-value" data-fd="claimed">Loading…</strong><span class="fd-sub">Distributed to .aqi name owners</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">🔥 AQI burned</span><strong class="fd-value" data-fd="burned">Loading…</strong><span class="fd-sub">All AQI held at burn addresses</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">🌊 Circulating AQI</span><strong class="fd-value" data-fd="circulating">Loading…</strong><span class="fd-sub">Open, tradeable pool reserves</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">♾️ LP principal</span><strong class="fd-value">Locked forever</strong><span class="fd-sub">8 LibertySwap V3 positions</span></div>
+</div>
+
+<p class="fd-small">Estimated values use current on-chain V3 spot prices, anchored to AQI / pDAI. pDAI is a PulseChain stablecoin; these estimates are separate from USD prices.</p>
+<div class="fd-statement" style="margin-top:16px"><p>Rewards come from real trading fees and vary with trading volume.</p></div>
+<div class="fd-risks"><h3>Risks, plainly stated</h3><ul>
+<li>Fees depend on trading volume.</li>
+<li>Token prices can drop.</li>
+<li>V3 positions can go out of range and earn less.</li>
+<li>Smart contracts can have bugs. Tests passed; no paid audit yet.</li>
+</ul></div>
+<div class="fd-actions"><a class="fd-btn ghost" href="../vault/#live-fees">View all 8 positions and fees by token →</a></div>
+</section>
+<section class="fd-section fd-phase" id="phase-2">
+<div class="fd-kicker">🚀 The next chapter</div>
+<h2>AQI DEX Phase 2 <span>(Feb 14) — still V3-only</span></h2>
+<div class="fd-badges"><span class="fd-badge">Phase 2: In Development 🚧 — launching Feb 14</span></div>
+<p>We're building Phase 2 right now: a separate expansion of the AQI DEX and a separate permanent LP vault, still using LibertySwap V3 only.</p>
+<div class="fd-pairs"><span>✨ AQI / eHEX</span><span>✨ AQI / CLOVER</span><span>✨ AQI / MINTCOIN</span><span>✨ AQI / WINTER</span></div>
+<div class="fd-box"><h3>Phase 2 rewards: 🔒 revealed Feb 14.</h3><p>Follow Aquarian Innovation on Telegram for the February 14 reveal.</p></div>
+<div class="fd-actions"><a class="fd-btn" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Follow on Telegram ↗</a></div>
+</section>
+<section class="fd-section" id="tested-transparent">
+<div class="fd-kicker">🛡️ Aquarian Innovation Engineering</div>
+<h2>Tested &amp; <span>Transparent</span></h2>
+<div class="fd-proof"><div><div class="fd-count">191 / 191</div></div><div><strong>Automated contract tests passed</strong><p>January 1, 2027 (ET) · 0 failed · 0 skipped · includes PulseChain fork tests</p></div></div>
+<div class="fd-grid three">
+<div class="fd-box"><span class="fd-icon">⚡</span><h3>Sealed V1 router</h3><p>Eight fixed AQI pairs, V3-only routing, and no owner powers. No one can add or change its pairs after deployment.</p></div>
+<div class="fd-box"><span class="fd-icon">💎</span><h3>Claims pay the right owner</h3><p>Vault fee claims pay the current owner of each registered .aqi name.</p></div>
+<div class="fd-box"><span class="fd-icon">🔒</span><h3>Permanent LP principal</h3><p>Locked LP principal cannot be withdrawn. Only fees are collected for .aqi holders.</p></div>
+</div>
+<h3 class="fd-title">🌊 Where everything goes</h3>
+<div class="fd-flow" role="list" aria-label="V3 liquidity fee flow">
+<div class="fd-box" role="listitem"><span class="fd-icon">🔁</span><h3>Swaps on the 8 vault pairs</h3><p>Trading generates V3 liquidity fees</p></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">🔒</span><h3>V3 fees in the Permanent LP Vault</h3><p>100% for registered .aqi holders</p></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">💎</span><h3>Claimable by registered .aqi holders</h3><p>Paid to each name's current owner</p></div>
+</div>
+<div class="fd-flow" role="list" aria-label=".aqi registration burn flow">
+<div class="fd-box" role="listitem"><span class="fd-icon">🪪</span><h3>AQI used for .aqi registration</h3></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">🔥</span><h3>Burned to dEaD</h3><p>Permanently removed from circulation</p></div>
+</div>
+<p class="fd-small">Swaps through the AQI DEX router also carry a separate fixed 0.30% router protocol fee, sent to the protocol fee recipient set when the router is deployed. It does not reduce the 100% share of vault LP fees allocated to .aqi holders.</p>
+<div class="fd-box" style="margin-top:16px"><h3>🚀 Router &amp; Marketplace deployment</h3><p>The router and marketplace contract addresses, along with PulseScan verification badges, will be posted here after deployment on January 2, 2027.</p></div>
+<div class="fd-actions"><a class="fd-btn" href="https://github.com/KryptoWeezy/aqi/commit/a46c2dab0da7fec6f638ac306884deeed96b48cc" target="_blank" rel="noopener">View sealed router contract commit ↗</a><a class="fd-btn ghost" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener">Vault V1 on PulseScan ↗</a></div>
+</section>
 <section class="official-brand"><img src="../domains/aqi-banner.jpg" alt="Official Aquarian Innovation Cosmic Water Bearer Banner" width="1200" height="400" loading="lazy"></section>
 <section class="community"><div><h2>Join the Aquarian community.</h2><p>Follow every launch and announcement with Aquarian Innovation.</p></div><div class="actions"><a class="btn" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Join Telegram ↗</a><a class="btn ghost" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy on X ↗</a></div></section>
-<footer><nav aria-label="Footer"><a href="../">AQI Home</a><a href="../dex/">DEX</a><a href="../vault/">Vault</a><a href="../domains/">.aqi Names</a><a href="../newsletter/">Newsletter</a><a href="../#whitepapers">White Papers</a><a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Telegram</a></nav><p>♒ Aquarian Innovation (AQI) · PulseChain</p><p>I created AQI &amp; hold these. Research, not financial advice. Returns are not guaranteed.</p></footer>
+<footer><nav aria-label="Footer"><a href="../">AQI Home</a><a href="../dex/">DEX</a><a href="../vault/">Vault</a><a href="../domains/">.aqi Names</a><a href="../newsletter/">Newsletter</a><a href="../#whitepapers">White Papers</a><a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Telegram</a></nav><p>♒ Aquarian Innovation (AQI) · PulseChain</p><p>I created AQI &amp; hold these. Research, not financial advice. Returns are not guaranteed.</p><small class="aqi-financial-note" style="display:block;width:100%;flex-basis:100%;clear:both;margin:10px 0 0;font-size:.74rem;line-height:1.5;text-align:center;font-weight:400;">Not financial advice. Rewards depend on on-chain trading activity.</small></footer>
 </div>
 <script>
 (function(){
@@ -500,5 +573,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
  });
 })();
 </script>
+<script src="../dex/config.js?v=aqi-sealed-v1"></script>
+<script src="../assets/transparency.js?v=20270101-2"></script>
 </body>
 </html>

@@ -37,7 +37,7 @@ jobs:
           if [ -d vault ]; then cp -a vault _site/vault; fi
           if [ -d dex ]; then cp -a dex _site/dex; fi
           if [ -d deploy ]; then cp -a deploy _site/deploy; fi
-          if [ -d zodiac ]; then cp -a zodiac _site/zodiac; fi
+          if [ -d mystery ]; then cp -a mystery _site/mystery; fi
           if [ -d ecosystem ]; then cp -a ecosystem _site/ecosystem; fi
           if [ -d whitepaper ]; then cp -a whitepaper _site/whitepaper; fi
           # Decode ecosystem images uploaded as text through the GitHub connector.

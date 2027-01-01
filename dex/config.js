@@ -17,7 +17,7 @@ window.AQI_CONFIG = {
   aqins: "0x7be9e392e91a30b1d034125ddbf08f64724c3c41",
   vaultV1Address: "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
 
-  // Router, Vault V2 and Marketplace (leave empty until owner deploys from /deploy/)
+  // Router, Phase 2 Vault and Marketplace (leave empty until owner deploys from /deploy/)
   routerAddress: "",
   vaultV2Address: "",
   marketplaceAddress: "",
@@ -64,7 +64,7 @@ window.AQI_CONFIG = {
     { symbol: "PCOCK", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550" }
   ],
 
-  // Coming in V2 (Feb 14, 2027). Token-level listing only.
+  // AQI DEX Phase 2 (Feb 14) — still V3-only. Token-level listing only.
   v2Tokens: [
     { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, v3Pool: "", v3FeeTier: 10000 },
     { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, v3Pool: "", v3FeeTier: 10000 },

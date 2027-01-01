@@ -113,7 +113,7 @@
       "AQI / pHEX",
       "AQI / PCOCK"
     ],
-    "pairList": "Closed by the owner on January 1, 2027. New pairs go to V2. The deployed V1 contract has no permanent freeze function.",
+    "pairList": "Closed by the owner on January 1, 2027. New pairs go to Phase 2. The deployed V1 contract has no permanent freeze function.",
     "actions": [
       "Add liquidity to existing locked positions",
       "Harvest and claim fees"
@@ -121,7 +121,7 @@
     "lpFees": "100% of V3 LP fees from positions locked in the vault go to registered .aqi name holders"
   },
   "vaultV2": {
-    "status": "Coming in V2 (Feb 14, 2027)",
+    "status": "AQI DEX Phase 2 (Feb 14) — still V3-only",
     "launchDate": "2027-02-14",
     "contract": "pending-deploy",
     "type": "LibertySwap V3",
@@ -133,7 +133,7 @@
         "decimals": 8,
         "libertySwapV3Pool": null,
         "type": "LibertySwap V3",
-        "status": "Coming in V2"
+        "status": "AQI DEX Phase 2 (Feb 14) — still V3-only"
       },
       {
         "pair": "AQI / CLOVER",
@@ -142,7 +142,7 @@
         "decimals": 18,
         "libertySwapV3Pool": null,
         "type": "LibertySwap V3",
-        "status": "Coming in V2"
+        "status": "AQI DEX Phase 2 (Feb 14) — still V3-only"
       },
       {
         "pair": "AQI / MINTCOIN",
@@ -151,7 +151,7 @@
         "decimals": 18,
         "libertySwapV3Pool": null,
         "type": "LibertySwap V3",
-        "status": "Coming in V2"
+        "status": "AQI DEX Phase 2 (Feb 14) — still V3-only"
       },
       {
         "pair": "AQI / WINTER",
@@ -160,10 +160,10 @@
         "decimals": 18,
         "libertySwapV3Pool": null,
         "type": "LibertySwap V3",
-        "status": "Coming in V2"
+        "status": "AQI DEX Phase 2 (Feb 14) — still V3-only"
       }
     ],
-    "note": "Additional approved V3 pairs will be announced before the V2 launch."
+    "note": "Additional approved V3 pairs will be announced before the Phase 2 launch."
   },
   "vaultV1Positions": [
     {
@@ -278,7 +278,7 @@
     "domains": "https://kryptoweezy.github.io/aqi/domains/",
     "marketplace": "https://kryptoweezy.github.io/aqi/#marketplace",
     "newsletter": "https://kryptoweezy.github.io/aqi/newsletter/",
-    "zodiac": "https://kryptoweezy.github.io/aqi/zodiac/"
+    "mystery": "https://kryptoweezy.github.io/aqi/mystery/"
   },
   "marketplace": {
     "eligibleNFTs": "Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs)",

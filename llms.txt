@@ -19,7 +19,7 @@
 - V1 Permanent LP Vault: Sealed. The owner closed the V1 pair list on January 1, 2027. The deployed V1 contract has no permanent freeze function. Liquidity can still be added to existing locked positions.
 - V1 LibertySwap V3 pairs: AQI / pDAI, AQI / WPLS, AQI / pMINT, AQI / CV, AQI / PLSX, AQI / PRVX, AQI / pHEX, AQI / PCOCK.
 - 100% of V3 LP fees from positions locked in the vault go to registered .aqi name holders.
-- Coming in V2 (Feb 14, 2027), LibertySwap V3: AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN, AQI / WINTER. Additional approved V3 pairs will be announced before launch.
+- AQI DEX Phase 2 (Feb 14) — still V3-only, LibertySwap V3: AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN, AQI / WINTER. Additional approved V3 pairs will be announced before launch.
 
 ## Ecosystem Pages
 - Home & How to Buy: https://kryptoweezy.github.io/aqi/
@@ -28,6 +28,6 @@
 - .aqi Name Service (AQINS): https://kryptoweezy.github.io/aqi/domains/ (ERC-721: 0x7Be9E392E91a30B1d034125DdbF08F64724c3C41; 100% of registration/renewal AQI burned; 11 registered)
 - Trustless ERC-721 Marketplace: https://kryptoweezy.github.io/aqi/#marketplace (Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs); no escrow; Settled in PLS, AQI, pDAI or DAI; 2.5% of every sale buys and burns AQI; listings expire after 90 days; No .aqi name required; verifiable on-chain events; launching soon)
 - Newsletter (Aquarian Innovation Weekly, 100% Free): https://kryptoweezy.github.io/aqi/newsletter/
-- ZODIAC: https://kryptoweezy.github.io/aqi/zodiac/ (Mystery Mining Contract — dropping February 3rd. ZODIAC mining coming soon.)
+- Mystery: https://kryptoweezy.github.io/aqi/mystery/ (Mystery Mining Contract — dropping February 3rd. Something new is coming to the Aquarian universe.)
 - Telegram: https://t.me/AquarianInnovation
 - Community Donation Wallet: 0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8

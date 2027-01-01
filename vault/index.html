@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="../dex/style.css">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
+<link rel="stylesheet" href="../assets/transparency.css?v=20270101-2">
 </head>
 <body>
   <div class="wrap">
@@ -20,7 +21,7 @@
         <a href="../domains/">.aqi Names</a>
         <a href="../#marketplace">Marketplace</a>
         <a href="../newsletter/">Newsletter</a>
-        <a href="../zodiac/">ZODIAC</a>
+        <a href="../mystery/">Mystery</a>
         <a href="../deploy/">Deploy</a>
         <a href="https://t.me/AquarianInnovation" target="_blank">Telegram</a>
       </nav>
@@ -42,6 +43,7 @@
       </div>
     </section>
 
+    <nav class="fd-jump" aria-label="Vault details"><a href="#earn-lp-fees">💎 How to earn LP fees</a><a href="#live-fees">📊 Live fees &amp; liquidity</a><a href="#phase-2">🚀 Phase 2</a><a href="#tested-transparent">🛡️ Tested &amp; Transparent</a></nav>
     <div class="rpc-bar">
       <strong>RPC:</strong>
       <input id="rpcInput" type="text" placeholder="https://rpc.pulsechain.com" aria-label="PulseChain RPC URL">
@@ -137,7 +139,7 @@
               <tbody id="pairsTbody"></tbody>
             </table>
           </div>
-          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:0;">✨ Coming in V2 (Feb 14, 2027): AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN and AQI / WINTER, all LibertySwap V3.</p>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:0;">✨ AQI DEX Phase 2 (Feb 14) — still V3-only: AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN and AQI / WINTER, all LibertySwap V3.</p>
         </div>
       </div>
     </section>
@@ -148,7 +150,7 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
           <div>
             <h2 style="margin-bottom:4px;">🔒 Permanent AQI LP Vault V1 — Sealed</h2>
-            <span id="pairLockBadge" class="pill gold">V1 · Sealed · 8 V3 Pairs</span>
+            <span id="pairLockBadge" class="pill gold">V1 · Sealed, 8 pairs</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button class="btn btn-sm" onclick="harvestVaultPos('all')">Harvest All Positions</button>
@@ -166,12 +168,12 @@
         </div>
 
         <p style="color:var(--muted);font-size:0.86rem;">V1 pair list closed by the owner on January 1, 2027. These 8 V3 positions are permanently locked. No new pairs will be added to Vault V1. Adding LP to these 8 existing positions and claiming remain open. The owner, or anyone else, can add permanent liquidity to these existing positions with <code>addLiquidityToPosition</code>. Anyone can harvest fees with <code>harvestPosition</code> or <code>harvestAll</code>. Registered <code>.aqi</code> holders claim with <code>claim</code>, and rewards always go to the current owner of the name. A new name must be registered once to earn future harvests. 100% of V3 LP fees from positions locked in the vault go to registered <code>.aqi</code> name holders.</p>
-        <p style="color:var(--muted);font-size:0.8rem;">The closed pair list is an owner decision; the deployed V1 contract itself has no permanent freeze function. New pairs are planned for V2.</p>
+        <p style="color:var(--muted);font-size:0.8rem;">The closed pair list is an owner decision; the deployed V1 contract itself has no permanent freeze function. New pairs are planned for Phase 2.</p>
 
         <div id="vaultFeeGrid" class="fee-grid"></div>
       </div>
       <div class="card" id="coming-v2" style="margin-top:16px;border:1px solid rgba(192,132,252,.5);background:linear-gradient(135deg,rgba(49,16,110,.55),rgba(5,20,50,.9));">
-        <h2>🌌 Coming in V2 (Feb 14, 2027)</h2>
+        <h2>🌌 AQI DEX Phase 2 (Feb 14) — still V3-only</h2><p style="font-weight:800;color:#e9d5ff;">Phase 2: In Development 🚧 — launching Feb 14</p>
         <p style="color:#dbeafe;margin-top:0;">These LibertySwap V3 pairs are planned for the next permanent LP vault. More approved V3 pairs will be listed here as they are announced.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;">
             <div style="padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.28),rgba(8,25,65,.85));border:1px solid rgba(192,132,252,.45);box-shadow:0 0 22px rgba(139,92,246,.12);">
@@ -235,14 +237,91 @@
       </div>
     </section>
 
+<section class="fd-section" id="earn-lp-fees">
+<div class="fd-kicker">💎 .aqi Identity · Vault V1</div>
+<h2>How to earn <span>LP fees</span></h2>
+<p>The Self-Retirement Economy is built so .aqi holders share real on-chain trading fees. 100% of the V3 trading fees earned by vault-locked positions go to registered .aqi holders.</p>
+<div class="fd-grid three">
+<div class="fd-box"><span class="fd-icon">🪪</span><h3>1. Register a .aqi name</h3><p>Create your .aqi name. AQI used for current .aqi registration is burned to dEaD.</p></div>
+<div class="fd-box"><span class="fd-icon">🔒</span><h3>2. Hold it</h3><p>Hold your name and connect it once to Vault V1. On the vault page, connect your wallet and use <strong>Claim .aqi Rewards</strong>; it offers this one-time vault registration. Your name shares in harvests after that registration.</p></div>
+<div class="fd-box"><span class="fd-icon">✨</span><h3>3. Claim your share</h3><p>Claim your share of the Permanent LP Vault's V3 trading fees. Every claim pays the current owner of the .aqi name, while the LP principal stays locked forever.</p></div>
+</div>
+<div class="fd-actions"><a class="fd-btn" href="../domains/">Register a .aqi name →</a><a class="fd-btn ghost" href="#panel-vault">Open Vault V1 →</a></div>
+</section>
+<section class="fd-section" id="live-fees" data-mode="full">
+<div class="fd-head"><div><div class="fd-kicker">🌌 Live on PulseChain</div><h2>Live Fee &amp; <span>Liquidity Dashboard</span></h2></div></div>
+<div class="fd-badges"><span class="fd-badge">🔒 Vault V1 · Sealed, 8 pairs</span><span class="fd-badge">100% of LP fees → registered .aqi holders</span></div>
+<div class="fd-status"><p data-fd="status" aria-live="polite">Connecting to PulseChain…</p><button class="fd-btn ghost" type="button" id="fdRefresh">↻ Refresh</button></div>
+<div class="fd-grid">
+<div class="fd-box fd-stat"><span class="fd-label">🔒 Liquidity locked</span><strong class="fd-value" data-fd="liquidity">Loading…</strong><span class="fd-sub" data-fd="liquiditySub">8 Vault V1 positions</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">✨ Total fees generated</span><strong class="fd-value" data-fd="generated">Loading…</strong><span class="fd-sub">Uncollected + collected fees</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">⏳ Uncollected fees</span><strong class="fd-value" data-fd="uncollected">Loading…</strong><span class="fd-sub">Fees waiting in the 8 V3 positions</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">📥 Collected fees</span><strong class="fd-value" data-fd="collected">Loading…</strong><span class="fd-sub">Harvested into Vault V1</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">💎 Claimed by .aqi holders</span><strong class="fd-value" data-fd="claimed">Loading…</strong><span class="fd-sub">Distributed to .aqi name owners</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">🔥 AQI burned</span><strong class="fd-value" data-fd="burned">Loading…</strong><span class="fd-sub">All AQI held at burn addresses</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">🌊 Circulating AQI</span><strong class="fd-value" data-fd="circulating">Loading…</strong><span class="fd-sub">Open, tradeable pool reserves</span></div>
+<div class="fd-box fd-stat"><span class="fd-label">♾️ LP principal</span><strong class="fd-value">Locked forever</strong><span class="fd-sub">8 LibertySwap V3 positions</span></div>
+</div>
+<h3 class="fd-title">🔒 Liquidity locked in the 8 Vault V1 positions</h3>
+<div class="fd-tablewrap"><table><thead><tr><th scope="col">Position</th><th scope="col">Locked liquidity</th><th scope="col">Estimated value</th><th scope="col">Uncollected fees</th></tr></thead><tbody id="fdPositions"><tr><td colspan="4">Loading live positions…</td></tr></tbody></table></div>
+<h3 class="fd-title">📊 Fees by token</h3>
+<div class="fd-tablewrap"><table><thead><tr><th scope="col">Token</th><th scope="col">Uncollected</th><th scope="col">Collected</th><th scope="col">Total fees</th><th scope="col">Claimed</th></tr></thead><tbody id="fdTokens"><tr><td colspan="5">Loading live fees…</td></tr></tbody></table></div>
+<p class="fd-small">Uncollected fees are read from each of the eight positions. Vault V1 records collected fees and claims cumulatively by token across its positions; collected totals also include any reward-token donations synced to the vault.</p>
+<p class="fd-small">Estimated values use current on-chain V3 spot prices, anchored to AQI / pDAI. pDAI is a PulseChain stablecoin; these estimates are separate from USD prices.</p>
+<div class="fd-statement" style="margin-top:16px"><p>Rewards come from real trading fees and vary with trading volume.</p></div>
+<div class="fd-risks"><h3>Risks, plainly stated</h3><ul>
+<li>Fees depend on trading volume.</li>
+<li>Token prices can drop.</li>
+<li>V3 positions can go out of range and earn less.</li>
+<li>Smart contracts can have bugs. Tests passed; no paid audit yet.</li>
+</ul></div>
+
+</section>
+<section class="fd-section fd-phase" id="phase-2">
+<div class="fd-kicker">🚀 The next chapter</div>
+<h2>AQI DEX Phase 2 <span>(Feb 14) — still V3-only</span></h2>
+<div class="fd-badges"><span class="fd-badge">Phase 2: In Development 🚧 — launching Feb 14</span></div>
+<p>We're building Phase 2 right now: a separate expansion of the AQI DEX and a separate permanent LP vault, still using LibertySwap V3 only.</p>
+<div class="fd-pairs"><span>✨ AQI / eHEX</span><span>✨ AQI / CLOVER</span><span>✨ AQI / MINTCOIN</span><span>✨ AQI / WINTER</span></div>
+<div class="fd-box"><h3>Phase 2 rewards: 🔒 revealed Feb 14.</h3><p>Follow Aquarian Innovation on Telegram for the February 14 reveal.</p></div>
+<div class="fd-actions"><a class="fd-btn" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Follow on Telegram ↗</a></div>
+</section>
+<section class="fd-section" id="tested-transparent">
+<img class="fd-banner" src="../domains/aqi-banner.jpg" alt="Official Aquarian Innovation Cosmic Water Bearer Banner" loading="lazy">
+<div class="fd-kicker">🛡️ Aquarian Innovation Engineering</div>
+<h2>Tested &amp; <span>Transparent</span></h2>
+<div class="fd-proof"><div><div class="fd-count">191 / 191</div></div><div><strong>Automated contract tests passed</strong><p>January 1, 2027 (ET) · 0 failed · 0 skipped · includes PulseChain fork tests</p></div></div>
+<div class="fd-grid three">
+<div class="fd-box"><span class="fd-icon">⚡</span><h3>Sealed V1 router</h3><p>Eight fixed AQI pairs, V3-only routing, and no owner powers. No one can add or change its pairs after deployment.</p></div>
+<div class="fd-box"><span class="fd-icon">💎</span><h3>Claims pay the right owner</h3><p>Vault fee claims pay the current owner of each registered .aqi name.</p></div>
+<div class="fd-box"><span class="fd-icon">🔒</span><h3>Permanent LP principal</h3><p>Locked LP principal cannot be withdrawn. Only fees are collected for .aqi holders.</p></div>
+</div>
+<h3 class="fd-title">🌊 Where everything goes</h3>
+<div class="fd-flow" role="list" aria-label="V3 liquidity fee flow">
+<div class="fd-box" role="listitem"><span class="fd-icon">🔁</span><h3>Swaps on the 8 vault pairs</h3><p>Trading generates V3 liquidity fees</p></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">🔒</span><h3>V3 fees in the Permanent LP Vault</h3><p>100% for registered .aqi holders</p></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">💎</span><h3>Claimable by registered .aqi holders</h3><p>Paid to each name's current owner</p></div>
+</div>
+<div class="fd-flow" role="list" aria-label=".aqi registration burn flow">
+<div class="fd-box" role="listitem"><span class="fd-icon">🪪</span><h3>AQI used for .aqi registration</h3></div>
+<div class="fd-arrow" aria-hidden="true">→</div>
+<div class="fd-box" role="listitem"><span class="fd-icon">🔥</span><h3>Burned to dEaD</h3><p>Permanently removed from circulation</p></div>
+</div>
+<p class="fd-small">Swaps through the AQI DEX router also carry a separate fixed 0.30% router protocol fee, sent to the protocol fee recipient set when the router is deployed. It does not reduce the 100% share of vault LP fees allocated to .aqi holders.</p>
+<div class="fd-box" style="margin-top:16px"><h3>🚀 Router &amp; Marketplace deployment</h3><p>The router and marketplace contract addresses, along with PulseScan verification badges, will be posted here after deployment on January 2, 2027.</p></div>
+<div class="fd-actions"><a class="fd-btn" href="https://github.com/KryptoWeezy/aqi/commit/a46c2dab0da7fec6f638ac306884deeed96b48cc" target="_blank" rel="noopener">View sealed router contract commit ↗</a><a class="fd-btn ghost" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener">Vault V1 on PulseScan ↗</a></div>
+</section>
     <footer class="footer">
       Aquarian Innovation (AQI) · PulseChain (369) · 100% Free &amp; Open · <a href="https://t.me/AquarianInnovation" target="_blank">t.me/AquarianInnovation</a>
-    </footer>
+    <small class="aqi-financial-note" style="display:block;width:100%;flex-basis:100%;clear:both;margin:10px 0 0;font-size:.74rem;line-height:1.5;text-align:center;font-weight:400;">Not financial advice. Rewards depend on on-chain trading activity.</small></footer>
   </div>
 
   <div id="toast" class="toast"></div>
   <script>window.AQI_DEFAULT_TAB = "vault";</script>
   <script src="../dex/config.js?v=aqi-sealed-v1"></script>
+  <script src="../assets/transparency.js?v=20270101-2"></script>
   <script src="../dex/app.js?v=aqi-sealed-v1"></script>
 </body>
 </html>

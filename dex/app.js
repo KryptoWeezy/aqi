@@ -160,18 +160,23 @@
             ethCall(C.libertyNpm, "0x99fbab88" + padUint(vp.tokenId)),
             ethCall(vp.pool, "0x3850c7bd")
           ]);
-          const p = posHex.slice(2);
-          const s = slot0Hex.slice(2);
-          const tickLower = signedInt24(p.slice(5 * 64 + 58, 6 * 64));
-          const tickUpper = signedInt24(p.slice(6 * 64 + 58, 7 * 64));
-          const liq = Number(BigInt("0x" + p.slice(7 * 64, 8 * 64)));
-          const sqrtP = Number(BigInt("0x" + s.slice(0, 64))) / Math.pow(2, 96);
-          const sqrtA = tickToSqrtPrice(tickLower);
-          const sqrtB = tickToSqrtPrice(tickUpper);
           let amt0 = 0, amt1 = 0;
-          if (sqrtP <= sqrtA) amt0 = liq * (1 / sqrtA - 1 / sqrtB);
-          else if (sqrtP < sqrtB) { amt0 = liq * (1 / sqrtP - 1 / sqrtB); amt1 = liq * (sqrtP - sqrtA); }
-          else amt1 = liq * (sqrtB - sqrtA);
+          if (window.AQITransparency) {
+            ({ amt0, amt1 } = window.AQITransparency.positionAmounts(posHex, slot0Hex));
+          } else {
+            const p = posHex.slice(2);
+            const s = slot0Hex.slice(2);
+            const tickLower = signedInt24(p.slice(5 * 64 + 58, 6 * 64));
+            const tickUpper = signedInt24(p.slice(6 * 64 + 58, 7 * 64));
+            const liq = Number(BigInt("0x" + p.slice(7 * 64, 8 * 64)));
+            const sqrtP = Number(BigInt("0x" + s.slice(0, 64))) / Math.pow(2, 96);
+            const sqrtA = tickToSqrtPrice(tickLower);
+            const sqrtB = tickToSqrtPrice(tickUpper);
+
+            if (sqrtP <= sqrtA) amt0 = liq * (1 / sqrtA - 1 / sqrtB);
+            else if (sqrtP < sqrtB) { amt0 = liq * (1 / sqrtP - 1 / sqrtB); amt1 = liq * (sqrtP - sqrtA); }
+            else amt1 = liq * (sqrtB - sqrtA);
+          }
           const aqiIs0 = vp.token0.toLowerCase() === C.aqi.toLowerCase();
           vaultLockedAqi += (aqiIs0 ? amt0 : amt1) / 1e18;
         } catch {}
@@ -357,7 +362,7 @@
 
     const lockBadge = $("pairLockBadge");
     if (lockBadge) {
-      lockBadge.textContent = "V1 · Sealed · " + C.vaultV1Positions.length + " V3 Pairs";
+      lockBadge.textContent = "V1 · Sealed, " + C.vaultV1Positions.length + " pairs";
       lockBadge.className = "pill gold";
     }
 
@@ -599,11 +604,15 @@
     }
   }
 
+  let dashboardInitialized = false;
   function refreshAll() {
     loadLiveStats();
     updateQuote();
     loadVault();
+    if (dashboardInitialized) window.dispatchEvent(new Event("aqi:refresh"));
+    dashboardInitialized = true;
   }
+  window.AQI_CHAIN = { activeRpc: () => activeRpc };
 
   window.addEventListener("DOMContentLoaded", () => {
     initRpcBar();
@@ -669,7 +678,7 @@
   window.downloadAqiBundleZip = async (basePrefix) => {
     try {
       const files = [
-        ["zodiac/index.html", basePrefix + "../zodiac/index.html"],
+        ["mystery/index.html", basePrefix + "../mystery/index.html"],
         ["README.txt", basePrefix + "light-rpc/README.txt"],
         ["app/index.html", basePrefix + "index.html"],
         ["app/style.css", basePrefix + "style.css"],

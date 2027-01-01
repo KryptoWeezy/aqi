@@ -19,7 +19,10 @@ files = {
     "app/app.js": "dex/app.js",
     "vault/index.html": "vault/index.html",
     "domains/aqi-banner.jpg": "domains/aqi-banner.jpg",
-    "zodiac/index.html": "zodiac/index.html",
+    "mystery/index.html": "mystery/index.html",
+    "assets/transparency.js": "assets/transparency.js",
+    "assets/transparency.css": "assets/transparency.css",
+    "assets/mystery-emblem.svg": "assets/mystery-emblem.svg",
     "aqi.json": "aqi.json",
     "tokenlist.json": "tokenlist.json",
     "light-rpc/aqi-light-rpc.mjs": "dex/light-rpc/aqi-light-rpc.mjs",
@@ -35,7 +38,9 @@ links = {
     "../dex/config.js": "../app/config.js",
     "../dex/app.js": "../app/app.js",
     "../vault/": "../vault/index.html",
-    "../zodiac/": "../zodiac/index.html",
+    "../mystery/": "../mystery/index.html",
+    "../ecosystem/#mystery": public + "ecosystem/#mystery",
+    "../ecosystem/": public + "ecosystem/",
     "../#marketplace": public + "#marketplace",
     "../domains/": public + "domains/",
     "../newsletter/": public + "newsletter/",
@@ -67,18 +72,18 @@ for name, src in files.items():
 
 # The archive is assembled only from the public files listed above.
 for name, b in data.items():
+    if re.search(r'zod' + r'iac', name, re.I):
+        raise SystemExit("Refusing to publish a hidden-name archive entry")
     if name.endswith((".html", ".js", ".json", ".css", ".txt", ".mjs", ".sh", ".bat")):
         text = b.decode("utf-8")
         for line in text.splitlines():
-            if re.search(r'zodiac', line, re.I) and not name.startswith("zodiac/"):
-                allowed = re.fullmatch(r'\s*<a href="\.\./zodiac/index\.html">ZODIAC</a>\s*', line) or '"zodiac/index.html"' in line or re.fullmatch(r'\s*"zodiac":\s*"https://kryptoweezy\.github\.io/aqi/zodiac/"\s*,?\s*', line)
-                if not allowed:
-                    raise SystemExit(f"Refusing to publish unexpected ZODIAC content in {name}")
+            if re.search(r'zod' + r'iac', line, re.I):
+                raise SystemExit(f"Refusing to publish unexpected hidden-name content in {name}")
         if re.search(r'-----BEGIN .*PRIVATE KEY', text):
             raise SystemExit(f"Refusing to publish potentially private content in {name}")
-teaser = data["zodiac/index.html"].decode("utf-8")
+teaser = data["mystery/index.html"].decode("utf-8")
 if "Mystery Mining Contract" not in teaser:
-    raise SystemExit("ZODIAC teaser not recognized")
+    raise SystemExit("Mystery teaser not recognized")
 
 dest.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED) as z:

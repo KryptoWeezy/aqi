@@ -82,7 +82,7 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
   border: 1.5px solid var(--aqua);
   box-shadow: 0 0 14px rgba(104, 232, 248, 0.4);
 }
-.brand .zodiac-glyph { color: var(--aqua); font-size: 1.15rem; }
+.brand .mystery-glyph { color: var(--aqua); font-size: 1.15rem; }
 .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* Buttons & Pills */

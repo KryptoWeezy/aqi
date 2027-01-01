@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Owner Deploy Console · AQI DEX Router &amp; Vault V2</title>
+  <title>Owner Deploy Console · AQI DEX Router &amp; Phase 2 Vault</title>
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="../dex/style.css">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
@@ -26,7 +26,7 @@
     <section class="hero">
       <img src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Banner">
       <div class="hero-overlay">
-        <h1>One-Tap Deploy: Vault V2 &amp; AQI DEX Router</h1>
+        <h1>One-Tap Deploy: Phase 2 Vault &amp; AQI DEX Router</h1>
         <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets and the LP Vault V1 pairs (V3 only).</p>
         <div class="pill-row">
           <span class="pill gold">Fixed 0.30% DEX Fee</span>
@@ -37,10 +37,10 @@
 
     <div class="card">
       <h2>Step 1 — Deploy AQIPermanentLPVaultV2</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">V2 launch: Feb 14, 2027. Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">AQI DEX Phase 2 (Feb 14) — still V3-only. Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
       <button id="deployVaultBtn" class="btn">Deploy AQIPermanentLPVaultV2</button>
       <div style="margin-top:10px;">
-        <label style="font-size:0.82rem;color:var(--muted);">Deployed Vault V2 Address:</label>
+        <label style="font-size:0.82rem;color:var(--muted);">Deployed Phase 2 Vault Address:</label>
         <input id="vaultAddrInput" type="text" placeholder="0x... (auto-fills after deploy)" style="width:100%;margin-top:4px;background:#040712;color:var(--cyan);border:1px solid #334155;border-radius:10px;padding:9px 11px;font-family:monospace;">
       </div>
     </div>
@@ -57,11 +57,11 @@
     </div>
 
     <div class="card" style="border-color:rgba(248,113,113,0.55);background:rgba(40,10,18,0.75);">
-      <h2 style="color:var(--red);">Step 3 — Vault V2 Permanent Pair-List Freeze (IRREVERSIBLE)</h2>
-      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> <code>freezePairs()</code> on Vault V2 locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).
+      <h2 style="color:var(--red);">Step 3 — Phase 2 Vault Permanent Pair-List Freeze (IRREVERSIBLE)</h2>
+      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> <code>freezePairs()</code> on Phase 2 Vault locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).
         <br>The V1 router is permanently sealed to its eight pairs when it is deployed and has no owner.</p>
       <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.88rem;color:#fde68a;">
-        <input id="freezeConfirm" type="checkbox"> I confirm the Vault V2 pair list is final and I want to permanently lock it.
+        <input id="freezeConfirm" type="checkbox"> I confirm the Phase 2 Vault pair list is final and I want to permanently lock it.
       </label>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button id="freezeVaultBtn" class="btn btn-danger">Freeze Vault Pair List Forever (freezePairs)</button>
@@ -143,7 +143,7 @@
         const managerAbi = [
           "function ownerOf(uint256) view returns (address)",
           "function factory() view returns (address)",
-          "function positions(uint256) view returns (uint96 nonce, address operator, address token0, address token1, uint24 fee, int24 tickLower, int24 tickUpper, uint128 liquidity, uint256 feeGrowthInside0LastX128, uint256 feeGrowthInside1LastX128, uint128 tokensOwed0, uint128 tokensOwed1)"
+          "function positions(uint256) view returns (uint96 sequence, address operator, address token0, address token1, uint24 fee, int24 tickLower, int24 tickUpper, uint128 liquidity, uint256 feeGrowthInside0LastX128, uint256 feeGrowthInside1LastX128, uint128 tokensOwed0, uint128 tokensOwed1)"
         ];
         const eligible = new Map();
         const count = Number(await v1.lockedPositionCount());
@@ -189,12 +189,12 @@
       try {
         if (!signer) await connect();
         const vAddr = $("vaultAddrInput").value.trim();
-        if (!vAddr) return log("Enter deployed Vault V2 address.");
+        if (!vAddr) return log("Enter deployed Phase 2 Vault address.");
         const v = new ethers.Contract(vAddr, A.AQIPermanentLPVaultV2.abi, signer);
         const tx = await v.freezePairs();
-        log("Freezing Vault V2 pair list forever... tx: " + tx.hash);
+        log("Freezing Phase 2 Vault pair list forever... tx: " + tx.hash);
         await tx.wait();
-        log("VAULT V2 PAIR LIST FROZEN FOREVER!");
+        log("PHASE 2 VAULT PAIR LIST FROZEN FOREVER!");
       } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
     });
   
@@ -216,5 +216,6 @@
     });
 
   </script>
+<footer style="padding:20px 16px;text-align:center;background:#080d26;color:#c9dcf2;border-top:1px solid #203858;">Aquarian Innovation (AQI) · <a style="color:#68e8f8" href="https://t.me/AquarianInnovation">Telegram</a><small class="aqi-financial-note" style="display:block;width:100%;flex-basis:100%;clear:both;margin:10px 0 0;font-size:.74rem;line-height:1.5;text-align:center;font-weight:400;">Not financial advice. Rewards depend on on-chain trading activity.</small></footer>
 </body>
 </html>

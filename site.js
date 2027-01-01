@@ -27,7 +27,7 @@
     "function flushFloor(address token) external view returns (uint256)",
     "function pendingBurn(address token) external view returns (uint256)",
     "function cancel(uint256 listingId) external",
-    "function buy(uint256 listingId, uint256 expectedPrice, address expectedPaymentToken, uint256 expectedNonce) external payable",
+    "function buy(uint256 listingId, uint256 expectedPrice, address expectedPaymentToken, uint256 expectedListingVersion) external payable",
     "function isListingExecutable(uint256 listingId) external view returns (bool)",
     "function listings(uint256) external view returns (address seller, address nft, uint256 tokenId, address paymentToken, uint256 price, bool active)",
     "event Listed(uint256 indexed listingId, address indexed seller, address indexed nft, uint256 tokenId, address paymentToken, uint256 price)",
@@ -83,7 +83,7 @@
 
   // ---- Tabs ----
   function activateTab(name, updateHash) {
-    const valid = ["home", "dex", "vault", "names", "marketplace", "stats", "newsletter", "zodiac", "whitepapers"];
+    const valid = ["home", "dex", "vault", "names", "marketplace", "stats", "newsletter", "mystery", "whitepapers"];
     const tab = valid.includes(name) ? name : "home";
     document.querySelectorAll(".tab-btn").forEach((b) => {
       const on = b.dataset.tab === tab;
