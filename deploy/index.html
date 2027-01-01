@@ -26,8 +26,8 @@
     <section class="hero">
       <img src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Banner">
       <div class="hero-overlay">
-        <h1>One-Tap Deploy: Vault V2, AQI DEX Router &amp; ZODIAC</h1>
-        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing V2/V3 pools. Step 5 adds the hard-locked ZODIAC burn contract. The ZODIAC farm and lock vault stay on hold and are not deployed.</p>
+        <h1>One-Tap Deploy: Vault V2 &amp; AQI DEX Router</h1>
+        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing V2/V3 pools.</p>
         <div class="pill-row">
           <span class="pill gold">DEX Fee Wallet: 0xadB9…D9eC (0.30%)</span>
           <span class="pill">Donation Wallet: 0x8aad…0fC8</span>
@@ -91,78 +91,6 @@
       </div>
     </div>
 
-
-    <div class="card" style="border-color:rgba(250,204,21,0.55);">
-      <h2 style="color:var(--gold,#facc15);">Step 5 &mdash; ZODIAC Hard-Locked Burn Contract</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">
-        One contract (ZodiacSystem) deploys the ZODIAC token with it. Max supply <strong>2,222 ZODIAC</strong>: 22 cycles of 101.
-        Mint by burning AQI: <strong>2,777 AQI</strong> per ZODIAC in cycle 1, rising to <strong>10,666 AQI</strong> in cycle 22.
-        First come, first served, with no daily mint cap. A mint that crosses cycles pays each ZODIAC's own cycle price.
-        Redeem: burn 1 ZODIAC for <strong>369 CV + 9 FUSEr</strong>, only once that ZODIAC is at least 30 days old.
-        Preload exactly <strong>819,918 CV</strong> (raw: <code>819918000000000000000000</code>) and <strong>19,998 FUSEr</strong> (raw: <code>19998000000000000000000</code>). Both tokens use 18 decimals.
-        Start whenever you choose after both tokens are fully preloaded.
-      </p>
-      <div id="zLaunchNote" style="border:1px solid #facc15;border-radius:12px;padding:12px 14px;background:rgba(250,204,21,0.12);color:#fde68a;font-weight:800;margin:10px 0;">
-        Preload and Start on launch night. Preloaded tokens are locked forever.
-      </div>
-      <h3 style="margin:16px 0 8px;color:#38e8ff;">ZODIAC price table · 22 cycles</h3>
-      <div style="overflow-x:auto;margin-bottom:14px;border:1px solid rgba(88,196,255,.3);border-radius:12px;">
-        <table id="zPriceTable" style="width:100%;border-collapse:collapse;font-size:.85rem;text-align:left;white-space:nowrap;">
-          <thead><tr><th>Cycle</th><th>ZODIAC #</th><th>Price per ZODIAC</th><th>AQI for 101 ZODIAC</th></tr></thead>
-          <tbody>
-          <tr><td>1</td><td>1–101</td><td>2,777 AQI</td><td>280,477 AQI</td></tr>
-          <tr><td>2</td><td>102–202</td><td>3,153 AQI</td><td>318,453 AQI</td></tr>
-          <tr><td>3</td><td>203–303</td><td>3,528 AQI</td><td>356,328 AQI</td></tr>
-          <tr><td>4</td><td>304–404</td><td>3,904 AQI</td><td>394,304 AQI</td></tr>
-          <tr><td>5</td><td>405–505</td><td>4,280 AQI</td><td>432,280 AQI</td></tr>
-          <tr><td>6</td><td>506–606</td><td>4,655 AQI</td><td>470,155 AQI</td></tr>
-          <tr><td>7</td><td>607–707</td><td>5,031 AQI</td><td>508,131 AQI</td></tr>
-          <tr><td>8</td><td>708–808</td><td>5,407 AQI</td><td>546,107 AQI</td></tr>
-          <tr><td>9</td><td>809–909</td><td>5,782 AQI</td><td>583,982 AQI</td></tr>
-          <tr><td>10</td><td>910–1,010</td><td>6,158 AQI</td><td>621,958 AQI</td></tr>
-          <tr><td>11</td><td>1,011–1,111</td><td>6,534 AQI</td><td>659,934 AQI</td></tr>
-          <tr><td>12</td><td>1,112–1,212</td><td>6,909 AQI</td><td>697,809 AQI</td></tr>
-          <tr><td>13</td><td>1,213–1,313</td><td>7,285 AQI</td><td>735,785 AQI</td></tr>
-          <tr><td>14</td><td>1,314–1,414</td><td>7,661 AQI</td><td>773,761 AQI</td></tr>
-          <tr><td>15</td><td>1,415–1,515</td><td>8,036 AQI</td><td>811,636 AQI</td></tr>
-          <tr><td>16</td><td>1,516–1,616</td><td>8,412 AQI</td><td>849,612 AQI</td></tr>
-          <tr><td>17</td><td>1,617–1,717</td><td>8,788 AQI</td><td>887,588 AQI</td></tr>
-          <tr><td>18</td><td>1,718–1,818</td><td>9,163 AQI</td><td>925,463 AQI</td></tr>
-          <tr><td>19</td><td>1,819–1,919</td><td>9,539 AQI</td><td>963,439 AQI</td></tr>
-          <tr><td>20</td><td>1,920–2,020</td><td>9,915 AQI</td><td>1,001,415 AQI</td></tr>
-          <tr><td>21</td><td>2,021–2,121</td><td>10,290 AQI</td><td>1,039,290 AQI</td></tr>
-          <tr><td>22</td><td>2,122–2,222</td><td>10,666 AQI</td><td>1,077,266 AQI</td></tr>
-          </tbody>
-          <tfoot><tr><th colspan="3">Full supply · 2,222 ZODIAC</th><th>14,935,173 AQI</th></tr></tfoot>
-        </table>
-      </div>
-      <style>#zPriceTable th,#zPriceTable td{padding:8px 10px;border-bottom:1px solid rgba(147,168,204,.16);} #zPriceTable thead{background:linear-gradient(90deg,rgba(56,232,255,.16),rgba(155,107,255,.2));} #zPriceTable tfoot{color:#fde68a;}</style>
-      <div style="border:2px solid #f87171;border-radius:12px;padding:12px 14px;background:rgba(60,10,18,0.8);color:#fecaca;font-weight:700;font-size:1rem;margin:10px 0;">
-        &#9888;&#65039; THIS IS PERMANENT. After you press &ldquo;Lock &amp; Start&rdquo;, nobody &mdash; not even you &mdash; can withdraw the reserve, change any number, pause, or add admin controls. Only deploy it from your owner wallet.
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button id="zDeployBtn" class="btn">5a. Deploy ZODIAC System</button>
-      </div>
-      <div style="margin-top:10px;">
-        <label style="font-size:0.82rem;color:var(--muted);">ZODIAC System Address:</label>
-        <input id="zSysInput" type="text" placeholder="0x... (auto-fills after deploy)" style="width:100%;margin-top:4px;background:#040712;color:var(--cyan);border:1px solid #334155;border-radius:10px;padding:9px 11px;font-family:monospace;">
-        <div id="zStatus" style="margin-top:8px;font-size:0.84rem;color:var(--muted);">Status: not checked</div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-        <button id="zApproveCv" class="btn btn-sm">5b. Approve 819,918 CV</button>
-        <button id="zApproveFuser" class="btn btn-sm">5b. Approve 19,998 FUSEr</button>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
-        <button id="zFundCv" class="btn btn-sm">5c. Preload 819,918 CV</button>
-        <button id="zFundFuser" class="btn btn-sm">5c. Preload 19,998 FUSEr</button>
-        <button id="zRefreshBtn" class="btn btn-sm">Refresh Status</button>
-      </div>
-      <label style="display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:0.88rem;color:#fde68a;">
-        <input id="zConfirm" type="checkbox"> I understand Lock &amp; Start is permanent and cannot be undone.
-      </label>
-      <button id="zStartBtn" class="btn btn-danger">5d. Lock &amp; Start ZODIAC Forever</button>
-      <p style="color:var(--muted);font-size:0.82rem;margin-top:10px;"><a href="../zodiac/" style="color:#38e8ff;">Open ZODIAC · Mine or Buy</a></p>
-    </div>
 
     <div class="card">
       <h3>Console Log</h3>
@@ -287,87 +215,6 @@
       } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
     });
   
-    // ---------------- ZODIAC (Step 5) ----------------
-    const Z_TOKENS = {
-      CV: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa",
-      FUSER: "0x2E4F88000eEbc128A2747064fE8b082e992d91fb"
-    };
-    const Z_REQ = 819918n * 10n ** 18n;
-    const Z_FUSER_REQ = 19998n * 10n ** 18n;
-    const ERC20_ABI = ["function approve(address,uint256) returns (bool)"];
-    const zSysAddr = () => { const a = $("zSysInput").value.trim(); if (!/^0x[0-9a-fA-F]{40}$/.test(a)) throw new Error("Deploy or paste the ZODIAC System address first."); return a; };
-    const zFmt = (v) => Number(ethers.formatUnits(v, 18)).toLocaleString("en-US", { maximumFractionDigits: 2 });
-    const zSuffix = (k) => (k === "CV" ? "Cv" : "Fuser");
-
-    async function zRefresh() {
-      try {
-        const a = zSysAddr();
-        const provider = new ethers.JsonRpcProvider(C.rpcUrl || "https://rpc.pulsechain.com");
-        const s = new ethers.Contract(a, A.ZodiacSystem.abi, provider);
-        const [started, funded, bals, zt] = await Promise.all([s.started(), s.reserveFunded(), s.reserveBalances(), s.zodiac()]);
-        $("zStatus").innerHTML = "ZODIAC token: <code>" + zt + "</code><br>Reserve: CV " + zFmt(bals[0]) + " / FUSEr " + zFmt(bals[1]) + " (need 819,918 CV and 19,998 FUSEr)"
-          + "<br>Fully funded: " + (funded ? "YES" : "no") + " &middot; Locked &amp; started: " + (started ? "<strong>YES (permanent)</strong>" : "not yet");
-      } catch (e) { $("zStatus").textContent = "Status: " + (e.shortMessage || e.message); }
-    }
-    $("zRefreshBtn").addEventListener("click", zRefresh);
-
-    $("zDeployBtn").addEventListener("click", async () => {
-      try {
-        if (!signer) await connect();
-        log("Deploying ZodiacSystem (deploys the ZODIAC token with it)...");
-        const f = new ethers.ContractFactory(A.ZodiacSystem.abi, A.ZodiacSystem.bytecode, signer);
-        const c = await f.deploy();
-        log("Tx sent: " + c.deploymentTransaction().hash);
-        await c.waitForDeployment();
-        const addr = await c.getAddress();
-        $("zSysInput").value = addr;
-        localStorage.setItem("aqi_zodiac_system", addr);
-        log("SUCCESS! ZodiacSystem deployed at: " + addr + " | ZODIAC token: " + (await c.zodiac()));
-        zRefresh();
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-
-    for (const k of ["CV", "FUSER"]) {
-      const label = k === "FUSER" ? "FUSEr" : k;
-      const required = k === "FUSER" ? Z_FUSER_REQ : Z_REQ;
-      const requiredText = k === "FUSER" ? "19,998" : "819,918";
-      $("zApprove" + zSuffix(k)).addEventListener("click", async () => {
-        try {
-          if (!signer) await connect();
-          const t = new ethers.Contract(Z_TOKENS[k], ERC20_ABI, signer);
-          const tx = await t.approve(zSysAddr(), required);
-          log("Approving " + requiredText + " " + label + "... tx: " + tx.hash);
-          await tx.wait();
-          log(label + " approved.");
-        } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-      });
-      $("zFund" + zSuffix(k)).addEventListener("click", async () => {
-        try {
-          if (!signer) await connect();
-          const s = new ethers.Contract(zSysAddr(), A.ZodiacSystem.abi, signer);
-          const tx = await s.fund(Z_TOKENS[k], required);
-          log("Preloading " + requiredText + " " + label + "... tx: " + tx.hash);
-          await tx.wait();
-          log(label + " preloaded.");
-          zRefresh();
-        } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-      });
-    }
-
-    $("zStartBtn").addEventListener("click", async () => {
-      if (!$("zConfirm").checked) return log("Check the ZODIAC permanent confirmation box first.");
-      if (!confirm("THIS IS PERMANENT. Lock and start ZODIAC forever? Nobody can undo this.")) return;
-      try {
-        if (!signer) await connect();
-        const s = new ethers.Contract(zSysAddr(), A.ZodiacSystem.abi, signer);
-        const tx = await s.start();
-        log("Locking & starting ZODIAC... tx: " + tx.hash);
-        await tx.wait();
-        log("ZODIAC LOCKED & STARTED FOREVER.");
-        zRefresh();
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-    { const saved = localStorage.getItem("aqi_zodiac_system"); if (saved) { $("zSysInput").value = saved; } }
 </script>
 </body>
 </html>

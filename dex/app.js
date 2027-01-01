@@ -567,10 +567,6 @@
     try {
       const files = [
         ["zodiac/index.html", basePrefix + "../zodiac/index.html"],
-        ["zodiac/config.js", basePrefix + "../zodiac/config.js"],
-        ["zodiac/app.js", basePrefix + "../zodiac/app.js"],
-        ["zodiac/style.css", basePrefix + "../zodiac/style.css"],
-        ["zodiac/banner.js", basePrefix + "../zodiac/banner.js"],
         ["README.txt", basePrefix + "light-rpc/README.txt"],
         ["app/index.html", basePrefix + "index.html"],
         ["app/style.css", basePrefix + "style.css"],
