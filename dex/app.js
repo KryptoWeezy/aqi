@@ -502,17 +502,63 @@
     if (!walletAddr) return connectWallet();
     if (!window.ethers) return toast("ethers.js loading...");
     try {
-      const id = prompt("Enter your .aqi Domain Token ID (e.g. 1 for weezy.aqi):");
-      if (!id) return;
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
-      const target = C.vaultV1Address;
-      const v = new ethers.Contract(target, ["function claim(uint256)"], signer);
-      toast("Confirm claim in wallet...");
-      const tx = await v.claim(BigInt(id));
-      await tx.wait();
-      toast("Claimed .aqi Vault rewards!");
-    } catch (e) { toast("Claim failed: " + (e.shortMessage || e.message)); }
+      const net = await provider.getNetwork();
+      if (Number(net.chainId) !== C.chainId) return toast("Switch your wallet to PulseChain.");
+      const account = await signer.getAddress();
+      const ns = new ethers.Contract(C.aqins, [
+        "function balanceOf(address owner) view returns (uint256)",
+        "function tokenOfOwnerByIndex(address owner, uint256 index) view returns (uint256)",
+        "function tokenIdOf(string rawName) pure returns (uint256)",
+        "function ownerOf(uint256 tokenId) view returns (address)"
+      ], signer);
+      const v = new ethers.Contract(C.vaultV1Address, [
+        "function registeredAt(uint256) view returns (uint256)",
+        "function registerDomain(uint256) returns (uint256)",
+        "function pendingRewards(uint256) view returns (address[] tokens, uint256[] amounts)",
+        "function claim(uint256) returns (uint256[])",
+        "function claimMany(uint256[]) returns (uint256[][])"
+      ], signer);
+
+      let ids = [];
+      const count = Number(await ns.balanceOf(account));
+      if (count > 0) {
+        ids = await Promise.all(Array.from({ length: count }, (_, i) => ns.tokenOfOwnerByIndex(account, i)));
+      } else {
+        return toast("This wallet does not own a .aqi name.");
+      }
+
+      const claimable = [];
+      const unregistered = [];
+      await Promise.all(ids.map(async (id) => {
+        if ((await v.registeredAt(id)) === 0n) {
+          unregistered.push(id);
+        } else {
+          const pending = await v.pendingRewards(id);
+          if (Array.from(pending.amounts).some((amount) => amount > 0n)) claimable.push(id);
+        }
+      }));
+
+      if (claimable.length) {
+        toast("Confirm claim in wallet. Rewards go to the current owner of each .aqi name...");
+        const tx = claimable.length === 1 ? await v.claim(claimable[0]) : await v.claimMany(claimable);
+        await tx.wait();
+        toast("Claimed .aqi Vault rewards!");
+        loadVault();
+      }
+      if (unregistered.length) {
+        for (const id of unregistered) {
+          if (confirm("One of your .aqi names is not registered with Vault V1. Register it now so it earns from future harvests?")) {
+            const tx = await v.registerDomain(id);
+            await tx.wait();
+            toast(".aqi name registered for future Vault rewards!");
+          }
+        }
+      } else if (!claimable.length) {
+        toast("No .aqi Vault rewards are available to claim yet.");
+      }
+    } catch (e) { toast("Claim failed: " + (e.shortMessage || e.reason || e.message)); }
   };
 
   // Portfolio Tracker

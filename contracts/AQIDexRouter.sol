@@ -13,16 +13,14 @@ pragma solidity ^0.8.20;
 //   - No unregistered pools, no multi-hop, no arbitrary calls.
 //
 //  TOKEN ALLOWLIST (enforced on-chain, not by the front end):
-//   - A pool can be registered ONLY if its non-AQI token is on the owner's
+//   - A pool can be registered ONLY if its non-AQI token is on the
 //     approved pair-token allowlist.
-//   - ONLY the owner can add pair tokens, at deploy (constructor) or at any time
-//     afterwards with allowPairToken / allowPairTokens. The list is not hardcoded.
+//   - The allowlist is set ONLY in the constructor.
 //
-//  REGISTRY (owner-only, add-only, forever):
-//   - ONLY the original deployer can register LibertySwap V3 AQI pools, at deploy
-//     or at any time afterwards.
-//   - No pool or pair token can ever be removed or replaced.
-//   - There is no freeze and no way to renounce or transfer ownership.
+//  REGISTRY (permanently sealed at deployment):
+//   - LibertySwap V3 AQI pools are registered ONLY in the constructor.
+//   - After deployment, nobody can add, remove or replace any pool or pair token.
+//   - The router has no owner and no admin functions.
 //
 //  FEE & SECURITY:
 //   - Fixed 0.30% router protocol fee (constant FEE_BPS = 30), sent directly to the
@@ -73,9 +71,6 @@ contract AQIDexRouter {
     /// @notice Owner fee wallet (set at deploy) receiving the fixed 0.30% router protocol fee.
     address public immutable feeWallet;
 
-    /// @notice The deployer. Permanent: ownership cannot be renounced or transferred.
-    address public immutable owner;
-
     struct Pool {
         address token0;
         address token1;
@@ -109,11 +104,6 @@ contract AQIDexRouter {
         address to
     );
 
-    modifier onlyOwner() {
-        require(msg.sender == owner, "not owner");
-        _;
-    }
-
     modifier nonReentrant() {
         require(_status != ENTERED, "reentrant");
         _status = ENTERED;
@@ -122,12 +112,11 @@ contract AQIDexRouter {
     }
 
     /// @param _feeWallet Owner fee wallet (set at deploy) receiving the fixed 0.30% router protocol fee.
-    /// @param _initialAllowedTokens Initial approved non-AQI pair tokens (may be empty; owner can add more at any time).
-    /// @param _initialV3Pools Initial LibertySwap V3 AQI pools to register (may be empty; each pool's other token must be allowed).
+    /// @param _initialAllowedTokens Approved non-AQI pair tokens; fixed permanently.
+    /// @param _initialV3Pools LibertySwap V3 AQI pools to register permanently (each pool's other token must be allowed).
     constructor(address _feeWallet, address[] memory _initialAllowedTokens, address[] memory _initialV3Pools) {
         require(_feeWallet != address(0), "zero fee wallet");
         feeWallet = _feeWallet;
-        owner = msg.sender;
 
         for (uint256 i = 0; i < _initialAllowedTokens.length; i++) {
             _allowPairToken(_initialAllowedTokens[i]);
@@ -143,22 +132,10 @@ contract AQIDexRouter {
     }
 
     // =========================================================================
-    //  Registry (owner only, add-only, forever)
+    //  Registry (constructor only)
     // =========================================================================
 
-    /// @notice Approve a non-AQI token for AQI pools. Owner only, at any time.
-    function allowPairToken(address token) external onlyOwner {
-        _allowPairToken(token);
-    }
-
-    /// @notice Batch-approve non-AQI tokens for AQI pools. Owner only, at any time.
-    function allowPairTokens(address[] calldata tokens) external onlyOwner {
-        for (uint256 i = 0; i < tokens.length; i++) {
-            _allowPairToken(tokens[i]);
-        }
-    }
-
-    function _allowPairToken(address token) internal {
+    function _allowPairToken(address token) private {
         require(token != address(0) && token != AQI, "bad token");
         if (allowedPairToken[token]) return;
         allowedPairToken[token] = true;
@@ -166,17 +143,7 @@ contract AQIDexRouter {
         emit PairTokenAllowed(token);
     }
 
-    function registerV3Pool(address pool) external onlyOwner {
-        _registerV3Pool(pool);
-    }
-
-    function registerV3Pools(address[] calldata list) external onlyOwner {
-        for (uint256 i = 0; i < list.length; i++) {
-            _registerV3Pool(list[i]);
-        }
-    }
-
-    function _registerV3Pool(address pool) internal {
+    function _registerV3Pool(address pool) private {
         require(pool != address(0) && pool.code.length > 0, "not a contract");
         require(!pools[pool].registered, "already registered");
         require(IV3Pool(pool).factory() == LIBERTYSWAP_V3_FACTORY, "not LibertySwap V3");

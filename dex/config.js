@@ -52,7 +52,7 @@ window.AQI_CONFIG = {
   ],
 
   // Initial router deployment: only pairs with liquidity in LP Vault V1 (verified on-chain).
-  // The owner alone can add more tokens and pools later.
+  // The V1 router is permanently sealed to these pairs at deployment.
   routerInitialTokens: [
     { symbol: "pDAI",  address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67" },
     { symbol: "WPLS",  address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8" },
