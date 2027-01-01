@@ -3,1031 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Permanent .aqi LP Vault · Aquarian Innovation</title>
-  <meta name="description" content="Permanent add-only AQI V3 LP vault on PulseChain. Lock verified AQI LP NFTs and drip trading fees to .aqi wallets.">
+  <title>Permanent LP Vault · Aquarian Innovation (PulseChain)</title>
+  <meta name="description" content="Aquarian Innovation (AQI) all-in-one PulseChain DEX, Permanent LP Vault V2, live circulating & burned stats, Portfolio Tracker, and Light RPC kit.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050914">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="AQI Vault">
-  <link rel="canonical" href="https://kryptoweezy.github.io/aqi/vault/">
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../assets/logo-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" sizes="256x256" href="../assets/logo-256.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="../assets/logo-512.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Aquarian Innovation">
-  <meta property="og:title" content="Permanent .aqi LP Vault · Aquarian Innovation">
-  <meta property="og:description" content="Lock verified AQI V3 LP NFTs forever. Trading fees drip to .aqi wallets.">
-  <meta property="og:url" content="https://kryptoweezy.github.io/aqi/vault/">
-  <meta property="og:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
-  <style>
-    :root {
-      --bg: #040814;
-      --cyan: #3ee0ff;
-      --gold: #f0c75e;
-      --ink: #eef6ff;
-      --muted: #9db0c9;
-      --ok: #5dffb1;
-      --bad: #ff7b8a;
-      --line: rgba(62, 224, 255, 0.22);
-      --glass: rgba(8, 16, 36, 0.72);
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(62, 224, 255, 0.16), transparent 55%),
-        radial-gradient(900px 500px at 110% 0%, rgba(240, 199, 94, 0.14), transparent 50%),
-        radial-gradient(700px 400px at 50% 120%, rgba(88, 70, 220, 0.18), transparent 55%),
-        var(--bg);
-    }
-    .stars {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.7), transparent),
-        radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,.45), transparent),
-        radial-gradient(1.5px 1.5px at 66% 24%, rgba(240,199,94,.8), transparent),
-        radial-gradient(1px 1px at 82% 64%, rgba(62,224,255,.75), transparent),
-        radial-gradient(1px 1px at 46% 40%, rgba(255,255,255,.5), transparent),
-        radial-gradient(1px 1px at 90% 12%, rgba(255,255,255,.55), transparent),
-        radial-gradient(1px 1px at 8% 88%, rgba(240,199,94,.55), transparent);
-      opacity: .75;
-    }
-    a { color: var(--cyan); }
-    .wrap { position: relative; width: min(1080px, calc(100% - 28px)); margin: 0 auto; padding: 18px 0 56px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: .08em; }
-    .brand img { width: 40px; height: 40px; border-radius: 50%; }
-    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav a {
-      color: var(--ink); text-decoration: none; font-size: 14px;
-      border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
-      background: rgba(255,255,255,.03);
-    }
-    .nav a:hover, .nav a[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
-    .banner {
-      display: block; width: 100%; height: auto; border-radius: 18px;
-      border: 1px solid rgba(240, 199, 94, 0.35);
-      box-shadow: 0 0 0 1px rgba(62, 224, 255, 0.12), 0 18px 50px rgba(0, 0, 0, 0.45);
-    }
-    .hero { margin-top: 16px; }
-    .kicker { color: var(--gold); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; margin: 14px 0 6px; }
-    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; }
-    h1 span { background: linear-gradient(90deg, var(--cyan), #fff, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    h2 { margin: 0 0 8px; font-size: 22px; }
-    .lead { color: var(--muted); margin: 0 0 12px; max-width: 760px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid rgba(240,199,94,.55); color: var(--gold);
-      background: linear-gradient(90deg, rgba(240,199,94,.16), rgba(62,224,255,.10));
-      border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em;
-    }
-    .glass {
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 12px 40px rgba(0,0,0,.28);
-    }
-    .addr-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .stat { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(4, 10, 24, .55); }
-    .stat span { display: block; color: var(--muted); font-size: 13px; }
-    .stat strong { display: block; margin-top: 4px; font-size: 28px; color: var(--cyan); }
-    .stat:nth-child(2) strong { color: var(--gold); }
-    .stat:nth-child(3) strong { color: var(--ok); }
-    .btn, button.btn {
-      appearance: none; border: 0; cursor: pointer; border-radius: 12px;
-      padding: 10px 14px; font-weight: 700; font-size: 14px; color: #041018;
-      background: linear-gradient(90deg, var(--cyan), #8af0ff);
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-gold { background: linear-gradient(90deg, var(--gold), #ffe29a); color: #1a1204; }
-    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-    .btn:disabled { opacity: .45; cursor: not-allowed; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .wallet-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .wallet-choice {
-      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-      border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
-      color: var(--ink); padding: 8px 10px; font-weight: 650;
-    }
-    .wallet-choice img { width: 22px; height: 22px; border-radius: 6px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 12px; }
-    .tab {
-      cursor: pointer; border-radius: 999px; padding: 10px 14px; font-weight: 700;
-      border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--ink);
-    }
-    .tab[aria-selected="true"] {
-      color: #041018; border-color: transparent;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
-    input, select {
-      width: 100%; border-radius: 12px; border: 1px solid var(--line);
-      background: rgba(2, 6, 16, .8); color: var(--ink); padding: 11px 12px; font-size: 15px;
-    }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .muted { color: var(--muted); }
-    .status { min-height: 1.3em; margin-top: 10px; }
-    .status.ok { color: var(--ok); }
-    .status.bad { color: var(--bad); }
-    .cards { display: grid; gap: 10px; margin-top: 12px; }
-    .card {
-      border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;
-      background: linear-gradient(180deg, rgba(62,224,255,.06), rgba(240,199,94,.04));
-    }
-    .card h3 { margin: 0 0 6px; font-size: 18px; }
-    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; margin-right: 6px; }
-    .pill.ok { color: #042016; background: rgba(93,255,177,.18); border: 1px solid rgba(93,255,177,.4); }
-    .pill.bad { color: #3a0810; background: rgba(255,123,138,.2); border: 1px solid rgba(255,123,138,.45); }
-    .pill.gold { color: #1a1204; background: rgba(240,199,94,.85); }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(62,224,255,.12); vertical-align: top; }
-    th { color: var(--muted); font-weight: 650; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .chip {
-      border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700;
-      border: 1px solid rgba(240,199,94,.35); background: rgba(240,199,94,.08); color: var(--gold);
-    }
-    .chip small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; }
-    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-    .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); }
-    .check input { width: auto; }
-    @media (max-width: 720px) {
-      .stats, .grid2 { grid-template-columns: 1fr; }
-      .stat strong { font-size: 24px; }
-    }
-  </style>
+  <link rel="stylesheet" href="../dex/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="../">
-        <img src="../assets/logo-round-256.png" alt="">
-        <span>AQI</span>
-      </a>
-      <nav class="nav" aria-label="Vault">
+      <div class="brand"><span class="brand-dot"></span> Aquarian Innovation · AQI</div>
+      <nav class="nav-links">
         <a href="../">Home</a>
+        <a href="../dex/" class="">AQI DEX</a>
+        <a href="./" class="active">LP Vault</a>
         <a href="../domains/">.aqi Names</a>
-        <a href="../newsletter/">Newsletter</a>
-        <a href="./" aria-current="page">LP Vault</a>
+        <a href="../deploy/">Deploy</a>
+        <a href="https://t.me/AquarianInnovation" target="_blank">Telegram</a>
       </nav>
+      <div class="topbar-right">
+        <button id="connectBtn" class="btn btn-sm">Connect Wallet</button>
+      </div>
     </header>
 
-    <img class="banner" src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Water Bearer pouring starlight across the cosmos" width="1200" height="400">
-
     <section class="hero">
-      <p class="kicker">PulseChain · Permanent .aqi LP Vault</p>
-      <h1><span>Lock AQI liquidity. Drip fees to .aqi.</span></h1>
-      <p class="lead">Anyone can donate a verified AQI V3 LP NFT or top up a locked pair. Liquidity stays locked forever. Harvested trading fees are shared by registered .aqi domains and paid to the wallet that holds each name.</p>
-      <span class="badge">Permanent Add-Only Lock · Zero Withdraw</span>
-
-      <div class="glass" style="margin-top:14px;">
-        <div class="addr-row">
-          <span class="muted">Vault</span>
-          <span class="mono" id="vault-addr">0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</span>
-          <button type="button" class="btn btn-ghost" id="copy-vault">Copy</button>
-          <a class="btn btn-ghost" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener noreferrer">PulseScan</a>
+      <img src="../domains/aqi-banner.jpg" onerror="this.onerror=null;this.src='./aqi-banner.jpg';" alt="Aquarian Innovation Water Bearer Cosmic Banner">
+      <div class="hero-overlay">
+        <h1>AQI DEX · Permanent LP Vault · All-in-One App</h1>
+        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Choose V2 (Owner LP) or V3 (Vault LP for .aqi holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
+        <div class="pill-row">
+          <span class="pill">Chain 369 · PulseChain</span>
+          <span class="pill gold">0.30% Fixed DEX Fee</span>
+          <span class="pill green">100% Static · IPFS Ready</span>
         </div>
-        <div class="stats">
-          <div class="stat"><span>Locked V3 LP Positions</span><strong id="stat-locked">—</strong></div>
-          <div class="stat"><span>Registered .aqi Domains</span><strong id="stat-domains">—</strong></div>
-          <div class="stat"><span>Tracked Reward Tokens</span><strong id="stat-rewards">—</strong></div>
-        </div>
-        <p class="muted" id="dash-note" style="margin:10px 0 0;">Reading live PulseChain data…</p>
-        <div class="btn-row">
-          <button type="button" class="btn" id="connect-btn">Connect Wallet</button>
-          <button type="button" class="btn btn-ghost" id="refresh-btn">Refresh</button>
-          <a class="btn btn-gold" id="buy-aqi-libertyswap" href="https://dex.libertyswap.finance/?chain=pulsechain&inputCurrency=PLS&outputCurrency=0x4F9c985a762875f0A12C11eBA850b2945aEFD964" target="_blank" rel="noopener noreferrer">Buy AQI on LibertySwap</a>
-        </div>
-        <div class="wallet-list" id="wallet-list"></div>
-        <p class="muted" id="wallet-line">Wallet not connected · dashboard reads live without a wallet</p>
       </div>
     </section>
 
-    <section class="glass" style="margin-top:14px;">
-      <p class="kicker">Locked liquidity</p>
-      <h2>Locked V3 LP positions</h2>
-      <div id="locked-list" class="cards"><p class="muted">Loading positions…</p></div>
-    </section>
-
-    <div class="tabs" role="tablist" aria-label="Vault actions">
-      <button type="button" class="tab" role="tab" id="tab-rewards" aria-selected="true" aria-controls="panel-rewards">.aqi Holder Rewards & Auto-Drip</button>
-      <button type="button" class="tab" role="tab" id="tab-lock" aria-selected="false" aria-controls="panel-lock">Lock / Donate Verified V3 LP NFT</button>
-      <button type="button" class="tab" role="tab" id="tab-topup" aria-selected="false" aria-controls="panel-topup">Top Up Existing Locked LP</button>
+    <div class="rpc-bar">
+      <strong>RPC:</strong>
+      <input id="rpcInput" type="text" placeholder="https://rpc.pulsechain.com" aria-label="PulseChain RPC URL">
+      <button id="rpcSaveBtn" class="btn btn-sm">Save</button>
+      <button id="rpcLocalBtn" class="btn btn-sm btn-ghost">Local Light RPC (8545)</button>
+      <button id="rpcResetBtn" class="btn btn-sm btn-ghost">Reset</button>
+      <span id="rpcStatus" class="rpc-status">Connecting…</span>
     </div>
 
-    <section class="glass panel active" id="panel-rewards" role="tabpanel">
-      <p class="kicker">Rewards</p>
-      <h2>.aqi holder rewards & auto-drip</h2>
-      <p class="muted">A .aqi name earns from harvests after it is registered here. Registration is open to anyone. Rewards always go to the current owner of that .aqi name.</p>
-      <div class="btn-row">
-        <button type="button" class="btn btn-gold" id="claim-all-btn">Claim All My Rewards</button>
-        <button type="button" class="btn" id="harvest-btn">Harvest All V3 Fees</button>
-        <button type="button" class="btn btn-ghost" id="drip-btn">Drip All Registered .aqi Wallets</button>
+    <section class="stats-grid" aria-label="Live On-Chain AQI Stats">
+      <div class="stat-card cyan">
+        <div class="stat-label">Circulating AQI (Open Pools)</div>
+        <div id="statCirc" class="stat-val">Loading…</div>
+        <div class="stat-sub">Buyable pool reserves only (excl. wallets, vault, burned &amp; contracts)</div>
       </div>
-      <div id="my-domains" class="cards"><p class="muted">Connect a wallet to see its .aqi names.</p></div>
-
-      <h2 style="margin-top:22px;">Look up any .aqi name</h2>
-      <label for="lookup-input">.aqi name</label>
-      <div class="grid2">
-        <input id="lookup-input" type="text" placeholder="weezy" autocomplete="off" spellcheck="false">
-        <button type="button" class="btn btn-ghost" id="lookup-btn">Check name</button>
+      <div class="stat-card gold">
+        <div class="stat-label">Burned AQI</div>
+        <div id="statBurned" class="stat-val">Loading…</div>
+        <div id="statBurnedPct" class="stat-sub">0x…dEaD + 0x0 + 0x…0369</div>
       </div>
-      <div id="lookup-result" class="cards"></div>
-      <p class="status" id="rewards-status" role="status"></p>
+      <div class="stat-card violet">
+        <div class="stat-label">Locked in Vault</div>
+        <div id="statVault" class="stat-val">Loading…</div>
+        <div class="stat-sub">Permanent LibertySwap V3 LP NFTs (no withdraw)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Supply</div>
+        <div class="stat-val">1,000,000,000 AQI</div>
+        <div class="stat-sub">Fixed supply · Chain 369</div>
+      </div>
     </section>
 
-    <section class="glass panel" id="panel-lock" role="tabpanel">
-      <p class="kicker">Donate</p>
-      <h2>Lock / donate a verified V3 LP NFT</h2>
-      <p class="muted">Anyone can donate. The NFT must be from LibertySwap V3 or 9mm V3, with AQI on one side and a verified pair token on the other. Once locked, it cannot be withdrawn.</p>
-      <label for="lock-manager">DEX manager</label>
-      <select id="lock-manager">
-        <option value="0x19b1347900840e7a299F339868881750918FAD91">LibertySwap V3</option>
-        <option value="0xCC05bf158202b4F461Ede8843d76dcd7Bbad07f2">9mm V3</option>
-      </select>
-      <label for="lock-token-id">V3 LP NFT Token ID</label>
-      <input id="lock-token-id" type="text" inputmode="numeric" placeholder="Token ID" autocomplete="off">
-      <div class="btn-row">
-        <button type="button" class="btn btn-ghost" id="preview-btn">Preview position</button>
-      </div>
-      <div id="lock-preview" class="cards"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-gold" id="approve-nft-btn">1. Approve NFT</button>
-        <button type="button" class="btn" id="lock-btn">2. Permanently Lock LP NFT</button>
-      </div>
-      <p class="status" id="lock-status" role="status"></p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="dex">Swap (AQI DEX)</button>
+      <button class="tab-btn" data-tab="vault">Permanent LP Vault</button>
+      <button class="tab-btn" data-tab="portfolio">Portfolio Tracker</button>
+      <button class="tab-btn" data-tab="selfhost">Run It Yourself (IPFS + Light RPC)</button>
+    </div>
 
-      <h2 style="margin-top:22px;">Verified pair tokens</h2>
-      <p class="muted">An LP NFT is accepted only when one side is AQI and the other side is one of these verified tokens.</p>
-      <div class="chips" id="allowlist"></div>
-    </section>
+    <!-- TAB 1: AQI DEX -->
+    <section id="panel-dex" class="panel">
+      <div class="dex-layout">
+        <div class="card">
+          <h2>AQI-Only Single-Hop Swap</h2>
+          <div id="launchBanner" class="launch-banner">
+            <strong>Router Launching Soon:</strong> Live on-chain quotes are active now. Swaps enable automatically as soon as the owner deploys <code>AQIDexRouter</code> from the <a href="../deploy/">Deploy page</a>.
+          </div>
 
-    <section class="glass panel" id="panel-topup" role="tabpanel">
-      <p class="kicker">Add only</p>
-      <h2>Top up an existing locked LP</h2>
-      <p class="muted">Anyone can add more of both tokens into a locked position. Unused dust is refunded to your wallet. This cannot remove liquidity.</p>
-      <label for="topup-select">Locked LP position</label>
-      <select id="topup-select"><option value="">No locked positions yet</option></select>
-      <div id="topup-meta" class="muted" style="margin-top:8px;"></div>
-      <div class="grid2">
-        <div>
-          <label for="amount0" id="amount0-label">Amount token 0</label>
-          <input id="amount0" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off">
+          <div class="swap-box">
+            <div class="swap-box-top"><span id="inLabel">You Pay</span><span>Slippage: <input id="slippageInput" type="number" value="2" min="0.1" max="50" step="0.1" style="width:48px;background:#0a1026;color:#fff;border:1px solid #334155;border-radius:6px;padding:1px 4px;font-size:0.78rem;">%</span></div>
+            <div class="swap-row">
+              <input id="amountIn" type="number" min="0" step="any" placeholder="0.0" value="100">
+              <div id="tokenSelectWrap"><select id="tokenSelect" aria-label="Paired Token"></select></div>
+            </div>
+          </div>
+
+          <div class="flip-wrap"><button id="flipBtn" class="flip-btn" title="Flip swap direction">⇅</button></div>
+
+          <div class="swap-box">
+            <div class="swap-box-top"><span id="outLabel">You Receive</span><span>Live On-Chain Quote</span></div>
+            <div class="swap-row">
+              <input id="amountOut" type="text" readonly placeholder="0.0">
+              <span id="fixedSideOut" class="token-badge">AQI</span>
+            </div>
+          </div>
+
+          <div class="route-toggle">
+            <button id="routeV2" class="route-opt" type="button">
+              <strong>V2 Route (Owner LP)</strong>
+              <span id="v2StatusText">Checking…</span>
+            </button>
+            <button id="routeV3" class="route-opt active" type="button">
+              <strong>V3 Route (Vault LP)</strong>
+              <span id="v3StatusText">Checking…</span>
+            </button>
+          </div>
+
+          <div class="route-note">
+            <strong>How V2 vs V3 Fees Work:</strong> V2 routes trade through Keweecise's own V2 LPs, so those LP fees go to him. V3 routes trade through the LibertySwap pools locked in the AQI Vault, so those fees go to .aqi holders. Every swap pays a fixed 0.30% DEX fee to the owner's wallet.
+          </div>
+
+          <div class="quote-meta">
+            <div><span>Selected Pool</span><strong id="quotePool" class="mono">—</strong></div>
+            <div><span>Fixed DEX Fee (0.30% → Owner)</span><strong id="quoteFee">0.30%</strong></div>
+            <div><span>Pool LP Fee Destination</span><strong id="quoteLpFee">—</strong></div>
+            <div><span>Owner Fee Wallet</span><strong class="mono">0xadB9…D9eC</strong></div>
+          </div>
+
+          <button id="swapBtn" class="btn btn-primary">Router Launching Soon (Quotes Live)</button>
         </div>
-        <div>
-          <label for="amount1" id="amount1-label">Amount token 1</label>
-          <input id="amount1" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off">
+
+        <div class="card">
+          <h2>Verified AQI V2 &amp; V3 Pair Registry</h2>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. Once the owner finishes adding the final V2 &amp; V3 pairs and calls <code>freezePools()</code>, the registry locks forever and ownership is renounced.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Pair</th><th>V2 (Owner LP)</th><th>V3 (Vault LP)</th></tr></thead>
+              <tbody id="pairsTbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-      <label class="check"><input type="checkbox" id="zero-min"> Use 0 minimum (otherwise 5% slippage floor)</label>
-      <div class="btn-row">
-        <button type="button" class="btn btn-ghost" id="approve0-btn">Approve Token 0</button>
-        <button type="button" class="btn btn-ghost" id="approve1-btn">Approve Token 1</button>
-        <button type="button" class="btn btn-gold" id="topup-btn">Add Liquidity Permanently</button>
-      </div>
-      <p class="status" id="topup-status" role="status"></p>
     </section>
 
-    <footer>
-      Aquarian Innovation · Permanent .aqi LP Vault on PulseChain · <a href="https://t.me/AquarianInnovation">Telegram</a> · Research, not financial advice.
+    <!-- TAB 2: PERMANENT LP VAULT -->
+    <section id="panel-vault" class="panel">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin-bottom:4px;">Permanent AQI LP Vault — Per-Pair Fee View</h2>
+            <span id="pairLockBadge" class="pill gold">Pair list: Open until locked</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-sm" onclick="harvestVaultPos('all')">Harvest All Positions</button>
+            <button class="btn btn-sm btn-ghost" onclick="claimAqiRewards()">Claim .aqi Rewards</button>
+          </div>
+        </div>
+
+        <div class="donation-box">
+          <div>
+            <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">Vault LP Donation Wallet (Owner-Controlled Treasury)</div>
+            <div class="addr-chip">0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8</div>
+            <div style="font-size:0.83rem;color:#e2e8f0;margin-top:6px;">Everything donated is added to the AQI Vault LP pairs by the owner.</div>
+          </div>
+          <button class="btn" onclick="copyText('0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8', 'Donation address copied!')">Copy Donation Address</button>
+        </div>
+
+        <p style="color:var(--muted);font-size:0.86rem;">LibertySwap-style live uncollected fees per locked V3 position. Only the owner can lock positions or add LP to existing pairs; after <code>freezePairs()</code> no new token pair can ever be added. Anyone can harvest fees and <code>.aqi</code> domain holders claim their share.</p>
+
+        <div id="vaultFeeGrid" class="fee-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PORTFOLIO TRACKER -->
+    <section id="panel-portfolio" class="panel">
+      <div class="card">
+        <h2>PulseChain AQI Portfolio Tracker</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Paste any PulseChain address to check live AQI holdings, all paired token balances, and <code>.aqi</code> names owned directly from your chosen RPC.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <input id="portAddr" type="text" placeholder="0x... PulseChain wallet address" style="flex:1;min-width:240px;background:#040712;color:#fff;border:1px solid rgba(147,168,204,0.35);border-radius:11px;padding:10px 12px;font-family:monospace;">
+          <button id="scanPortBtn" class="btn">Scan Address</button>
+          <button id="useMyWalletBtn" class="btn btn-ghost">Use Connected Wallet</button>
+        </div>
+        <div id="portResults" style="color:var(--muted);font-size:0.88rem;">Enter an address above and click Scan Address.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RUN IT YOURSELF (IPFS + LIGHT RPC) -->
+    <section id="panel-selfhost" class="panel">
+      <div class="card">
+        <h2>Run It Yourself — Downloadable App, IPFS &amp; Light RPC Kit</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">This entire app is 100% static HTML/JS with zero backend. Use it right here on GitHub Pages, open it from IPFS, or download the all-in-one bundle with the zero-dependency PulseChain Light RPC gateway.</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;">
+          <button type="button" onclick="downloadAqiBundleZip('../dex/')" class="btn">Download All-in-One App + Light RPC (.zip)</button>
+          <button class="btn btn-ghost" onclick="copyText(window.AQI_CONFIG.ipfsCid, 'IPFS CID copied!')">Copy IPFS CID</button>
+        </div>
+
+        <div class="swap-box" style="margin-top:12px;">
+          <div class="swap-box-top"><span>IPFS Content Identifier (CIDv1)</span><span>Censorship-Resistant Static Bundle</span></div>
+          <div id="ipfsCidText" class="mono" style="color:var(--cyan);word-break:break-all;">—</div>
+        </div>
+
+        <h3 style="margin-top:18px;">One-Command PulseChain Light RPC Gateway</h3>
+        <p style="color:var(--muted);font-size:0.86rem;">Runs locally on <code>http://127.0.0.1:8545</code>, caches frequent reads, and fails over automatically across 3 public PulseChain RPCs. Uses under 30 MB RAM — light enough to run right alongside StreamYard, X, and YouTube.</p>
+        <div class="code-block"># 1. Unzip aqi-app-and-light-rpc.zip
+# 2. Start the Light RPC gateway (requires Node.js 18+):
+#    Windows:  double-click light-rpc\start-rpc.bat
+#    Mac/Linux: ./light-rpc/start-rpc.sh
+#    Or run:    node light-rpc/aqi-light-rpc.mjs
+# 3. Click "Local Light RPC (8545)" in the RPC bar at the top of this page!</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Aquarian Innovation (AQI) · PulseChain (369) · 100% Free &amp; Open · <a href="https://t.me/AquarianInnovation" target="_blank">t.me/AquarianInnovation</a>
     </footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
-  <script>
-  (function () {
-    "use strict";
-
-    const VAULT = "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95";
-    const AQINS = "0x7be9e392e91a30b1d034125ddbf08f64724c3c41";
-    const AQI = "0x4F9c985a762875f0A12C11eBA850b2945aEFD964";
-    const RPC = "https://rpc.pulsechain.com";
-    const SCAN = "https://scan.pulsechain.com";
-    const PULSE = {
-      chainId: "0x171",
-      chainName: "PulseChain",
-      nativeCurrency: { name: "Pulse", symbol: "PLS", decimals: 18 },
-      rpcUrls: [RPC],
-      blockExplorerUrls: [SCAN]
-    };
-
-    const MANAGERS = {
-      "0x19b1347900840e7a299f339868881750918fad91": "LibertySwap V3",
-      "0xcc05bf158202b4f461ede8843d76dcd7bbad07f2": "9mm V3"
-    };
-
-    const KNOWN = {
-      "0x4f9c985a762875f0a12c11eba850b2945aefd964": { symbol: "AQI", decimals: 18 },
-      "0xa1077a294dde1b09bb078844df40758a5d0f9a27": { symbol: "WPLS", decimals: 18 },
-      "0x95b303987a60c71504d99aa1b13b4da07b0790ab": { symbol: "PLSX", decimals: 18 },
-      "0x2fa878ab3f87cc1c9737fc071108f904c0b0c95d": { symbol: "INC", decimals: 18 },
-      "0x2b591e99afe9f32eaa6214f7b7629768c40eeb39": { symbol: "HEX", decimals: 8 },
-      "0x6b175474e89094c44da98b954eedeac495271d0f": { symbol: "pDAI", decimals: 18 },
-      "0xf6f8db0aba00007681f8faf16a0fda1c9b030b11": { symbol: "ProveX", decimals: 18 },
-      "0xc10a4ed9b4042222d69ff0b374eddd47ed90fc1f": { symbol: "PCOCK", decimals: 18 },
-      "0xff640cbd35a618df1348d861b5e47f7eab05b422": { symbol: "pMINT", decimals: 18 },
-      "0x83c8b596b0825326707f5bc88e2bd2a052d3ffba": { symbol: "CV", decimals: 18 },
-      "0x2e4f88000eebc128a2747064fe8b082e992d91fb": { symbol: "FUSEr", decimals: 18 },
-      "0x4eeb84fa06ee587b77359f322c449fe5198f8adb": { symbol: "DAICOIN", decimals: 18 },
-      "0x2ba46688ca3d83cbfe7a5e1572fc55ee724651f2": { symbol: "MINTCOIN", decimals: 18 },
-      "0x2c9f07a58f8b4b42339a4398e2ac9c29074ba802": { symbol: "pCOIN", decimals: 18 },
-      "0x50e40a777ba7dd8b57f12bb8531dd999bdeb5ba1": { symbol: "MINTER", decimals: 18 }
-    };
-
-    const ALLOWLIST = [
-      ["WPLS", "0xA1077a294dDE1B09bB078844df40758a5D0f9a27"],
-      ["PLSX", "0x95b303987a60c71504d99aa1b13b4da07b0790ab"],
-      ["INC", "0x2fa878Ab3F87CC1C9737Fc071108F904c0B0C95d"],
-      ["HEX", "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39"],
-      ["pDAI", "0x6B175474E89094C44Da98b954EedeAC495271d0F"],
-      ["ProveX", "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11"],
-      ["PCOCK", "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F"],
-      ["pMINT", "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422"],
-      ["CV", "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa"],
-      ["FUSEr", "0x2E4F88000eEbc128A2747064fE8b082e992d91fb"],
-      ["DAICOIN", "0x4eeb84fa06ee587B77359F322C449fE5198F8ADB"],
-      ["MINTCOIN", "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2"],
-      ["pCOIN", "0x2c9f07A58F8B4b42339a4398e2Ac9c29074BA802"],
-      ["MINTER", "0x50E40a777ba7dd8B57f12BB8531dD999BDeb5bA1"]
-    ];
-
-    const VAULT_ABI = [{"type":"function","name":"accPerDomain","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"accountedBalance","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"accrued","inputs":[{"name":"","type":"uint256","internalType":"uint256"},{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"addLiquidityToPosition","inputs":[{"name":"index","type":"uint256","internalType":"uint256"},{"name":"amount0Desired","type":"uint256","internalType":"uint256"},{"name":"amount1Desired","type":"uint256","internalType":"uint256"},{"name":"amount0Min","type":"uint256","internalType":"uint256"},{"name":"amount1Min","type":"uint256","internalType":"uint256"},{"name":"deadline","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"liquidity","type":"uint128","internalType":"uint128"},{"name":"amount0","type":"uint256","internalType":"uint256"},{"name":"amount1","type":"uint256","internalType":"uint256"}],"stateMutability":"nonpayable"},{"type":"function","name":"allowedPairToken","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"bool","internalType":"bool"}],"stateMutability":"view"},{"type":"function","name":"allowedPositionManager","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"bool","internalType":"bool"}],"stateMutability":"view"},{"type":"function","name":"aqi","inputs":[],"outputs":[{"name":"","type":"address","internalType":"address"}],"stateMutability":"view"},{"type":"function","name":"aqins","inputs":[],"outputs":[{"name":"","type":"address","internalType":"contract IAQINS"}],"stateMutability":"view"},{"type":"function","name":"claim","inputs":[{"name":"aqiTokenId","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"amounts","type":"uint256[]","internalType":"uint256[]"}],"stateMutability":"nonpayable"},{"type":"function","name":"claimMany","inputs":[{"name":"aqiTokenIds","type":"uint256[]","internalType":"uint256[]"}],"outputs":[{"name":"amounts","type":"uint256[][]","internalType":"uint256[][]"}],"stateMutability":"nonpayable"},{"type":"function","name":"dripBatch","inputs":[{"name":"startIndex","type":"uint256","internalType":"uint256"},{"name":"endIndex","type":"uint256","internalType":"uint256"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"dripDomains","inputs":[{"name":"aqiTokenIds","type":"uint256[]","internalType":"uint256[]"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"harvestAll","inputs":[],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"harvestCount","inputs":[],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"harvestPosition","inputs":[{"name":"index","type":"uint256","internalType":"uint256"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"isRewardToken","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"bool","internalType":"bool"}],"stateMutability":"view"},{"type":"function","name":"lockPosition","inputs":[{"name":"manager","type":"address","internalType":"address"},{"name":"tokenId","type":"uint256","internalType":"uint256"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"lockedPosition","inputs":[{"name":"index","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"manager","type":"address","internalType":"address"},{"name":"tokenId","type":"uint256","internalType":"uint256"},{"name":"token0","type":"address","internalType":"address"},{"name":"token1","type":"address","internalType":"address"}],"stateMutability":"view"},{"type":"function","name":"lockedPositionCount","inputs":[],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"lockedPositions","inputs":[],"outputs":[{"name":"","type":"tuple[]","internalType":"struct AQIPermanentLPVault.LockedPosition[]","components":[{"name":"manager","type":"address","internalType":"address"},{"name":"tokenId","type":"uint256","internalType":"uint256"},{"name":"token0","type":"address","internalType":"address"},{"name":"token1","type":"address","internalType":"address"}]}],"stateMutability":"view"},{"type":"function","name":"onERC721Received","inputs":[{"name":"","type":"address","internalType":"address"},{"name":"from","type":"address","internalType":"address"},{"name":"tokenId","type":"uint256","internalType":"uint256"},{"name":"","type":"bytes","internalType":"bytes"}],"outputs":[{"name":"","type":"bytes4","internalType":"bytes4"}],"stateMutability":"nonpayable"},{"type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address","internalType":"address"}],"stateMutability":"view"},{"type":"function","name":"pendingReward","inputs":[{"name":"aqiTokenId","type":"uint256","internalType":"uint256"},{"name":"token","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"pendingRewards","inputs":[{"name":"aqiTokenId","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"tokens","type":"address[]","internalType":"address[]"},{"name":"amounts","type":"uint256[]","internalType":"uint256[]"}],"stateMutability":"view"},{"type":"function","name":"registerDomain","inputs":[{"name":"aqiTokenId","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"registrationNumber","type":"uint256","internalType":"uint256"}],"stateMutability":"nonpayable"},{"type":"function","name":"registerDomains","inputs":[{"name":"aqiTokenIds","type":"uint256[]","internalType":"uint256[]"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"registeredAt","inputs":[{"name":"","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"registeredAtTime","inputs":[{"name":"","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"","type":"uint64","internalType":"uint64"}],"stateMutability":"view"},{"type":"function","name":"registeredCount","inputs":[],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"registeredDomainAt","inputs":[{"name":"index","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"registeredDomains","inputs":[],"outputs":[{"name":"","type":"uint256[]","internalType":"uint256[]"}],"stateMutability":"view"},{"type":"function","name":"rewardDebt","inputs":[{"name":"","type":"uint256","internalType":"uint256"},{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"rewardTokenCount","inputs":[],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"rewardTokens","inputs":[],"outputs":[{"name":"","type":"address[]","internalType":"address[]"}],"stateMutability":"view"},{"type":"function","name":"setAllowedPairToken","inputs":[{"name":"token","type":"address","internalType":"address"},{"name":"allowed","type":"bool","internalType":"bool"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"setAllowedPositionManager","inputs":[{"name":"manager","type":"address","internalType":"address"},{"name":"allowed","type":"bool","internalType":"bool"}],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"syncDonations","inputs":[],"outputs":[],"stateMutability":"nonpayable"},{"type":"function","name":"totalHarvested","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"totalPaid","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"function","name":"undistributed","inputs":[{"name":"","type":"address","internalType":"address"}],"outputs":[{"name":"","type":"uint256","internalType":"uint256"}],"stateMutability":"view"},{"type":"event","name":"AllowedPairTokenSet","inputs":[{"name":"token","type":"address","indexed":true,"internalType":"address"},{"name":"allowed","type":"bool","indexed":false,"internalType":"bool"}],"anonymous":false},{"type":"event","name":"AllowedPositionManagerSet","inputs":[{"name":"manager","type":"address","indexed":true,"internalType":"address"},{"name":"allowed","type":"bool","indexed":false,"internalType":"bool"}],"anonymous":false},{"type":"event","name":"Claimed","inputs":[{"name":"aqiTokenId","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"to","type":"address","indexed":true,"internalType":"address"},{"name":"token","type":"address","indexed":true,"internalType":"address"},{"name":"amount","type":"uint256","indexed":false,"internalType":"uint256"}],"anonymous":false},{"type":"event","name":"DomainRegistered","inputs":[{"name":"aqiTokenId","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"registrationNumber","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"registeredCount","type":"uint256","indexed":false,"internalType":"uint256"}],"anonymous":false},{"type":"event","name":"Donated","inputs":[{"name":"token","type":"address","indexed":true,"internalType":"address"},{"name":"amount","type":"uint256","indexed":false,"internalType":"uint256"}],"anonymous":false},{"type":"event","name":"Harvested","inputs":[{"name":"harvestId","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"manager","type":"address","indexed":true,"internalType":"address"},{"name":"tokenId","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"token","type":"address","indexed":false,"internalType":"address"},{"name":"amount","type":"uint256","indexed":false,"internalType":"uint256"},{"name":"eligibleDomains","type":"uint256","indexed":false,"internalType":"uint256"}],"anonymous":false},{"type":"event","name":"LiquidityDonated","inputs":[{"name":"index","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"donor","type":"address","indexed":true,"internalType":"address"},{"name":"liquidity","type":"uint128","indexed":false,"internalType":"uint128"},{"name":"amount0","type":"uint256","indexed":false,"internalType":"uint256"},{"name":"amount1","type":"uint256","indexed":false,"internalType":"uint256"}],"anonymous":false},{"type":"event","name":"PositionLocked","inputs":[{"name":"index","type":"uint256","indexed":true,"internalType":"uint256"},{"name":"donor","type":"address","indexed":true,"internalType":"address"},{"name":"positionManager","type":"address","indexed":true,"internalType":"address"},{"name":"tokenId","type":"uint256","indexed":false,"internalType":"uint256"},{"name":"token0","type":"address","indexed":false,"internalType":"address"},{"name":"token1","type":"address","indexed":false,"internalType":"address"}],"anonymous":false},{"type":"event","name":"RewardTokenAdded","inputs":[{"name":"token","type":"address","indexed":true,"internalType":"address"}],"anonymous":false}];
-
-    const AQINS_ABI = [
-      "function namesOf(address owner) view returns (string[])",
-      "function tokenIdOf(string rawName) pure returns (uint256)",
-      "function ownerOf(uint256 tokenId) view returns (address)",
-      "function nameOf(uint256 tokenId) view returns (string)"
-    ];
-    const ERC20_ABI = [
-      "function symbol() view returns (string)",
-      "function decimals() view returns (uint8)",
-      "function allowance(address owner, address spender) view returns (uint256)",
-      "function approve(address spender, uint256 amount) returns (bool)",
-      "function balanceOf(address account) view returns (uint256)"
-    ];
-    const NPM_ABI = [
-      "function positions(uint256 tokenId) view returns (uint96 nonce, address operator, address token0, address token1, uint24 fee, int24 tickLower, int24 tickUpper, uint128 liquidity, uint256 feeGrowthInside0LastX128, uint256 feeGrowthInside1LastX128, uint128 tokensOwed0, uint128 tokensOwed1)",
-      "function ownerOf(uint256 tokenId) view returns (address)",
-      "function getApproved(uint256 tokenId) view returns (address)",
-      "function isApprovedForAll(address owner, address operator) view returns (bool)",
-      "function approve(address to, uint256 tokenId)"
-    ];
-
-    const readProvider = new ethers.JsonRpcProvider(RPC, 369, { staticNetwork: true });
-    const vaultRead = new ethers.Contract(VAULT, VAULT_ABI, readProvider);
-    const aqinsRead = new ethers.Contract(AQINS, AQINS_ABI, readProvider);
-
-    let discovered = [];
-    let selectedProvider = null;
-    let account = null;
-    let signer = null;
-    let vaultWrite = null;
-    let lockedCache = [];
-    let myDomains = [];
-    const metaCache = {};
-
-    const $ = function (id) { return document.getElementById(id); };
-
-    function setStatus(id, text, kind) {
-      const el = $(id);
-      el.textContent = text || "";
-      el.className = "status" + (kind ? " " + kind : "");
-    }
-
-    function shortAddr(a) {
-      return a.slice(0, 6) + "…" + a.slice(-4);
-    }
-
-    function managerName(addr) {
-      return MANAGERS[String(addr).toLowerCase()] || shortAddr(addr);
-    }
-
-    function fmtAmount(value, decimals) {
-      try {
-        const s = ethers.formatUnits(value, decimals);
-        const n = Number(s);
-        if (!isFinite(n)) return s;
-        if (n === 0) return "0";
-        if (n > 0 && n < 0.000001) return "<0.000001";
-        return n.toLocaleString(undefined, { maximumFractionDigits: 6 });
-      } catch (e) {
-        return String(value);
-      }
-    }
-
-    async function tokenMeta(addr) {
-      const key = String(addr).toLowerCase();
-      if (metaCache[key]) return metaCache[key];
-      if (KNOWN[key]) {
-        metaCache[key] = KNOWN[key];
-        return KNOWN[key];
-      }
-      const c = new ethers.Contract(addr, ERC20_ABI, readProvider);
-      let symbol = shortAddr(addr);
-      let decimals = 18;
-      try { symbol = await c.symbol(); } catch (e) {}
-      try { decimals = Number(await c.decimals()); } catch (e) {}
-      metaCache[key] = { symbol: symbol, decimals: decimals };
-      return metaCache[key];
-    }
-
-    function rememberProvider(detail) {
-      if (!detail || !detail.info || !detail.provider) return;
-      if (discovered.some(function (item) { return item.uuid === detail.info.uuid; })) return;
-      discovered.push({
-        uuid: detail.info.uuid,
-        name: detail.info.name || "Wallet",
-        icon: detail.info.icon || "",
-        provider: detail.provider
-      });
-      renderWalletChoices();
-    }
-
-    function renderWalletChoices() {
-      const list = $("wallet-list");
-      list.innerHTML = "";
-      if (discovered.length < 2) return;
-      discovered.forEach(function (wallet) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "wallet-choice";
-        if (wallet.icon && (wallet.icon.indexOf("data:image") === 0 || wallet.icon.indexOf("https://") === 0)) {
-          const img = document.createElement("img");
-          img.src = wallet.icon;
-          img.alt = "";
-          button.appendChild(img);
-        }
-        const label = document.createElement("span");
-        label.textContent = wallet.name;
-        button.appendChild(label);
-        button.addEventListener("click", function () { connect(wallet.uuid); });
-        list.appendChild(button);
-      });
-    }
-
-    function pickProvider(uuid) {
-      if (uuid) {
-        const match = discovered.find(function (item) { return item.uuid === uuid; });
-        if (match) return match.provider;
-      }
-      if (discovered.length === 1) return discovered[0].provider;
-      if (window.ethereum) return window.ethereum;
-      if (discovered.length > 1) return null;
-      return null;
-    }
-
-    function errorCode(error) {
-      if (!error) return null;
-      if (error.code != null) return error.code;
-      if (error.data && error.data.originalError && error.data.originalError.code != null) return error.data.originalError.code;
-      if (error.info && error.info.error && error.info.error.code != null) return error.info.error.code;
-      return null;
-    }
-
-    function niceError(error) {
-      if (!error) return "Transaction failed.";
-      if (errorCode(error) === 4001 || errorCode(error) === "ACTION_REJECTED") return "Request rejected in the wallet.";
-      return error.shortMessage || error.reason || error.message || "Transaction failed.";
-    }
-
-    async function ensurePulseChain(provider) {
-      const current = await provider.request({ method: "eth_chainId" });
-      if (String(current).toLowerCase() === PULSE.chainId) return;
-      try {
-        await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: PULSE.chainId }] });
-      } catch (error) {
-        const code = errorCode(error);
-        if (code === 4902 || code === "4902") {
-          await provider.request({ method: "wallet_addEthereumChain", params: [PULSE] });
-        } else {
-          throw error;
-        }
-      }
-      const after = await provider.request({ method: "eth_chainId" });
-      if (String(after).toLowerCase() !== PULSE.chainId) {
-        throw new Error("Switch the wallet to PulseChain (chain 369) and try again.");
-      }
-    }
-
-    async function connect(uuid) {
-      try {
-        if (!window.ethers) throw new Error("Could not load the ethers library. Refresh and try again.");
-        const provider = pickProvider(uuid);
-        if (!provider) {
-          if (discovered.length > 1) throw new Error("Choose a wallet above.");
-          throw new Error("No wallet found. Open this page in Internet Money, ZKX, MetaMask, or Rabby.");
-        }
-        $("wallet-line").textContent = "Waiting for wallet…";
-        const accounts = await provider.request({ method: "eth_requestAccounts" });
-        if (!accounts || !accounts.length) throw new Error("No account returned by the wallet.");
-        await ensurePulseChain(provider);
-        selectedProvider = provider;
-        const browserProvider = new ethers.BrowserProvider(provider);
-        signer = await browserProvider.getSigner();
-        account = ethers.getAddress(accounts[0]);
-        vaultWrite = new ethers.Contract(VAULT, VAULT_ABI, signer);
-        $("wallet-line").textContent = "Connected " + account + " on PulseChain 369";
-        $("connect-btn").textContent = "Wallet Connected";
-        await loadMyDomains();
-      } catch (error) {
-        $("wallet-line").textContent = niceError(error);
-      }
-    }
-
-    function requireWallet() {
-      if (!signer || !vaultWrite || !account) throw new Error("Connect a wallet first.");
-    }
-
-    async function sendTx(statusId, label, fn) {
-      requireWallet();
-      setStatus(statusId, label + " — confirm in your wallet…");
-      const tx = await fn();
-      setStatus(statusId, label + " submitted. Waiting for confirmation…");
-      const receipt = await tx.wait();
-      if (receipt && receipt.status === 0) throw new Error(label + " failed on-chain.");
-      setStatus(statusId, label + " confirmed.", "ok");
-      return receipt;
-    }
-
-    function rewardLines(tokens, amounts, metas) {
-      if (!tokens.length) return "<p class=\"muted\">No reward tokens tracked yet.</p>";
-      let html = "<table><thead><tr><th>Token</th><th>Pending</th></tr></thead><tbody>";
-      for (let i = 0; i < tokens.length; i++) {
-        html += "<tr><td>" + metas[i].symbol + "</td><td>" + fmtAmount(amounts[i], metas[i].decimals) + "</td></tr>";
-      }
-      html += "</tbody></table>";
-      return html;
-    }
-
-    async function pendingFor(tokenId) {
-      const res = await vaultRead.pendingRewards(tokenId);
-      const tokens = res[0];
-      const amounts = res[1];
-      const metas = [];
-      for (let i = 0; i < tokens.length; i++) metas.push(await tokenMeta(tokens[i]));
-      return { tokens: tokens, amounts: amounts, metas: metas };
-    }
-
-    async function domainCard(name, tokenId, opts) {
-      const registered = (await vaultRead.registeredAt(tokenId)) !== 0n;
-      let owner = "";
-      try { owner = await aqinsRead.ownerOf(tokenId); } catch (e) { owner = ""; }
-      const pending = await pendingFor(tokenId);
-      const card = document.createElement("article");
-      card.className = "card";
-      const title = document.createElement("h3");
-      title.textContent = name.indexOf(".aqi") >= 0 ? name : name + ".aqi";
-      card.appendChild(title);
-      const meta = document.createElement("p");
-      meta.className = "muted";
-      meta.innerHTML = (registered ? "<span class=\"pill ok\">Registered</span>" : "<span class=\"pill bad\">Not registered</span>") +
-        (owner ? " Owner " + shortAddr(owner) : " Name not minted");
-      card.appendChild(meta);
-      const rewards = document.createElement("div");
-      rewards.innerHTML = rewardLines(pending.tokens, pending.amounts, pending.metas);
-      card.appendChild(rewards);
-      const row = document.createElement("div");
-      row.className = "btn-row";
-      if (!registered && owner) {
-        const reg = document.createElement("button");
-        reg.type = "button";
-        reg.className = "btn btn-gold";
-        reg.textContent = "Register Domain";
-        reg.addEventListener("click", function () { registerOne(tokenId, opts && opts.statusId); });
-        row.appendChild(reg);
-      }
-      if (registered) {
-        const claim = document.createElement("button");
-        claim.type = "button";
-        claim.className = "btn";
-        claim.textContent = "Claim";
-        claim.addEventListener("click", function () { claimOne(tokenId, opts && opts.statusId); });
-        row.appendChild(claim);
-      }
-      card.appendChild(row);
-      return card;
-    }
-
-    async function loadDashboard() {
-      try {
-        const [lockedCount, domainCount, rewardCount, positions] = await Promise.all([
-          vaultRead.lockedPositionCount(),
-          vaultRead.registeredCount(),
-          vaultRead.rewardTokenCount(),
-          vaultRead.lockedPositions()
-        ]);
-        $("stat-locked").textContent = lockedCount.toString();
-        $("stat-domains").textContent = domainCount.toString();
-        $("stat-rewards").textContent = rewardCount.toString();
-        $("dash-note").textContent = "Live from PulseChain · " + new Date().toLocaleString();
-        lockedCache = [];
-        const list = $("locked-list");
-        list.innerHTML = "";
-        if (!positions.length) {
-          list.innerHTML = "<p class=\"muted\">No V3 LP positions are locked yet. Anyone can donate a verified AQI LP NFT from the Lock tab.</p>";
-        }
-        for (let i = 0; i < positions.length; i++) {
-          const p = positions[i];
-          const item = {
-            index: i,
-            manager: p.manager,
-            tokenId: p.tokenId,
-            token0: p.token0,
-            token1: p.token1
-          };
-          lockedCache.push(item);
-          const m0 = await tokenMeta(item.token0);
-          const m1 = await tokenMeta(item.token1);
-          item.symbol0 = m0.symbol;
-          item.symbol1 = m1.symbol;
-          item.decimals0 = m0.decimals;
-          item.decimals1 = m1.decimals;
-          const card = document.createElement("article");
-          card.className = "card";
-          card.innerHTML = "<h3>" + m0.symbol + " / " + m1.symbol + "</h3>" +
-            "<p><span class=\"pill gold\">" + managerName(item.manager) + "</span> LP NFT #" + item.tokenId.toString() + "</p>" +
-            "<p class=\"muted mono\">Position index " + i + "</p>";
-          list.appendChild(card);
-        }
-        renderTopupSelect();
-        await renderAllowlist();
-      } catch (error) {
-        $("dash-note").textContent = "Could not read the vault: " + niceError(error);
-      }
-    }
-
-    async function renderAllowlist() {
-      const box = $("allowlist");
-      box.innerHTML = "";
-      for (let i = 0; i < ALLOWLIST.length; i++) {
-        const sym = ALLOWLIST[i][0];
-        const addr = ALLOWLIST[i][1];
-        let allowed = false;
-        try { allowed = await vaultRead.allowedPairToken(addr); } catch (e) {}
-        const chip = document.createElement("span");
-        chip.className = "chip";
-        chip.innerHTML = "AQI / " + sym + (allowed ? "" : " · off") + "<small>" + addr + "</small>";
-        box.appendChild(chip);
-      }
-    }
-
-    function renderTopupSelect() {
-      const sel = $("topup-select");
-      const prev = sel.value;
-      sel.innerHTML = "";
-      if (!lockedCache.length) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "No locked positions yet";
-        sel.appendChild(opt);
-        $("topup-meta").textContent = "";
-        return;
-      }
-      lockedCache.forEach(function (item) {
-        const opt = document.createElement("option");
-        opt.value = String(item.index);
-        opt.textContent = "#" + item.index + " · " + item.symbol0 + " / " + item.symbol1 + " · " + managerName(item.manager) + " · NFT " + item.tokenId.toString();
-        sel.appendChild(opt);
-      });
-      if (prev && lockedCache.some(function (item) { return String(item.index) === prev; })) sel.value = prev;
-      updateTopupMeta();
-    }
-
-    function selectedTopup() {
-      const idx = $("topup-select").value;
-      if (idx === "") return null;
-      return lockedCache[Number(idx)] || null;
-    }
-
-    function updateTopupMeta() {
-      const item = selectedTopup();
-      if (!item) {
-        $("amount0-label").textContent = "Amount token 0";
-        $("amount1-label").textContent = "Amount token 1";
-        $("approve0-btn").textContent = "Approve Token 0";
-        $("approve1-btn").textContent = "Approve Token 1";
-        return;
-      }
-      $("amount0-label").textContent = "Amount " + item.symbol0;
-      $("amount1-label").textContent = "Amount " + item.symbol1;
-      $("approve0-btn").textContent = "Approve " + item.symbol0;
-      $("approve1-btn").textContent = "Approve " + item.symbol1;
-      $("topup-meta").textContent = item.symbol0 + " / " + item.symbol1 + " · " + managerName(item.manager) + " · LP NFT #" + item.tokenId.toString();
-    }
-
-    async function loadMyDomains() {
-      const box = $("my-domains");
-      if (!account) {
-        box.innerHTML = "<p class=\"muted\">Connect a wallet to see its .aqi names.</p>";
-        return;
-      }
-      box.innerHTML = "<p class=\"muted\">Loading your .aqi names…</p>";
-      try {
-        const names = await aqinsRead.namesOf(account);
-        myDomains = [];
-        box.innerHTML = "";
-        if (!names.length) {
-          box.innerHTML = "<p class=\"muted\">This wallet does not hold a .aqi name yet. <a href=\"../domains/\">Claim one</a>.</p>";
-          return;
-        }
-        for (let i = 0; i < names.length; i++) {
-          const name = names[i];
-          const tokenId = await aqinsRead.tokenIdOf(name);
-          myDomains.push({ name: name, tokenId: tokenId });
-          box.appendChild(await domainCard(name, tokenId, { statusId: "rewards-status" }));
-        }
-      } catch (error) {
-        box.innerHTML = "<p class=\"muted\">Could not load .aqi names: " + niceError(error) + "</p>";
-      }
-    }
-
-    async function registerOne(tokenId, statusId) {
-      const sid = statusId || "rewards-status";
-      try {
-        await sendTx(sid, "Register domain", function () { return vaultWrite.registerDomain(tokenId); });
-        await loadDashboard();
-        await loadMyDomains();
-        if ($("lookup-result").children.length) await lookupName();
-      } catch (error) {
-        setStatus(sid, niceError(error), "bad");
-      }
-    }
-
-    async function claimOne(tokenId, statusId) {
-      const sid = statusId || "rewards-status";
-      try {
-        await sendTx(sid, "Claim rewards", function () { return vaultWrite.claim(tokenId); });
-        await loadMyDomains();
-        if ($("lookup-result").children.length) await lookupName();
-      } catch (error) {
-        setStatus(sid, niceError(error), "bad");
-      }
-    }
-
-    async function claimAllMine() {
-      try {
-        requireWallet();
-        if (!myDomains.length) throw new Error("No .aqi names found for this wallet.");
-        const ids = [];
-        for (let i = 0; i < myDomains.length; i++) {
-          const registered = (await vaultRead.registeredAt(myDomains[i].tokenId)) !== 0n;
-          if (registered) ids.push(myDomains[i].tokenId);
-        }
-        if (!ids.length) throw new Error("Register your .aqi names first, then claim.");
-        await sendTx("rewards-status", "Claim all my rewards", function () { return vaultWrite.claimMany(ids); });
-        await loadMyDomains();
-      } catch (error) {
-        setStatus("rewards-status", niceError(error), "bad");
-      }
-    }
-
-    async function harvestAll() {
-      try {
-        await sendTx("rewards-status", "Harvest all V3 fees", function () { return vaultWrite.harvestAll(); });
-        await loadDashboard();
-        await loadMyDomains();
-      } catch (error) {
-        setStatus("rewards-status", niceError(error), "bad");
-      }
-    }
-
-    async function dripAll() {
-      try {
-        const count = await vaultRead.registeredCount();
-        if (count === 0n) throw new Error("No .aqi domains are registered yet.");
-        await sendTx("rewards-status", "Drip all registered .aqi wallets", function () {
-          return vaultWrite.dripBatch(0, count - 1n);
-        });
-        await loadDashboard();
-        await loadMyDomains();
-      } catch (error) {
-        setStatus("rewards-status", niceError(error), "bad");
-      }
-    }
-
-    async function lookupName() {
-      const raw = $("lookup-input").value.trim();
-      const box = $("lookup-result");
-      box.innerHTML = "";
-      if (!raw) {
-        setStatus("rewards-status", "Enter a .aqi name.", "bad");
-        return;
-      }
-      try {
-        const tokenId = await aqinsRead.tokenIdOf(raw);
-        let name = raw.replace(/\.aqi$/i, "");
-        try {
-          const onchain = await aqinsRead.nameOf(tokenId);
-          if (onchain) name = onchain;
-        } catch (e) {}
-        box.appendChild(await domainCard(name, tokenId, { statusId: "rewards-status" }));
-        setStatus("rewards-status", "Loaded " + name + ".aqi", "ok");
-      } catch (error) {
-        setStatus("rewards-status", niceError(error), "bad");
-      }
-    }
-
-    async function previewLock() {
-      const box = $("lock-preview");
-      box.innerHTML = "";
-      const manager = $("lock-manager").value;
-      const idText = $("lock-token-id").value.trim();
-      if (!/^\d+$/.test(idText)) {
-        setStatus("lock-status", "Enter a numeric V3 LP NFT token ID.", "bad");
-        return null;
-      }
-      try {
-        const npm = new ethers.Contract(manager, NPM_ABI, readProvider);
-        const pos = await npm.positions(idText);
-        const token0 = pos.token0;
-        const token1 = pos.token1;
-        const owner = await npm.ownerOf(idText);
-        const m0 = await tokenMeta(token0);
-        const m1 = await tokenMeta(token1);
-        const aqi0 = token0.toLowerCase() === AQI.toLowerCase();
-        const aqi1 = token1.toLowerCase() === AQI.toLowerCase();
-        const other = aqi0 ? token1 : token0;
-        const managerOk = await vaultRead.allowedPositionManager(manager);
-        const pairOk = (aqi0 || aqi1) ? await vaultRead.allowedPairToken(other) : false;
-        const verified = managerOk && (aqi0 || aqi1) && pairOk;
-        const already = owner.toLowerCase() === VAULT.toLowerCase();
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML =
-          "<h3>" + m0.symbol + " / " + m1.symbol + "</h3>" +
-          "<p><span class=\"pill gold\">" + managerName(manager) + "</span> fee tier " + pos.fee.toString() + "</p>" +
-          "<p>" + (verified ? "<span class=\"pill ok\">Verified AQI pair</span>" : "<span class=\"pill bad\">Not a verified AQI pair</span>") +
-          (already ? " <span class=\"pill gold\">Already in vault</span>" : "") + "</p>" +
-          "<p class=\"muted\">NFT owner " + owner + "</p>" +
-          "<p class=\"muted mono\">token0 " + token0 + "<br>token1 " + token1 + "</p>" +
-          "<p class=\"muted\">Liquidity " + pos.liquidity.toString() + "</p>";
-        box.appendChild(card);
-        setStatus("lock-status", verified ? "This position can be permanently locked." : "This position is not an accepted verified AQI pair.", verified ? "ok" : "bad");
-        return { manager: manager, tokenId: idText, verified: verified, owner: owner };
-      } catch (error) {
-        setStatus("lock-status", "Could not read that LP NFT: " + niceError(error), "bad");
-        return null;
-      }
-    }
-
-    async function approveNft() {
-      try {
-        requireWallet();
-        const preview = await previewLock();
-        if (!preview) return;
-        if (!preview.verified) throw new Error("Only verified AQI V3 LP NFTs can be locked.");
-        const browserProvider = new ethers.BrowserProvider(selectedProvider);
-        const s = await browserProvider.getSigner();
-        const npm = new ethers.Contract(preview.manager, NPM_ABI, s);
-        await sendTx("lock-status", "Approve NFT", function () { return npm.approve(VAULT, preview.tokenId); });
-      } catch (error) {
-        setStatus("lock-status", niceError(error), "bad");
-      }
-    }
-
-    async function lockNft() {
-      try {
-        requireWallet();
-        const preview = await previewLock();
-        if (!preview) return;
-        if (!preview.verified) throw new Error("Only verified AQI V3 LP NFTs can be locked.");
-        await sendTx("lock-status", "Permanently lock LP NFT", function () {
-          return vaultWrite.lockPosition(preview.manager, preview.tokenId);
-        });
-        await loadDashboard();
-      } catch (error) {
-        setStatus("lock-status", niceError(error), "bad");
-      }
-    }
-
-    function parseAmount(text, decimals) {
-      const v = String(text || "").trim();
-      if (!v) return 0n;
-      return ethers.parseUnits(v, decimals);
-    }
-
-    async function approveToken(which) {
-      try {
-        requireWallet();
-        const item = selectedTopup();
-        if (!item) throw new Error("Lock an LP position first.");
-        const token = which === 0 ? item.token0 : item.token1;
-        const symbol = which === 0 ? item.symbol0 : item.symbol1;
-        const decimals = which === 0 ? item.decimals0 : item.decimals1;
-        const amount = parseAmount(which === 0 ? $("amount0").value : $("amount1").value, decimals);
-        if (amount === 0n) throw new Error("Enter an amount for " + symbol + ".");
-        const browserProvider = new ethers.BrowserProvider(selectedProvider);
-        const s = await browserProvider.getSigner();
-        const erc20 = new ethers.Contract(token, ERC20_ABI, s);
-        await sendTx("topup-status", "Approve " + symbol, function () { return erc20.approve(VAULT, amount); });
-      } catch (error) {
-        setStatus("topup-status", niceError(error), "bad");
-      }
-    }
-
-    async function topUp() {
-      try {
-        requireWallet();
-        const item = selectedTopup();
-        if (!item) throw new Error("Lock an LP position first.");
-        const amount0 = parseAmount($("amount0").value, item.decimals0);
-        const amount1 = parseAmount($("amount1").value, item.decimals1);
-        if (amount0 === 0n && amount1 === 0n) throw new Error("Enter at least one amount.");
-        const zeroMin = $("zero-min").checked;
-        const min0 = zeroMin ? 0n : (amount0 * 95n) / 100n;
-        const min1 = zeroMin ? 0n : (amount1 * 95n) / 100n;
-        const deadline = BigInt(Math.floor(Date.now() / 1000) + 20 * 60);
-        await sendTx("topup-status", "Add liquidity permanently", function () {
-          return vaultWrite.addLiquidityToPosition(item.index, amount0, amount1, min0, min1, deadline);
-        });
-        await loadDashboard();
-      } catch (error) {
-        setStatus("topup-status", niceError(error), "bad");
-      }
-    }
-
-    function selectTab(name) {
-      ["rewards", "lock", "topup"].forEach(function (key) {
-        const on = key === name;
-        $("tab-" + key).setAttribute("aria-selected", on ? "true" : "false");
-        $("panel-" + key).classList.toggle("active", on);
-      });
-    }
-
-    function bind() {
-      $("connect-btn").addEventListener("click", function () { connect(); });
-      $("refresh-btn").addEventListener("click", function () {
-        loadDashboard();
-        if (account) loadMyDomains();
-      });
-      $("copy-vault").addEventListener("click", async function () {
-        try {
-          await navigator.clipboard.writeText(VAULT);
-          $("copy-vault").textContent = "Copied";
-          setTimeout(function () { $("copy-vault").textContent = "Copy"; }, 1500);
-        } catch (e) {
-          $("copy-vault").textContent = "Select address";
-        }
-      });
-      $("tab-rewards").addEventListener("click", function () { selectTab("rewards"); });
-      $("tab-lock").addEventListener("click", function () { selectTab("lock"); });
-      $("tab-topup").addEventListener("click", function () { selectTab("topup"); });
-      $("claim-all-btn").addEventListener("click", claimAllMine);
-      $("harvest-btn").addEventListener("click", harvestAll);
-      $("drip-btn").addEventListener("click", dripAll);
-      $("lookup-btn").addEventListener("click", lookupName);
-      $("lookup-input").addEventListener("keydown", function (e) { if (e.key === "Enter") lookupName(); });
-      $("preview-btn").addEventListener("click", previewLock);
-      $("approve-nft-btn").addEventListener("click", approveNft);
-      $("lock-btn").addEventListener("click", lockNft);
-      $("topup-select").addEventListener("change", updateTopupMeta);
-      $("approve0-btn").addEventListener("click", function () { approveToken(0); });
-      $("approve1-btn").addEventListener("click", function () { approveToken(1); });
-      $("topup-btn").addEventListener("click", topUp);
-
-      window.addEventListener("eip6963:announceProvider", function (event) { rememberProvider(event.detail); });
-      window.dispatchEvent(new Event("eip6963:requestProvider"));
-
-      if (window.ethereum && window.ethereum.on) {
-        window.ethereum.on("accountsChanged", function (accounts) {
-          if (!accounts || !accounts.length) {
-            account = null;
-            signer = null;
-            vaultWrite = null;
-            $("wallet-line").textContent = "Wallet not connected · dashboard reads live without a wallet";
-            $("connect-btn").textContent = "Connect Wallet";
-            loadMyDomains();
-            return;
-          }
-          account = ethers.getAddress(accounts[0]);
-          $("wallet-line").textContent = "Connected " + account + " on PulseChain 369";
-          connect();
-        });
-      }
-    }
-
-    bind();
-    loadDashboard();
-  })();
-  </script>
+  <div id="toast" class="toast"></div>
+  <script>window.AQI_DEFAULT_TAB = "vault";</script>
+  <script src="../dex/config.js"></script>
+  <script src="../dex/app.js"></script>
 </body>
 </html>

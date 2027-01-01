@@ -7,9 +7,9 @@
   "decimals": 18,
   "totalSupply": "1000000000",
   "totalSupplyRaw": "1000000000000000000000000000",
-  "circulatingSupply": "809389334.848575092044179870",
-  "circulatingSupplyNote": "AQI liquid in wallets or in liquidity pools where it can be bought now. Excludes AQI burned to 0x000000000000000000000000000000000000dEaD, AQI permanently locked in the LP Vault (counted as burned), and AQI held in non-pool contracts.",
-  "burnedSupply": "27191709.557711836945097351",
+  "circulatingSupply": "448548018.43",
+  "circulatingSupplyNote": "ONLY AQI sitting in open, tradeable pool reserves (V2 + V3) that can be bought right now. Excludes AQI in wallets, AQI locked in the Permanent LP Vault (shown separately), burned AQI, and AQI in non-pool contracts.",
+  "burnedSupply": "27191709.56",
   "burnAddress": "0x000000000000000000000000000000000000dEaD",
   "launchDate": "2026-07-31",
   "launchNote": "First AQI / Commitment Value (CV) pool created on PulseX v2.",
@@ -442,5 +442,13 @@
       "status": "Pre-launch",
       "sacrificeTotal": "179,689,777 PLS"
     }
-  }
+  },
+  "lockedInVaultSupply": "15882944.92",
+  "totalOpenPoolReserves": "464430963.35",
+  "dexUrl": "https://kryptoweezy.github.io/aqi/dex/",
+  "vaultUrl": "https://kryptoweezy.github.io/aqi/vault/",
+  "deployUrl": "https://kryptoweezy.github.io/aqi/deploy/",
+  "dexFeeWallet": "0xadB91557Ea3ff4F174F8E146781c6Ae7022fD9eC",
+  "donationWallet": "0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8",
+  "ipfsCid": "bafybeicvmj4tkarf3eryjdz2sdwkcrmn55mmrlauvw53hapuzkfqidxbjy"
 }

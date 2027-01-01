@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AQI DEX & All-in-One App · Aquarian Innovation (PulseChain)</title>
+  <meta name="description" content="Aquarian Innovation (AQI) all-in-one PulseChain DEX, Permanent LP Vault V2, live circulating & burned stats, Portfolio Tracker, and Light RPC kit.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> Aquarian Innovation · AQI</div>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="./" class="active">AQI DEX</a>
+        <a href="../vault/" class="">LP Vault</a>
+        <a href="../domains/">.aqi Names</a>
+        <a href="../deploy/">Deploy</a>
+        <a href="https://t.me/AquarianInnovation" target="_blank">Telegram</a>
+      </nav>
+      <div class="topbar-right">
+        <button id="connectBtn" class="btn btn-sm">Connect Wallet</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img src="../domains/aqi-banner.jpg" onerror="this.onerror=null;this.src='./aqi-banner.jpg';" alt="Aquarian Innovation Water Bearer Cosmic Banner">
+      <div class="hero-overlay">
+        <h1>AQI DEX · Permanent LP Vault · All-in-One App</h1>
+        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Choose V2 (Owner LP) or V3 (Vault LP for .aqi holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
+        <div class="pill-row">
+          <span class="pill">Chain 369 · PulseChain</span>
+          <span class="pill gold">0.30% Fixed DEX Fee</span>
+          <span class="pill green">100% Static · IPFS Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="rpc-bar">
+      <strong>RPC:</strong>
+      <input id="rpcInput" type="text" placeholder="https://rpc.pulsechain.com" aria-label="PulseChain RPC URL">
+      <button id="rpcSaveBtn" class="btn btn-sm">Save</button>
+      <button id="rpcLocalBtn" class="btn btn-sm btn-ghost">Local Light RPC (8545)</button>
+      <button id="rpcResetBtn" class="btn btn-sm btn-ghost">Reset</button>
+      <span id="rpcStatus" class="rpc-status">Connecting…</span>
+    </div>
+
+    <section class="stats-grid" aria-label="Live On-Chain AQI Stats">
+      <div class="stat-card cyan">
+        <div class="stat-label">Circulating AQI (Open Pools)</div>
+        <div id="statCirc" class="stat-val">Loading…</div>
+        <div class="stat-sub">Buyable pool reserves only (excl. wallets, vault, burned &amp; contracts)</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Burned AQI</div>
+        <div id="statBurned" class="stat-val">Loading…</div>
+        <div id="statBurnedPct" class="stat-sub">0x…dEaD + 0x0 + 0x…0369</div>
+      </div>
+      <div class="stat-card violet">
+        <div class="stat-label">Locked in Vault</div>
+        <div id="statVault" class="stat-val">Loading…</div>
+        <div class="stat-sub">Permanent LibertySwap V3 LP NFTs (no withdraw)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Supply</div>
+        <div class="stat-val">1,000,000,000 AQI</div>
+        <div class="stat-sub">Fixed supply · Chain 369</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="dex">Swap (AQI DEX)</button>
+      <button class="tab-btn" data-tab="vault">Permanent LP Vault</button>
+      <button class="tab-btn" data-tab="portfolio">Portfolio Tracker</button>
+      <button class="tab-btn" data-tab="selfhost">Run It Yourself (IPFS + Light RPC)</button>
+    </div>
+
+    <!-- TAB 1: AQI DEX -->
+    <section id="panel-dex" class="panel">
+      <div class="dex-layout">
+        <div class="card">
+          <h2>AQI-Only Single-Hop Swap</h2>
+          <div id="launchBanner" class="launch-banner">
+            <strong>Router Launching Soon:</strong> Live on-chain quotes are active now. Swaps enable automatically as soon as the owner deploys <code>AQIDexRouter</code> from the <a href="../deploy/">Deploy page</a>.
+          </div>
+
+          <div class="swap-box">
+            <div class="swap-box-top"><span id="inLabel">You Pay</span><span>Slippage: <input id="slippageInput" type="number" value="2" min="0.1" max="50" step="0.1" style="width:48px;background:#0a1026;color:#fff;border:1px solid #334155;border-radius:6px;padding:1px 4px;font-size:0.78rem;">%</span></div>
+            <div class="swap-row">
+              <input id="amountIn" type="number" min="0" step="any" placeholder="0.0" value="100">
+              <div id="tokenSelectWrap"><select id="tokenSelect" aria-label="Paired Token"></select></div>
+            </div>
+          </div>
+
+          <div class="flip-wrap"><button id="flipBtn" class="flip-btn" title="Flip swap direction">⇅</button></div>
+
+          <div class="swap-box">
+            <div class="swap-box-top"><span id="outLabel">You Receive</span><span>Live On-Chain Quote</span></div>
+            <div class="swap-row">
+              <input id="amountOut" type="text" readonly placeholder="0.0">
+              <span id="fixedSideOut" class="token-badge">AQI</span>
+            </div>
+          </div>
+
+          <div class="route-toggle">
+            <button id="routeV2" class="route-opt" type="button">
+              <strong>V2 Route (Owner LP)</strong>
+              <span id="v2StatusText">Checking…</span>
+            </button>
+            <button id="routeV3" class="route-opt active" type="button">
+              <strong>V3 Route (Vault LP)</strong>
+              <span id="v3StatusText">Checking…</span>
+            </button>
+          </div>
+
+          <div class="route-note">
+            <strong>How V2 vs V3 Fees Work:</strong> V2 routes trade through Keweecise's own V2 LPs, so those LP fees go to him. V3 routes trade through the LibertySwap pools locked in the AQI Vault, so those fees go to .aqi holders. Every swap pays a fixed 0.30% DEX fee to the owner's wallet.
+          </div>
+
+          <div class="quote-meta">
+            <div><span>Selected Pool</span><strong id="quotePool" class="mono">—</strong></div>
+            <div><span>Fixed DEX Fee (0.30% → Owner)</span><strong id="quoteFee">0.30%</strong></div>
+            <div><span>Pool LP Fee Destination</span><strong id="quoteLpFee">—</strong></div>
+            <div><span>Owner Fee Wallet</span><strong class="mono">0xadB9…D9eC</strong></div>
+          </div>
+
+          <button id="swapBtn" class="btn btn-primary">Router Launching Soon (Quotes Live)</button>
+        </div>
+
+        <div class="card">
+          <h2>Verified AQI V2 &amp; V3 Pair Registry</h2>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. Once the owner finishes adding the final V2 &amp; V3 pairs and calls <code>freezePools()</code>, the registry locks forever and ownership is renounced.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Pair</th><th>V2 (Owner LP)</th><th>V3 (Vault LP)</th></tr></thead>
+              <tbody id="pairsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERMANENT LP VAULT -->
+    <section id="panel-vault" class="panel">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin-bottom:4px;">Permanent AQI LP Vault — Per-Pair Fee View</h2>
+            <span id="pairLockBadge" class="pill gold">Pair list: Open until locked</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-sm" onclick="harvestVaultPos('all')">Harvest All Positions</button>
+            <button class="btn btn-sm btn-ghost" onclick="claimAqiRewards()">Claim .aqi Rewards</button>
+          </div>
+        </div>
+
+        <div class="donation-box">
+          <div>
+            <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">Vault LP Donation Wallet (Owner-Controlled Treasury)</div>
+            <div class="addr-chip">0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8</div>
+            <div style="font-size:0.83rem;color:#e2e8f0;margin-top:6px;">Everything donated is added to the AQI Vault LP pairs by the owner.</div>
+          </div>
+          <button class="btn" onclick="copyText('0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8', 'Donation address copied!')">Copy Donation Address</button>
+        </div>
+
+        <p style="color:var(--muted);font-size:0.86rem;">LibertySwap-style live uncollected fees per locked V3 position. Only the owner can lock positions or add LP to existing pairs; after <code>freezePairs()</code> no new token pair can ever be added. Anyone can harvest fees and <code>.aqi</code> domain holders claim their share.</p>
+
+        <div id="vaultFeeGrid" class="fee-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PORTFOLIO TRACKER -->
+    <section id="panel-portfolio" class="panel">
+      <div class="card">
+        <h2>PulseChain AQI Portfolio Tracker</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Paste any PulseChain address to check live AQI holdings, all paired token balances, and <code>.aqi</code> names owned directly from your chosen RPC.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <input id="portAddr" type="text" placeholder="0x... PulseChain wallet address" style="flex:1;min-width:240px;background:#040712;color:#fff;border:1px solid rgba(147,168,204,0.35);border-radius:11px;padding:10px 12px;font-family:monospace;">
+          <button id="scanPortBtn" class="btn">Scan Address</button>
+          <button id="useMyWalletBtn" class="btn btn-ghost">Use Connected Wallet</button>
+        </div>
+        <div id="portResults" style="color:var(--muted);font-size:0.88rem;">Enter an address above and click Scan Address.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RUN IT YOURSELF (IPFS + LIGHT RPC) -->
+    <section id="panel-selfhost" class="panel">
+      <div class="card">
+        <h2>Run It Yourself — Downloadable App, IPFS &amp; Light RPC Kit</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">This entire app is 100% static HTML/JS with zero backend. Use it right here on GitHub Pages, open it from IPFS, or download the all-in-one bundle with the zero-dependency PulseChain Light RPC gateway.</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;">
+          <button type="button" onclick="downloadAqiBundleZip('./')" class="btn">Download All-in-One App + Light RPC (.zip)</button>
+          <button class="btn btn-ghost" onclick="copyText(window.AQI_CONFIG.ipfsCid, 'IPFS CID copied!')">Copy IPFS CID</button>
+        </div>
+
+        <div class="swap-box" style="margin-top:12px;">
+          <div class="swap-box-top"><span>IPFS Content Identifier (CIDv1)</span><span>Censorship-Resistant Static Bundle</span></div>
+          <div id="ipfsCidText" class="mono" style="color:var(--cyan);word-break:break-all;">—</div>
+        </div>
+
+        <h3 style="margin-top:18px;">One-Command PulseChain Light RPC Gateway</h3>
+        <p style="color:var(--muted);font-size:0.86rem;">Runs locally on <code>http://127.0.0.1:8545</code>, caches frequent reads, and fails over automatically across 3 public PulseChain RPCs. Uses under 30 MB RAM — light enough to run right alongside StreamYard, X, and YouTube.</p>
+        <div class="code-block"># 1. Unzip aqi-app-and-light-rpc.zip
+# 2. Start the Light RPC gateway (requires Node.js 18+):
+#    Windows:  double-click light-rpc\start-rpc.bat
+#    Mac/Linux: ./light-rpc/start-rpc.sh
+#    Or run:    node light-rpc/aqi-light-rpc.mjs
+# 3. Click "Local Light RPC (8545)" in the RPC bar at the top of this page!</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Aquarian Innovation (AQI) · PulseChain (369) · 100% Free &amp; Open · <a href="https://t.me/AquarianInnovation" target="_blank">t.me/AquarianInnovation</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script>window.AQI_DEFAULT_TAB = "dex";</script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
