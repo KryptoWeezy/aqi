@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarian Innovation: The Self-Retirement Ecosystem</title>
+<meta name="description" content="Discover The Self-Retirement Ecosystem: how Aquarian Innovation connects AQI, V3 trading, permanent liquidity, .aqi identity, burns and self-custody on PulseChain.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Aquarian Innovation: The Self-Retirement Ecosystem">
+<meta property="og:description" content="One token at the center. An entire ecosystem built around it. Discover Aquarian Innovation on PulseChain.">
+<meta property="og:image" content="https://kryptoweezy.github.io/aqi/domains/aqi-banner.jpg">
+<link rel="canonical" href="https://kryptoweezy.github.io/aqi/ecosystem/">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{--bg:#080818;--surface:#0E1838;--cobalt:#1838C8;--aqua:#68E8F8;--ice:#88F8F8;--text:#EBF7FF;--muted:#B4CBE5;--line:rgba(104,232,248,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;min-height:100vh;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6;background:radial-gradient(circle at 10% 0,rgba(24,56,200,.45),transparent 35%),radial-gradient(circle at 95% 35%,rgba(104,232,248,.10),transparent 30%),var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#88F8F8 50%,transparent 51%),radial-gradient(1px 1px at 38% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 65%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 80%,#68E8F8 50%,transparent 51%),radial-gradient(1px 1px at 60% 90%,#fff 50%,transparent 51%);background-size:700px 700px}
+a{color:var(--aqua);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{position:relative;max-width:1200px;margin:auto;padding:0 22px 30px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}h3{font-size:1.22rem;margin-bottom:10px}
+p{color:var(--muted);margin-bottom:14px}strong{color:#fff}
+nav[aria-label="Aquarian Innovation Sections"]{margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:1.08rem;white-space:nowrap}.brand:hover{text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--aqua);box-shadow:0 0 18px rgba(104,232,248,.3)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.top .actions{display:flex}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:10px 19px;border-radius:999px;border:1px solid var(--ice);background:linear-gradient(120deg,var(--aqua),var(--ice));color:var(--bg);font:inherit;font-size:.93rem;font-weight:800;cursor:pointer;box-shadow:0 0 24px rgba(104,232,248,.18);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(104,232,248,.4);text-decoration:none}
+.btn.ghost{background:rgba(14,24,56,.78);color:var(--ice);border-color:rgba(104,232,248,.4);box-shadow:none}
+.site-nav{display:flex;gap:4px;overflow-x:auto;padding:7px;border:1px solid var(--line);border-radius:16px;background:rgba(14,24,56,.8);scrollbar-width:thin}
+.site-nav a{flex:0 0 auto;color:var(--muted);padding:8px 13px;border-radius:10px;font-size:.85rem;font-weight:700}
+.site-nav a:hover{color:var(--ice);background:rgba(24,56,200,.3);text-decoration:none}
+.site-nav a[aria-current]{color:var(--bg);background:linear-gradient(120deg,var(--aqua),var(--ice))}
+.hero{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(104,232,248,.55);background:linear-gradient(135deg,#0E1838,#080818 62%,#102078);box-shadow:0 25px 80px rgba(0,0,0,.55),0 0 60px rgba(24,56,200,.35)}
+.hero-banner{position:relative;line-height:0}
+.hero-banner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.hero-banner::after{content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,rgba(8,8,24,.94))}
+.hero-body{position:relative;display:grid;grid-template-columns:1.5fr .75fr;gap:28px;align-items:center;padding:24px clamp(22px,4vw,48px) 38px;background:radial-gradient(circle at 85% 40%,rgba(24,56,200,.55),transparent 48%)}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ice);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(2.7rem,6.5vw,5.5rem);font-weight:900;line-height:.98;letter-spacing:-.055em;margin-bottom:18px}
+.grad{background:linear-gradient(100deg,#68E8F8,#E8FFFF 48%,#88F8F8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:720px;margin-bottom:24px}
+.orbit{position:relative;width:210px;height:210px;justify-self:center;display:grid;place-items:center;border:1px solid rgba(104,232,248,.35);border-radius:50%;box-shadow:0 0 60px rgba(24,56,200,.65),inset 0 0 40px rgba(104,232,248,.18)}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:-16px;border:1px dashed rgba(104,232,248,.32);border-radius:50%;animation:spin 40s linear infinite}
+.orbit::after{inset:20px;border-style:solid;border-color:rgba(104,232,248,.2);animation:none}
+.orbit img{width:142px;height:142px;border-radius:50%;position:relative;z-index:1;filter:drop-shadow(0 0 18px rgba(104,232,248,.5))}
+.orbit span{position:absolute;top:-10px;right:20px;color:var(--ice);font-size:1.4rem;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.fact{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(24,56,200,.32),rgba(14,24,56,.9))}
+.fact b{display:block;font-size:1.55rem;line-height:1.2;color:var(--ice)}.fact span{font-size:.83rem;color:var(--muted)}
+.explorer{scroll-margin-top:12px}
+.tabs-wrap{position:sticky;top:8px;z-index:20;padding:8px;margin-bottom:30px;border:1px solid rgba(104,232,248,.42);border-radius:20px;background:rgba(8,8,24,.93);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.45),0 0 25px rgba(24,56,200,.2)}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:49px;padding:9px 8px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;font-weight:750;line-height:1.2;cursor:pointer;transition:background .18s,color .18s}
+.tab i{font-style:normal;font-size:1.05rem}
+.tab:hover{background:rgba(24,56,200,.4);color:#fff}
+.tab[aria-selected=true]{background:linear-gradient(120deg,var(--aqua),var(--ice));color:var(--bg);box-shadow:0 0 22px rgba(104,232,248,.3)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.panel[hidden]{display:none}
+.panel{animation:reveal .3s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section-head{margin-bottom:24px;max-width:820px}.section-head p{font-size:1.08rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(24,56,200,.22),rgba(14,24,56,.94) 42%,rgba(8,8,24,.96));box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,var(--aqua),transparent);opacity:.7}
+.card:hover{transform:translateY(-3px);border-color:rgba(104,232,248,.65);box-shadow:0 16px 38px rgba(24,56,200,.3)}
+
+.card p{font-size:.96rem;line-height:1.6}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:18px;flex-wrap:wrap}
+.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--cobalt),#0E1838);border:1px solid rgba(104,232,248,.4);color:var(--ice);font-size:1.4rem;box-shadow:0 0 18px rgba(24,56,200,.35)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.025em;line-height:1.4;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+.live{color:#6EF5C0;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.38)}
+.dev{color:#FFD980;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.38)}
+.planned{color:#C7C8FF;background:rgba(139,140,255,.13);border:1px solid rgba(160,160,255,.4)}
+.link{margin-top:auto;padding-top:5px;font-weight:800;font-size:.9rem;background:none;border:0;color:var(--aqua);font-family:inherit;cursor:pointer;text-align:left}
+.feature{margin-bottom:18px;border-color:rgba(104,232,248,.45);background:radial-gradient(circle at 100% 0,rgba(24,56,200,.7),transparent 60%),var(--surface)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:18px 0}
+.step{position:relative;padding:20px 15px;text-align:center;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.step .num{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 10px;border-radius:50%;background:var(--cobalt);color:#fff;font-weight:800;font-size:.82rem}
+.step h3{font-size:1rem;margin-bottom:6px;color:var(--ice)}.step p{font-size:.84rem;margin:0}
+.step:not(:last-child)::after{content:"›";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--aqua);font-size:1.5rem;line-height:1}
+.contract{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(8,8,24,.7)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;font-size:.9rem;color:var(--ice)}
+.copy{margin-left:auto;background:var(--cobalt);color:#fff;border:1px solid rgba(104,232,248,.5);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin:8px 0 18px}
+.pair{padding:15px 12px;text-align:center;border:1px solid rgba(104,232,248,.3);border-radius:14px;background:rgba(8,8,24,.65);font-weight:850;font-size:1.05rem;color:#fff}
+.pair small{color:var(--aqua);font-size:.8rem;font-weight:600}
+.pairs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.route{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(100deg,#0E1838,rgba(24,56,200,.55),#0E1838);font-weight:850;font-size:1.2rem;text-align:center}
+.route span{padding:10px 20px;border-radius:999px;background:rgba(8,8,24,.7);border:1px solid var(--line)}
+.route span.center{background:linear-gradient(120deg,var(--aqua),var(--ice));color:var(--bg);box-shadow:0 0 28px rgba(104,232,248,.4)}
+.route i{font-style:normal;color:var(--aqua)}
+.logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--aqua);background:var(--surface);box-shadow:0 0 24px rgba(104,232,248,.22)}
+.wordmark{display:grid;place-items:center;font-size:1rem;font-weight:900;letter-spacing:-.03em;color:var(--ice);background:radial-gradient(circle at 35% 30%,var(--cobalt),#080818 75%)}
+.inspiration{min-height:290px}.inspiration .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;color:var(--aqua);margin-bottom:7px;font-weight:800}
+.note{font-size:.84rem;margin:16px 0 0}
+.stable{margin-top:18px}
+.roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.date{font-size:.8rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);margin-bottom:10px}
+ul{padding-left:20px;margin:0 0 12px;color:var(--muted)}li{margin-bottom:9px}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 0 0;font-size:.84rem;color:var(--muted)}
+.mystery{min-height:390px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 22px;border-radius:26px;border:1px solid rgba(104,232,248,.5);background:radial-gradient(circle at center,rgba(24,56,200,.85),transparent 65%),var(--surface);box-shadow:inset 0 0 80px rgba(8,8,24,.8),0 0 50px rgba(24,56,200,.3)}
+.mystery p{position:relative;color:#fff;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.15;letter-spacing:-.035em;margin:0;text-shadow:0 0 30px rgba(104,232,248,.65);max-width:850px}
+.mystery::before{content:"✧";position:absolute;inset:30px 0 auto;text-align:center;color:var(--ice);font-size:2.5rem;pointer-events:none}
+.mystery{position:relative}
+.community{margin-top:46px;padding:32px;border-radius:24px;border:1px solid rgba(104,232,248,.4);background:linear-gradient(115deg,#1838C8,#0E1838 55%,#080818);display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.community h2{font-size:1.8rem;margin-bottom:6px}.community p{margin:0}
+footer{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.82rem}
+footer nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+footer p{font-size:.8rem;margin-bottom:5px}
+@media(max-width:960px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tab:last-child{grid-column:auto}.grid,.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:1fr;gap:10px}.step{display:grid;grid-template-columns:32px 1fr;gap:2px 12px;text-align:left;padding:14px}.step .num{grid-row:span 2;margin:0;align-self:center}.step::after{display:none}}
+@media(max-width:700px){
+.wrap{padding:0 12px 24px}.top{padding:13px 0;gap:8px}.brand{font-size:.94rem;gap:8px}.brand img{width:34px;height:34px}.top .actions .btn{padding:7px 12px;min-height:37px;font-size:.8rem}.top .actions .paper{display:none}
+.hero{border-radius:20px}.hero-body{grid-template-columns:1fr;padding:23px 18px 26px;gap:18px}.orbit{display:none}h1{font-size:clamp(2.6rem,12vw,4rem)}.hero .btn{flex:1;padding:10px 12px}
+.facts{grid-template-columns:repeat(2,1fr);gap:8px}.fact{padding:12px}.fact b{font-size:1.3rem}
+.tabs-wrap{top:4px;padding:6px;border-radius:15px;margin-bottom:24px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tab{flex-direction:column;gap:2px;min-height:49px;padding:6px 3px;font-size:.73rem;text-align:center}.tab:last-child{grid-column:auto}
+.tabs .tab:nth-child(7){grid-column:span 2}.tabs .tab:nth-child(5){grid-column:auto}
+.grid,.grid.two,.roadmap{grid-template-columns:1fr}.card{padding:20px}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{white-space:normal}.route{padding:18px 10px;font-size:1rem;gap:7px}.route span{padding:7px 11px}.community{padding:24px 18px}.mystery{min-height:300px;padding:75px 20px 45px}.copy{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.wrap{max-width:1440px}
+body{background:radial-gradient(ellipse at 50% 0,#102d83 0,transparent 40%),radial-gradient(ellipse at 0 45%,rgba(92,30,180,.3),transparent 40%),radial-gradient(ellipse at 100% 65%,rgba(0,127,190,.25),transparent 40%),var(--bg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{padding:14px 0}.brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.04em}
+.hero{border-radius:24px;border:1px solid rgba(104,232,248,.65);background:radial-gradient(circle at 50% 45%,#09265f,#041033 55%,#160b42);box-shadow:0 0 35px rgba(24,56,200,.5),0 0 90px rgba(111,48,220,.2)}
+.hero .hero-body{display:flex;justify-content:center;align-items:center;min-height:510px;padding:40px 36%;text-align:center;background:radial-gradient(ellipse at center,rgba(3,12,45,.96),rgba(3,12,45,.78) 55%,transparent 78%);z-index:2}
+.hero-body>div{width:100%}
+.art{position:absolute;top:0;height:100%;object-fit:cover;z-index:1}
+.art-left{left:0;width:44%;object-position:left center;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,#000 78%,transparent 100%)}
+.art-right{right:0;width:39%;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,rgba(8,8,24,.75));pointer-events:none;z-index:1}
+.hero .kicker{font-size:.67rem;letter-spacing:.13em}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.015em;text-transform:uppercase;margin-bottom:16px;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+h1 .brand-title{display:block;font-size:clamp(2rem,3.25vw,3.65rem);line-height:1.02;background:linear-gradient(180deg,#fff,#c7d7ee 55%,#f5eaff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+h1 .ecosystem-title{display:block;font-size:clamp(1.25rem,1.8vw,2rem);line-height:1.15;margin-top:12px;letter-spacing:.045em;color:#88F8F8;-webkit-text-fill-color:#88F8F8;text-shadow:0 0 20px rgba(104,232,248,.5)}
+.tagline{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(1.35rem,2.2vw,2.25rem);color:#fff;margin:20px 0 14px;text-shadow:0 0 18px rgba(153,114,255,.9)}
+.hero-lead{font-size:.96rem;line-height:1.55;color:#d8eaff;margin-bottom:22px}
+.hero .actions{justify-content:center}
+.hero .btn{padding:9px 14px;font-size:.82rem}
+.facts{margin:14px 0 18px;gap:10px}
+.fact{padding:11px 16px;text-align:center}.fact b{font-size:1.25rem}
+.explore-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.tab,.nav-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:158px;padding:12px 10px 12px;border-radius:16px;border:1px solid rgba(104,232,248,.48);background:linear-gradient(#0E1838,#080818);color:#fff;text-align:center;box-shadow:0 0 16px rgba(24,56,200,.35),inset 0 0 18px rgba(24,56,200,.25);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card-art{position:absolute;inset:0 0 auto;height:111px;background-size:cover;background-position:center;z-index:-1;opacity:.85;transition:transform .3s}
+.tab::after,.nav-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,24,.05) 0%,rgba(8,8,24,.28) 30%,#080d29 72%,#0c1030 100%)}
+.tab-icon{font-size:1.5rem;margin-bottom:3px;filter:drop-shadow(0 0 7px #68E8F8);line-height:1}
+.tab-title{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;text-transform:uppercase;letter-spacing:.035em;color:#fff}
+.tab-sub{font-size:.76rem;color:#c0d8f4;font-weight:500;margin-top:2px}
+.tab-arrow{position:absolute;right:9px;bottom:10px;display:grid;place-items:center;width:21px;height:21px;border:1px solid rgba(136,248,248,.6);border-radius:50%;color:var(--ice);font-size:1rem;line-height:1}
+.tab:hover,.nav-card:hover{transform:translateY(-4px);border-color:var(--ice);box-shadow:0 0 28px rgba(104,232,248,.45);text-decoration:none}
+.tab[data-tab=mystery],.tab[data-tab=inspirations]{border-color:rgba(190,100,255,.7);box-shadow:0 0 18px rgba(150,50,255,.35)}
+.tab[aria-selected=true]{background:linear-gradient(#1838C8,#25106b);color:#fff;border:1px solid #88F8F8;box-shadow:0 0 0 1px rgba(136,248,248,.5),0 0 28px rgba(104,232,248,.65)}
+.explorer{scroll-margin-top:10px}
+.tabs-wrap{padding:6px;margin-bottom:28px;background:rgba(8,8,32,.94)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.mini-tab{flex:1 0 auto;border:1px solid transparent;border-radius:10px;background:transparent;color:#c0d8f4;padding:10px 10px;font:inherit;font-size:.8rem;font-weight:700;white-space:nowrap;cursor:pointer;text-align:center}
+.mini-tab:hover{background:rgba(24,56,200,.45);text-decoration:none;color:#fff}
+.mini-tab.active{background:linear-gradient(120deg,#1838C8,#6634c8);border-color:#88F8F8;color:#fff;box-shadow:0 0 15px rgba(104,232,248,.3)}
+.panel{padding:28px;border:1px solid rgba(104,232,248,.28);border-radius:24px;background:linear-gradient(145deg,rgba(14,24,56,.9),rgba(8,8,24,.88) 60%,rgba(49,16,96,.45));box-shadow:0 0 40px rgba(24,56,200,.15)}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.card{background:linear-gradient(155deg,rgba(24,56,200,.28),rgba(14,24,56,.94) 45%,rgba(25,10,60,.94))}
+.tier-list{display:grid;gap:13px}
+.tier{--c:#68E8F8;display:grid;grid-template-columns:64px 1fr 1.5fr 1fr;align-items:center;gap:16px;padding:15px 22px;border:1px solid var(--c);border-radius:17px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 17%,#080818),rgba(8,8,24,.95) 65%);box-shadow:0 0 18px color-mix(in srgb,var(--c) 30%,transparent),inset 0 0 18px color-mix(in srgb,var(--c) 15%,transparent);transition:transform .2s}
+.tier:hover{transform:translateX(4px)}
+.tier-icon{font-size:2.65rem;text-align:center;filter:drop-shadow(0 0 10px var(--c))}
+.tier h3{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.tier strong{font-size:1.1rem}.tier-pct{color:var(--c);font-weight:750;text-align:right}
+.shark{--c:#658BFF}.dolphin{--c:#88F8F8}.fish{--c:#C084FC}.shrimp{--c:#F472B6}
+.ocean-background{position:relative;overflow:hidden;margin-top:20px;border-radius:20px;border:1px solid var(--line);min-height:240px;display:flex;align-items:center;background:#061747}
+.ocean-background img{position:absolute;inset:0 0 0 auto;height:100%;width:60%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.ocean-background>div{position:relative;padding:28px;max-width:55%}
+.foundation-strip{display:grid;grid-template-columns:1.6fr .85fr .85fr;gap:12px;align-items:center;margin-top:28px}
+.overview-card{height:100%;padding:24px;border:1px solid rgba(104,232,248,.45);border-radius:22px;background:linear-gradient(145deg,rgba(10,28,80,.95),rgba(8,8,32,.96));box-shadow:inset 0 0 25px rgba(24,56,200,.25)}
+.overview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.foundation .kicker{font-size:.63rem;margin-bottom:5px;letter-spacing:.08em}
+.foundation h2{margin:0;text-transform:uppercase}
+.foundation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.foundation-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;border-right:1px solid rgba(104,232,248,.16);padding:5px;color:#fff;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.foundation-grid button:last-child{border:0}
+.foundation-grid strong{font-family:Georgia,serif;font-size:1rem;font-weight:400}
+.foundation-grid small{font-size:.74rem;color:var(--muted);line-height:1.35}
+.mini-logo{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1px solid rgba(104,232,248,.6);background:radial-gradient(circle,#1838C8,#080818);color:#88F8F8;font-weight:900;box-shadow:0 0 18px rgba(104,232,248,.22);overflow:hidden;margin-bottom:4px}
+.mini-logo img{width:100%;height:100%;object-fit:cover}
+.coin-button{background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 0 22px rgba(104,232,248,.45));transition:transform .2s}
+.coin-button:hover{transform:scale(1.04)}
+.coin-button img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 73%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 73%)}
+.mystery-box{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 100%,#7e22ce 0,transparent 65%),linear-gradient(#160b42,#330c70);border-color:#c084fc;box-shadow:0 0 25px rgba(168,85,247,.4),inset 0 0 25px rgba(168,85,247,.3)}
+.mystery-box h2{font-size:1.5rem;text-transform:uppercase;margin:0;letter-spacing:.03em;color:#fff;text-shadow:0 0 18px #c084fc}
+.mystery-symbol{font-size:3rem;line-height:1;margin-bottom:12px;color:#f0d5ff;text-shadow:0 0 20px #d946ef}
+.mystery{background:radial-gradient(circle at center,rgba(126,34,206,.8),transparent 65%),#0E1838;border-color:#c084fc}
+.mystery .mystery-second{font-size:clamp(1rem,2vw,1.4rem);font-weight:500;letter-spacing:0;margin:20px auto 0;color:#d9faff}
+.official-brand{margin-top:28px;overflow:hidden;border-radius:22px;border:1px solid var(--line);box-shadow:0 0 30px rgba(24,56,200,.3)}
+.official-brand img{display:block;width:100%;height:auto}
+.community{margin-top:28px}
+@media(max-width:1160px){
+ .hero .hero-body{padding:35px 29%;min-height:480px}
+ .art-left{width:49%;opacity:.72}.art-right{width:43%;opacity:.72}
+ .hero .hero-body{background:radial-gradient(ellipse at center,rgba(3,12,45,.97) 0%,rgba(3,12,45,.9) 60%,transparent 100%)}
+ .explore-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .foundation-strip{grid-template-columns:1fr 1fr}
+ .foundation{grid-column:1/-1}
+ .coin-button{max-width:340px;justify-self:center}
+}
+@media(max-width:800px){
+ .hero .hero-body{display:block;min-height:0;padding:300px 18px 30px;background:linear-gradient(180deg,transparent 0%,transparent 220px,rgba(4,10,40,.88) 300px,#050b2b 360px)}
+ .art{height:320px}
+ .art-left{left:0;width:68%;opacity:1;object-position:left top;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+ .art-right{right:0;width:45%;opacity:1;object-position:55% center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+ h1 .brand-title{font-size:clamp(2rem,9vw,3.3rem)}h1 .ecosystem-title{font-size:clamp(1.25rem,5.5vw,1.8rem)}
+ .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tab,.nav-card{min-height:140px}
+ .panel{padding:17px 12px;border-radius:18px}
+ .tier{grid-template-columns:46px 1fr;gap:4px 12px;padding:13px 15px}
+ .tier-icon{grid-row:1/4;font-size:2.1rem}
+ .tier h3{font-size:1.2rem}.tier strong{font-size:.98rem}.tier-pct{text-align:left;font-size:.85rem}
+ .foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+ .foundation-grid button{border:0}
+ .foundation-strip{grid-template-columns:1fr}
+ .coin-button{width:85%;max-width:320px}
+ .overview-card{padding:20px 12px}
+ .ocean-background{min-height:280px}
+ .ocean-background img{width:100%;opacity:.4;-webkit-mask-image:none;mask-image:none}
+ .ocean-background>div{max-width:100%;padding:22px}
+}
+@media(max-width:380px){.hero .hero-body{padding-top:250px}.art{height:270px}.tab-arrow{display:none}.tab-title{font-size:.91rem}}
+.inspiration-detail{width:100%;padding-top:14px;margin-top:4px;border-top:1px solid rgba(104,232,248,.18)}
+.inspiration-detail h4{margin:0 0 8px;color:#88F8F8;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.inspiration-detail p{margin-bottom:12px}
+.benefit{background:linear-gradient(135deg,rgba(104,50,220,.2),rgba(24,56,200,.18));padding:14px;border:1px solid rgba(170,120,255,.35);border-radius:14px;margin-top:auto}
+.benefit p{margin:0}
+.founder{margin-top:22px;border-color:rgba(192,132,252,.6);background:linear-gradient(120deg,rgba(91,33,160,.45),rgba(14,24,56,.96) 65%)}
+.inspiration .label{text-transform:none;letter-spacing:0}
+.vision-foundation{margin:0 0 24px}
+
+@media(min-width:801px){
+ .hero .hero-body{padding-left:32%;padding-right:32%;background:linear-gradient(90deg,transparent 0%,transparent 27%,rgba(3,12,45,.78) 36%,rgba(3,12,45,.88) 50%,rgba(3,12,45,.78) 64%,transparent 73%,transparent 100%)}
+ h1 .brand-title{font-size:clamp(1.8rem,3vw,3.4rem);overflow-wrap:normal}
+ .art-left{width:43%}
+ .art-right{width:41%}
+}
+@media(min-width:801px) and (max-width:1160px){
+ .hero .hero-body{padding-left:24%;padding-right:24%;background:radial-gradient(ellipse at center,rgba(3,12,45,.96) 0%,rgba(3,12,45,.88) 55%,rgba(3,12,45,.3) 100%)}
+}
+/* Keep reduced motion preferences effective after visual overrides. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../"><img src="../assets/logo-round-256.png" alt="AQI logo"><span>Aquarian Innovation <span style="color:#68E8F8">· AQI</span></span></a>
+<div class="actions"><a class="btn ghost paper" href="../#whitepapers">📜 White Papers</a><a class="btn ghost" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Telegram</a></div>
+</header>
+<nav class="site-nav" aria-label="Aquarian Innovation Sections">
+<a href="../#home">♒ Home &amp; Buy</a><a href="../#dex">⚡ DEX + Aggregator</a><a href="../vault/">🔒 LP Vault</a><a href="../#names">🌐 .aqi Names</a><a href="../#marketplace">🏛️ Marketplace</a><a href="../#stats">📊 Live Stats</a><a href="../newsletter/">📰 Newsletter</a><a href="./" aria-current="page">🌊 Self-Retirement Ecosystem</a><a href="../#whitepapers">📜 White Papers</a>
+</nav>
+
+<section class="hero" aria-labelledby="hero-title">
+<img class="art art-left" src="./water-bearer.webp" alt="Aquarian Innovation water bearer pouring glowing water from an AQI jar" width="580" height="382" fetchpriority="high">
+<img class="art art-right" src="./ocean.webp" alt="Whales, dolphins and a shark swimming through a luminous underwater world" width="541" height="380" fetchpriority="high">
+<div class="hero-body">
+<div>
+<div class="kicker">♒ STANDALONE ECOSYSTEM · PULSECHAIN</div>
+<h1 id="hero-title"><span class="brand-title">Aquarian Innovation:</span> <span class="grad ecosystem-title">The Self-Retirement Ecosystem</span></h1>
+<div class="tagline">Build. Trade. Earn. Retire.</div>
+<p class="hero-lead">Inspired by great ideas. Built independently. A connected PulseChain ecosystem for working toward financial freedom from your own wallet, with AQI at the center.</p>
+<div class="actions"><a class="btn" href="#vision" data-go="vision">Explore the Ecosystem ↓</a><a class="btn ghost" href="../domains/">Claim your .aqi name →</a></div>
+</div>
+</div>
+</section>
+
+<div class="facts">
+<div class="fact"><b>1,000,000,000</b><span>Initial AQI supply</span></div>
+<div class="fact"><b>0%</b><span>AQI transfer tax</span></div>
+<div class="fact"><b>8 pairs</b><span>Sealed V1 foundation</span></div>
+<div class="fact"><b>PulseChain</b><span>Transparent &amp; on-chain</span></div>
+</div>
+
+<section class="explore-nav" aria-labelledby="explore-title">
+<h2 id="explore-title" class="sr-only">Explore the ecosystem</h2>
+<div class="explore-grid"><button class="tab" type="button" role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="true" tabindex="0" data-tab="vision"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🌊</span><span class="tab-title">Vision</span><span class="tab-sub">One Connected Ecosystem</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<a class="nav-card" href="../#whitepapers"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">📜</span><span class="tab-title">White Papers</span><span class="tab-sub">Our Vision &amp; Details</span><span class="tab-arrow" aria-hidden="true">›</span></a>
+<button class="tab" type="button" role="tab" id="tab-dex" aria-controls="panel-dex" aria-selected="false" tabindex="-1" data-tab="dex"><span class="card-art" style="background-image:url(./card-dex.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">⚡</span><span class="tab-title">DEX</span><span class="tab-sub">Trade with AQI</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault"><span class="card-art" style="background-image:url(./card-vault.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🔒</span><span class="tab-title">LP Vaults</span><span class="tab-sub">V1 &amp; Future V2</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-names" aria-controls="panel-names" aria-selected="false" tabindex="-1" data-tab="names"><span class="card-art" style="background-image:url(./card-names.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">💎</span><span class="tab-title">.aqi Names</span><span class="tab-sub">Your Identity</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-inspirations" aria-controls="panel-inspirations" aria-selected="false" tabindex="-1" data-tab="inspirations"><span class="card-art" style="background-image:url(./card-inspirations.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">✦</span><span class="tab-title">Inspirations</span><span class="tab-sub">Our Foundation</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-holders" aria-controls="panel-holders" aria-selected="false" tabindex="-1" data-tab="holders"><span class="card-art" style="background-image:url(./card-names.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🐋</span><span class="tab-title">Holders</span><span class="tab-sub">Ocean Tier Guide</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<a class="nav-card" href="../newsletter/"><span class="card-art" style="background-image:url(./card-papers.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">📰</span><span class="tab-title">Newsletter</span><span class="tab-sub">Aquarian Innovation Weekly</span><span class="tab-arrow" aria-hidden="true">›</span></a>
+<button class="tab" type="button" role="tab" id="tab-mystery" aria-controls="panel-mystery" aria-selected="false" tabindex="-1" data-tab="mystery"><span class="card-art" style="background-image:url(./card-mystery.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">✧</span><span class="tab-title">ZODIAC</span><span class="tab-sub">The Next Chapter</span><span class="tab-arrow" aria-hidden="true">›</span></button>
+<button class="tab" type="button" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1" data-tab="roadmap"><span class="card-art" style="background-image:url(./card-roadmap.webp)" aria-hidden="true"></span><span class="tab-icon" aria-hidden="true">🚀</span><span class="tab-title">Roadmap</span><span class="tab-sub">The Future</span><span class="tab-arrow" aria-hidden="true">›</span></button></div>
+</section>
+
+<div class="explorer" id="explore">
+<nav class="tabs-wrap" aria-label="Self-Retirement Ecosystem">
+<div class="tabs"><button type="button" class="mini-tab" data-mini="vision" aria-controls="panel-vision">♒ Vision</button><a class="mini-tab" href="../#whitepapers">📜 White Papers ↗</a><button type="button" class="mini-tab" data-mini="dex" aria-controls="panel-dex">⚡ DEX</button><button type="button" class="mini-tab" data-mini="vault" aria-controls="panel-vault">🔒 LP Vaults</button><button type="button" class="mini-tab" data-mini="names" aria-controls="panel-names">💎 .aqi Names</button><button type="button" class="mini-tab" data-mini="inspirations" aria-controls="panel-inspirations">✦ Inspirations</button><button type="button" class="mini-tab" data-mini="holders" aria-controls="panel-holders">🐋 Holders</button><a class="mini-tab" href="../newsletter/">📰 Newsletter ↗</a><button type="button" class="mini-tab" data-mini="mystery" aria-controls="panel-mystery">✧ ZODIAC</button><button type="button" class="mini-tab" data-mini="roadmap" aria-controls="panel-roadmap">🚀 Roadmap</button></div>
+</nav>
+
+<section class="panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" tabindex="0">
+<div class="section-head"><div class="kicker">01 · The vision</div><h2>One hub. <span class="grad">Every piece connected.</span></h2><p>Aquarian Innovation brings trading, permanent liquidity, on-chain identity and community into one PulseChain ecosystem. Use AQI across the ecosystem, and watch burns and liquidity play out in the open.</p></div>
+<section class="foundation-strip vision-foundation" aria-labelledby="foundation-title">
+<div class="overview-card foundation">
+<div class="overview-head"><div><div class="kicker">Inspired by innovation. Built with purpose.</div><h2 id="foundation-title">Our Foundation</h2></div><button type="button" class="link" data-go="inspirations">Discover more →</button></div>
+<div class="foundation-grid">
+<button type="button" data-go="inspirations"><span class="mini-logo">pM</span><strong>pMINT</strong><small>Commitment &amp; Participation</small></button>
+<button type="button" data-go="inspirations"><span class="mini-logo"><img src="./minter-finance.png" alt=""></span><strong>minter.finance</strong><small>A Connected Ecosystem</small></button>
+<button type="button" data-go="inspirations"><span class="mini-logo"><img src="https://hexbond.org/hexbond-logo.jpg" alt=""></span><strong>HexBond</strong><small>Long-Term Rewards · HBE, HBV, cxUSD</small></button>
+<button type="button" data-go="inspirations"><span class="mini-logo">$</span><strong>pDAI</strong><small>The Stablecoin Exit</small></button>
+</div>
+</div>
+<button type="button" class="coin-button" data-go="vision" aria-label="AQI, the center of the ecosystem"><img src="./aqi-ocean-coin.webp" alt="Glowing AQI coin surrounded by ocean water" width="372" height="265"></button>
+<div class="overview-card mystery-box">
+<div class="mystery-symbol" aria-hidden="true">✧</div>
+<h2>Mystery Token Coming February 3, 2027</h2>
+</div>
+</section>
+<div class="flow">
+<div class="step"><div class="num">1</div><h3>Trade</h3><p>Every DEX route centers on AQI.</p></div>
+<div class="step"><div class="num">2</div><h3>Lock</h3><p>Liquidity stays in the vault forever.</p></div>
+<div class="step"><div class="num">3</div><h3>Earn</h3><p>.aqi name holders receive vault LP fees.</p></div>
+<div class="step"><div class="num">4</div><h3>Burn</h3><p>Names and NFT activity burn AQI to dEaD.</p></div>
+<div class="step"><div class="num">5</div><h3>Exit</h3><p>pDAI provides the stablecoin exit.</p></div>
+</div>
+<div class="card feature"><div class="card-top"><h3 style="margin:0">♒ The AQI token</h3><span class="badge live">Live</span></div><p>1 billion initial AQI. 0% transfer tax. Burns send AQI permanently to the dEaD address.</p><div class="contract"><code>0x4F9c985a762875f0A12C11eBA850b2945aEFD964</code><button class="copy" type="button" id="copy">Copy</button><a href="https://scan.pulsechain.com/token/0x4F9c985a762875f0A12C11eBA850b2945aEFD964" target="_blank" rel="noopener">PulseScan ↗</a></div></div>
+<div class="grid">
+<article class="card"><div class="card-top"><span class="icon">⚡</span><span class="badge dev">In development</span></div><h3>AQI DEX</h3><p>V3-only trading through eight approved, single-hop AQI pairs. Launching with V1.</p><button class="link" type="button" data-go="dex">Explore the DEX →</button></article>
+<article class="card"><div class="card-top"><span class="icon">🔒</span><span class="badge live">Live</span></div><h3>Permanent LP Vault</h3><p>Liquidity locked for good. Its V3 trading fees reward .aqi name holders.</p><button class="link" type="button" data-go="vault">Explore the vault →</button></article>
+<article class="card"><div class="card-top"><span class="icon">🌐</span><span class="badge live">Live</span></div><h3>.aqi Names</h3><p>Your on-chain identity and your connection to vault rewards.</p><button class="link" type="button" data-go="names">Explore .aqi names →</button></article>
+<article class="card"><div class="card-top"><span class="icon">🏛️</span><span class="badge dev">In development</span></div><h3>AQI NFT Marketplace</h3><p>A trustless marketplace exclusively for AQI ecosystem NFTs. Marketplace fees buy back and burn AQI. Launching with V1.</p><a class="link" href="../#marketplace">View Marketplace →</a></article>
+<article class="card"><div class="card-top"><span class="icon">🔥</span><span class="badge live">Live</span></div><h3>Burn Tracker &amp; Stats</h3><p>Follow every burn live, alongside circulating AQI in open, tradeable pools and other on-chain stats.</p><a class="link" href="../#stats">Open Live Stats →</a></article>
+<article class="card"><div class="card-top"><span class="icon">💻</span><span class="badge live">Live</span></div><h3>Downloadable App &amp; Light RPC</h3><p>Download the AQI app and run it locally with your own lightweight PulseChain RPC.</p><a class="link" href="../dex/#selfhost">Get the App →</a></article>
+<article class="card"><div class="card-top"><span class="icon">📰</span><span class="badge live">Live</span></div><h3>Aquarian Innovation Weekly</h3><p>A free newsletter every Monday and Friday covering AQI, HexBond and minter.finance.</p><a class="link" href="../newsletter/">Read the Newsletter →</a></article>
+<article class="card"><div class="card-top"><span class="icon">🛡️</span><span class="badge live">Live</span></div><h3>Self-Custody &amp; Transparency</h3><p>You hold your assets and sign from your own wallet. The project owner signs every owner transaction, and those actions are visible on-chain for anyone to verify.</p><a class="link" href="https://github.com/KryptoWeezy/aqi" target="_blank" rel="noopener">View the Source →</a></article>
+<article class="card"><div class="card-top"><span class="icon">🚀</span><span class="badge planned">Planned</span></div><h3>V2 Expansion</h3><p>More AQI pairs and a separate liquidity vault, planned for February 14, 2027.</p><button class="link" type="button" data-go="roadmap">See the Roadmap →</button></article>
+</div>
+</section>
+
+<section class="panel" id="panel-dex" role="tabpanel" aria-labelledby="tab-dex" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">02 · AQI DEX</div><h2>Every route <span class="grad">starts with AQI.</span></h2><p>A V3-only decentralized exchange built on LibertySwap V3. The router is built and tested, and is coming at the V1 launch.</p></div>
+<article class="card feature"><div class="card-top"><h3 style="margin:0">V1 AQI DEX Router</h3><span class="badge dev">In development</span></div><p>The V1 router is permanently sealed at deployment to the eight pairs in Permanent LP Vault V1. No one can add another pair to V1.</p><div class="pairs"><span class="pair"><small>AQI /</small> pDAI</span><span class="pair"><small>AQI /</small> WPLS</span><span class="pair"><small>AQI /</small> pMINT</span><span class="pair"><small>AQI /</small> CV</span><span class="pair"><small>AQI /</small> PLSX</span><span class="pair"><small>AQI /</small> PRVX</span><span class="pair"><small>AQI /</small> pHEX</span><span class="pair"><small>AQI /</small> PCOCK</span></div></article>
+<div class="route" aria-label="Single-hop trading"><span>AQI</span><i>⇄</i><span class="center">One approved V3 pool</span><i>⇄</i><span>Paired token</span></div>
+<div class="grid">
+<article class="card"><div class="card-top"><span class="icon">🌊</span><span class="badge dev">In development</span></div><h3>V3 concentrated liquidity</h3><p>Liquidity is placed within selected price ranges, putting capital to work where trading happens.</p></article>
+<article class="card"><div class="card-top"><span class="icon">🛡️</span><span class="badge dev">In development</span></div><h3>Approved pairs only</h3><p>Each router swap is a single hop with AQI on one side, through a registered pool verified against the LibertySwap V3 factory. Slippage and deadline checks protect the trade.</p></article>
+<article class="card"><div class="card-top"><span class="icon">✦</span><span class="badge dev">In development</span></div><h3>0.30% router fee</h3><p>A fixed 0.30% protocol fee on router swaps, separate from AQI’s 0% transfer tax and from the trading fees earned by liquidity positions.</p></article>
+</div>
+<div class="actions" style="margin-top:22px"><a class="btn" href="../dex/">Open AQI DEX →</a></div>
+</section>
+
+<section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">03 · Liquidity Vault</div><h2>Locked forever. <span class="grad">Rewarding the community.</span></h2><p>Permanent LP Vault V1 is the liquidity foundation of Aquarian Innovation.</p></div>
+<article class="card feature"><div class="card-top"><h3 style="margin:0">Permanent LP Vault V1</h3><span class="badge live">Live</span></div><p>Sealed with eight pairs. No new pairs will be added to V1, while liquidity can always be added to the existing ones.</p><div class="pairs"><span class="pair"><small>AQI /</small> pDAI</span><span class="pair"><small>AQI /</small> WPLS</span><span class="pair"><small>AQI /</small> pMINT</span><span class="pair"><small>AQI /</small> CV</span><span class="pair"><small>AQI /</small> PLSX</span><span class="pair"><small>AQI /</small> PRVX</span><span class="pair"><small>AQI /</small> pHEX</span><span class="pair"><small>AQI /</small> PCOCK</span></div><a class="link" href="../vault/">Open Permanent LP Vault →</a></article>
+<div class="grid">
+<article class="card"><div class="card-top"><span class="icon">♾️</span><span class="badge live">Live</span></div><h3>Permanent principal</h3><p>Once liquidity enters the vault, the principal can never be withdrawn.</p></article>
+<article class="card"><div class="card-top"><span class="icon">＋</span><span class="badge live">Live</span></div><h3>Always open to more LP</h3><p>Add liquidity to any of the eight existing pairs at any time, and strengthen the foundation.</p></article>
+<article class="card"><div class="card-top"><span class="icon">✧</span><span class="badge live">Live</span></div><h3>100% to .aqi holders</h3><p>All V3 LP fees earned by positions in the vault go to registered .aqi name holders, who can claim their rewards.</p><a class="link" href="../domains/">Get a .aqi name →</a></article>
+</div>
+<article class="card" style="margin-top:18px"><div class="card-top"><h3 style="margin:0">LP Vault V2</h3><span class="badge planned">Planned</span></div><p>A separate permanent liquidity vault is planned for February 14, 2027, alongside the V2 expansion. Vault V1 keeps its existing rules.</p><button class="link" type="button" data-go="roadmap">View the V2 Roadmap →</button></article>
+</section>
+
+<section class="panel" id="panel-names" role="tabpanel" aria-labelledby="tab-names" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">04 · .aqi Names</div><h2>Your name. <span class="grad">Your place in the ecosystem.</span></h2><p>The .aqi Name Service, AQINS, turns wallet addresses into names like <strong>yourname.aqi</strong>.</p></div>
+<div class="grid">
+<article class="card"><div class="card-top"><span class="icon">🔥</span><span class="badge live">Live</span></div><h3>Burn AQI to register</h3><p>Register your .aqi name by burning AQI to dEaD. Each name gives AQI another purpose.</p></article>
+<article class="card"><div class="card-top"><span class="icon">🌐</span><span class="badge live">Live</span></div><h3>Own your identity</h3><p>Your .aqi name is an NFT held in your own wallet — a recognizable identity for the Aquarian community.</p></article>
+<article class="card"><div class="card-top"><span class="icon">💎</span><span class="badge live">Live</span></div><h3>Receive vault fees</h3><p>Register your .aqi name with Permanent LP Vault V1 to earn a share of its V3 LP fees. Rewards are paid to the current owner of the name.</p></article>
+</div>
+<div class="route"><span>Burn AQI</span><i>→</i><span class="center">yourname.aqi</span><i>→</i><span>Register with Vault</span><i>→</i><span>Claim LP fees</span></div>
+<div class="actions"><a class="btn" href="../domains/">Claim your .aqi name →</a><a class="btn ghost" href="../vault/">Claim vault rewards →</a></div>
+</section>
+
+<section class="panel" id="panel-inspirations" role="tabpanel" aria-labelledby="tab-inspirations" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">Our Foundation</div><h2>Built on <span class="grad">great ideas.</span></h2><p>Aquarian Innovation took something good from each of three ecosystems and brought those ideas together into something of its own. Thank you to the builders behind them.</p></div>
+<div class="grid">
+<article class="card inspiration"><div class="card-top"><span class="logo wordmark" aria-hidden="true">pMINT</span></div><h3>pMINT</h3><p class="label">A shout-out to pMINT.</p>
+<div class="inspiration-detail"><h4>What Aquarian Innovation took from it</h4><p>Commitment and conviction-style participation, along with ideas for mining and rewarding long-term involvement.</p></div>
+<div class="inspiration-detail benefit"><h4>How .aqi holders benefit <span class="badge planned">Planned</span></h4><p>These ideas shape future mining and burn-to-claim opportunities planned for the AQI community, including .aqi holders.</p></div>
+</article>
+<article class="card inspiration"><div class="card-top"><img class="logo" src="./minter-finance.png" alt="minter.finance logo" width="76" height="76"></div><h3>minter.finance</h3><p class="label">A shout-out to minter.finance.</p>
+<div class="inspiration-detail"><h4>What Aquarian Innovation took from it</h4><p>A connected, multi-app ecosystem and a launchpad approach. AQI began on the FUSE launchpad and grew alongside minter.finance tokens such as CV and MINTCOIN, inspiring AQI’s model as a central hub.</p></div>
+<div class="inspiration-detail benefit"><h4>How .aqi holders benefit <span class="badge live">Live</span></h4><p>Ecosystem pairs permanently locked in LP Vault V1 earn V3 LP fees, and 100% of those vault fees go to registered .aqi name holders.</p></div>
+</article>
+<article class="card inspiration"><div class="card-top"><img class="logo" src="https://hexbond.org/hexbond-logo.jpg" alt="HexBond logo" width="76" height="76" loading="lazy"></div><h3>HexBond</h3><p class="label">A shout-out to HexBond — HBE, HBV and cxUSD.</p>
+<div class="inspiration-detail"><h4>What Aquarian Innovation took from it</h4><p>Real, time-based rewards and stable-value thinking, bringing a long-term perspective to the way Aquarian Innovation is built.</p></div>
+<div class="inspiration-detail benefit"><h4>How .aqi holders benefit <span class="badge live">Live</span></h4><p>This shapes AQI’s focus on passive income for .aqi holders, with pDAI as the ecosystem’s stablecoin exit.</p></div>
+</article>
+</div>
+<p class="note">These ecosystems are sources of inspiration only. Aquarian Innovation is independent; no partnership or endorsement is implied.</p>
+<article class="card feature founder"><div class="card-top"><div><div class="kicker" style="margin-bottom:5px">Long-term thinking</div><h3 style="margin:0">Founder Alignment</h3></div></div>
+<p>The founder, <a href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy</a>, holds major long-term positions in each of these ecosystems — pMINT, minter.finance and HexBond — and aims to put that experience and those positions to work for the AQI ecosystem. The goal is to help create more passive income, future mining opportunities and rewards for .aqi holders.</p>
+<p style="margin:0;font-size:.84rem">This describes the founder’s vision and intent. Future features and rewards are goals, not guarantees of returns.</p></article>
+<article class="card feature stable" style="margin-top:24px"><div class="card-top"><span class="icon">💵</span><span class="badge live">Live</span></div><h3>pDAI — the stable exit</h3><p>Stablecoins are central to the long-term plan. pDAI is the stablecoin exit asset of the ecosystem, and AQI / pDAI is one of the eight Permanent LP Vault V1 pairs.</p><a class="link" href="../vault/">View the V1 pairs →</a></article>
+</section>
+
+<section class="panel" id="panel-holders" role="tabpanel" aria-labelledby="tab-holders" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">Holders · Ocean Guide</div><h2>Every wallet is part of <span class="grad">the Aquarian ocean.</span></h2><p>A fun visual guide to AQI holder tiers by wallet size, out of the 1,000,000,000 initial AQI supply. These tiers are descriptive only and do not represent returns, payouts or special privileges.</p></div>
+<div class="tier-list">
+<div class="tier whale"><span class="tier-icon" aria-hidden="true">🐋</span><h3>Whale</h3><strong>10,000,000+ AQI</strong><span class="tier-pct">1% or more per wallet</span></div>
+<div class="tier shark"><span class="tier-icon" aria-hidden="true">🦈</span><h3>Shark</h3><strong>5,000,000–9,999,999 AQI</strong><span class="tier-pct">0.5%–0.99%</span></div>
+<div class="tier dolphin"><span class="tier-icon" aria-hidden="true">🐬</span><h3>Dolphin</h3><strong>1,000,000–4,999,999 AQI</strong><span class="tier-pct">0.1%–0.49%</span></div>
+<div class="tier fish"><span class="tier-icon" aria-hidden="true">🐟</span><h3>Fish</h3><strong>100,000–999,999 AQI</strong><span class="tier-pct">0.01%–0.099%</span></div>
+<div class="tier shrimp"><span class="tier-icon" aria-hidden="true">🦐</span><h3>Shrimp</h3><strong>Under 100,000 AQI</strong><span class="tier-pct">Under 0.01%</span></div>
+</div>
+<div class="ocean-background"><img src="./ocean.webp" alt="Underwater whales, sharks and dolphins" loading="lazy" width="541" height="380"><div><h3>From the smallest swimmer to the largest whale</h3><p>Every AQI holder shares the same open, on-chain ecosystem.</p><a class="btn ghost" href="../#stats">View Live Stats →</a></div></div>
+</section>
+
+<section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+<div class="section-head"><div class="kicker">06 · Roadmap</div><h2>V1 lays the foundation. <span class="grad">V2 expands it.</span></h2><p>One generation at a time. V1 keeps its rules, and V2 launches as a separate set of contracts within the same ecosystem.</p></div>
+<div class="roadmap">
+<article class="card feature"><div class="card-top"><span class="date" style="margin:0">Phase 1 · Now</span></div><h3>V1 — The Foundation</h3><ul><li><strong>Permanent LP Vault V1</strong> <span class="badge live">Live</span></li><li><strong>.aqi Name Service</strong> <span class="badge live">Live</span></li><li><strong>V3-only DEX router</strong>, sealed to the eight V1 pairs <span class="badge dev">In development</span></li><li><strong>AQI NFT Marketplace</strong>, launching with V1 <span class="badge dev">In development</span></li></ul></article>
+<article class="card"><div class="card-top"><span class="date" style="margin:0">February 3, 2027</span><span class="badge planned">Planned</span></div><h3>A new chapter</h3><p>Something new joins the Aquarian Innovation ecosystem between the V1 foundation and the V2 expansion.</p><button class="link" type="button" data-go="mystery">See the February 3 teaser →</button></article>
+<article class="card feature"><div class="card-top"><span class="date" style="margin:0">February 14, 2027</span><span class="badge planned">Planned</span></div><h3>V2 — The Expansion</h3><p>Separate V2 DEX router contracts and a separate V2 permanent liquidity vault bring more AQI trading pairs, starting with:</p><ul><li><strong>AQI / MINTCOIN</strong></li><li><strong>AQI / WINTER</strong></li><li><strong>AQI / CLOVER</strong></li><li><strong>AQI / eHEX</strong></li></ul><p style="margin:4px 0 0">Additional pairs may follow. V1 remains unchanged.</p></article>
+</div>
+<div class="legend">Status: <span class="badge live">Live</span> <span class="badge dev">In development</span> <span class="badge planned">Planned</span></div>
+</section>
+
+<section class="panel" id="panel-mystery" role="tabpanel" aria-labelledby="tab-mystery" tabindex="0" hidden>
+<div class="mystery"><div><p>Mystery Token Coming February 3, 2027</p><p class="mystery-second">Mystery Mining Contract dropping February 3rd.</p></div></div>
+</section>
+</div>
+
+
+<section class="official-brand"><img src="../domains/aqi-banner.jpg" alt="Official Aquarian Innovation Cosmic Water Bearer Banner" width="1200" height="400" loading="lazy"></section>
+<section class="community"><div><h2>Join the Aquarian community.</h2><p>Follow every launch and announcement with Aquarian Innovation.</p></div><div class="actions"><a class="btn" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Join Telegram ↗</a><a class="btn ghost" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy on X ↗</a></div></section>
+<footer><nav aria-label="Footer"><a href="../">AQI Home</a><a href="../dex/">DEX</a><a href="../vault/">Vault</a><a href="../domains/">.aqi Names</a><a href="../newsletter/">Newsletter</a><a href="../#whitepapers">White Papers</a><a href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Telegram</a></nav><p>♒ Aquarian Innovation (AQI) · PulseChain</p><p>I created AQI &amp; hold these. Research, not financial advice. Returns are not guaranteed.</p></footer>
+</div>
+<script>
+(function(){
+ const tabs=[...document.querySelectorAll('[role="tab"]')];
+ const ids=tabs.map(t=>t.dataset.tab);
+ function show(id,update){
+   if(!ids.includes(id)) id="vision";
+   tabs.forEach(t=>{
+     const on=t.dataset.tab===id;
+     t.setAttribute("aria-selected",String(on));
+     t.tabIndex=on?0:-1;
+     document.getElementById("panel-"+t.dataset.tab).hidden=!on;
+   });
+   document.querySelectorAll("[data-mini]").forEach(m=>{
+     const on=m.dataset.mini===id;
+     m.classList.toggle("active",on);
+     if(on)m.setAttribute("aria-current","true");else m.removeAttribute("aria-current");
+   });
+   if(update&&location.hash!=="#"+id) history.replaceState(null,"","#"+id);
+ }
+ tabs.forEach((t,i)=>{
+   t.addEventListener("click",()=>show(t.dataset.tab,true));
+   t.addEventListener("keydown",e=>{
+     let n=null;
+     if(e.key==="ArrowRight")n=(i+1)%tabs.length;
+     if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+     if(e.key==="Home")n=0;
+     if(e.key==="End")n=tabs.length-1;
+     if(n!==null){e.preventDefault();show(ids[n],true);tabs[n].focus();}
+   });
+ });
+ document.querySelectorAll("[data-mini]").forEach(m=>m.addEventListener("click",()=>show(m.dataset.mini,true)));
+ tabs.forEach(t=>t.addEventListener("click",()=>document.getElementById("explore").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})));
+ document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",e=>{
+   e.preventDefault();
+   show(el.dataset.go,true);
+   document.getElementById("explore").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+   document.getElementById("tab-"+el.dataset.go).focus({preventScroll:true});
+ }));
+ function fromHash(){const id=location.hash.slice(1);if(ids.includes(id))show(id,false);}
+ window.addEventListener("hashchange",fromHash);
+ show(ids.includes(location.hash.slice(1))?location.hash.slice(1):"vision",false);
+ if(ids.includes(location.hash.slice(1)))window.addEventListener("load",()=>document.getElementById("explore").scrollIntoView());
+ document.getElementById("copy").addEventListener("click",async e=>{
+   try{await navigator.clipboard.writeText("0x4F9c985a762875f0A12C11eBA850b2945aEFD964");e.target.textContent="Copied ✓";}
+   catch{const r=document.createRange();r.selectNodeContents(document.querySelector(".contract code"));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+   setTimeout(()=>e.target.textContent="Copy",1800);
+ });
+})();
+</script>
+</body>
+</html>

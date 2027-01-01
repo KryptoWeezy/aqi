@@ -38,7 +38,18 @@ jobs:
           if [ -d dex ]; then cp -a dex _site/dex; fi
           if [ -d deploy ]; then cp -a deploy _site/deploy; fi
           if [ -d zodiac ]; then cp -a zodiac _site/zodiac; fi
+          if [ -d ecosystem ]; then cp -a ecosystem _site/ecosystem; fi
           if [ -d whitepaper ]; then cp -a whitepaper _site/whitepaper; fi
+          # Decode ecosystem images uploaded as text through the GitHub connector.
+          python3 - <<'PY'
+          import base64,glob,os
+          for f in glob.glob('_site/ecosystem/*.b64'):
+              with open(f,'rb') as src:
+                  data=base64.b64decode(src.read())
+              with open(f[:-4],'wb') as dst:
+                  dst.write(data)
+              os.remove(f)
+          PY
           # Solidity sources are intentionally NOT published (contracts/ stays in the repo only).
 
       - name: Restore binary assets stored as UTF-8 text
