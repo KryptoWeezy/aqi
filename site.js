@@ -22,7 +22,7 @@
     "function flushBurn(address token) external returns (uint256)",
     "function pendingBurn(address token) external view returns (uint256)",
     "function cancel(uint256 listingId) external",
-    "function buy(uint256 listingId) external payable",
+    "function buy(uint256 listingId, uint256 expectedPrice, address expectedPaymentToken, uint256 expectedNonce) external payable",
     "function isListingExecutable(uint256 listingId) external view returns (bool)",
     "function listings(uint256) external view returns (address seller, address nft, uint256 tokenId, address paymentToken, uint256 price, bool active)",
     "event Listed(uint256 indexed listingId, address indexed seller, address indexed nft, uint256 tokenId, address paymentToken, uint256 price)",
@@ -496,7 +496,7 @@
         const pay = buyBtn.dataset.mktPay;
         const price = BigInt(buyBtn.dataset.mktPrice);
         if (pay === ethers.ZeroAddress) {
-          const tx = await mkt.buy(id, { value: price });
+          const tx = await mkt.buy(id, price, ethers.ZeroAddress, id, { value: price });
           await tx.wait();
         } else {
           const erc = new ethers.Contract(pay, ERC20_ABI, signer);
@@ -505,7 +505,7 @@
             const atx = await erc.approve(addr, price);
             await atx.wait();
           }
-          const tx = await mkt.buy(id);
+          const tx = await mkt.buy(id, price, pay, id);
           await tx.wait();
         }
         toast("Purchase confirmed!");

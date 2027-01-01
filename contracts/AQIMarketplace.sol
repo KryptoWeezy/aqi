@@ -78,7 +78,18 @@ contract AQIMarketplace {
     mapping(address => Platform) public platforms;
     mapping(address => address) public customVerifiers;
 
+    // Added in the pre-deploy security review.
+    /// @notice Fixed at creation and equal to the listing ID. Listings can never be edited, so the nonce only changes if a listing is replaced.
+    mapping(uint256 => uint256) public listingNonce;
+    /// @notice Sale generation of each NFT (nft => tokenId => generation). Bumped on every sale of that NFT.
+    mapping(address => mapping(uint256 => uint256)) public tokenSaleGeneration;
+    /// @notice Generation the listing was created in. A listing from an older generation can never be filled.
+    mapping(uint256 => uint256) public listingGeneration;
+    /// @notice True once the deployer has permanently given up addCollection/addVerifier.
+    bool public deployerRenounced;
+
     event VerifierAdded(address indexed nft, Platform platform, address indexed verifier);
+    event DeployerRenounced(address indexed deployer);
 
     event ListingExpired(uint256 indexed listingId, address indexed caller);
     event BurnQueued(address indexed paymentToken, uint256 indexed listingId, uint256 amount);
@@ -135,9 +146,17 @@ contract AQIMarketplace {
         emit VerifierAdded(CONVICTION_VAULT, Platform.ConvictionVault, address(0));
     }
 
+    /// @notice Permanently give up the deployer's only powers (addCollection and addVerifier). Cannot be undone.
+    function renounceDeployer() external {
+        require(msg.sender == deployer, "only deployer");
+        require(!deployerRenounced, "already renounced");
+        deployerRenounced = true;
+        emit DeployerRenounced(msg.sender);
+    }
+
     /// @notice Permanently add a verifier for a future AQI-linked NFT platform. Existing verifiers cannot be replaced.
     function addVerifier(address nft, address verifier) external {
-        require(msg.sender == deployer, "only deployer");
+        require(msg.sender == deployer && !deployerRenounced, "only deployer");
         require(nft.code.length > 0 && verifier.code.length > 0, "not a contract");
         require(platforms[nft] == Platform.None && !approvedCollections[nft][0], "already approved");
         platforms[nft] = Platform.Custom;
@@ -148,7 +167,7 @@ contract AQIMarketplace {
     /// @notice Permanently approve an AQI NFT collection. Only the deployer can add collections.
     /// @param collectionIdOrZeroForAll 0 approves all tokens; otherwise only tokens with this collection ID.
     function addCollection(address nft, uint256 collectionIdOrZeroForAll) external {
-        require(msg.sender == deployer, "only deployer");
+        require(msg.sender == deployer && !deployerRenounced, "only deployer");
         require(nft != address(0), "zero nft");
         require(nft.code.length > 0, "not a contract");
         require(!(platforms[nft] != Platform.None && collectionIdOrZeroForAll == 0), "collection id required");
@@ -248,6 +267,8 @@ contract AQIMarketplace {
             price: price,
             active: true
         });
+        listingNonce[listingId] = listingId;
+        listingGeneration[listingId] = tokenSaleGeneration[nft][tokenId];
 
         emit Listed(listingId, msg.sender, nft, tokenId, paymentToken, price);
     }
@@ -271,9 +292,21 @@ contract AQIMarketplace {
     }
 
     /// @notice Atomically purchase an active listing.
-    function buy(uint256 listingId) external payable nonReentrant {
+    /// @param expectedPrice Price the buyer agreed to. Reverts if it does not match the listing.
+    /// @param expectedPaymentToken Currency the buyer agreed to. Reverts if it does not match the listing.
+    /// @param expectedNonce listingNonce(listingId) the buyer saw. Reverts if it does not match.
+    function buy(
+        uint256 listingId,
+        uint256 expectedPrice,
+        address expectedPaymentToken,
+        uint256 expectedNonce
+    ) external payable nonReentrant {
         Listing storage l = listings[listingId];
         require(l.active, "not active");
+        require(
+            l.price == expectedPrice && l.paymentToken == expectedPaymentToken && listingNonce[listingId] == expectedNonce,
+            "listing terms changed"
+        );
         require(block.timestamp < listingExpiresAt[listingId], "listing expired");
         require(msg.sender != l.seller, "cannot buy own listing");
 
@@ -287,12 +320,17 @@ contract AQIMarketplace {
         IERC721Minimal token = IERC721Minimal(nft);
         require(token.ownerOf(tokenId) == seller, "seller no longer owns nft");
         require(
+            listingGeneration[listingId] == tokenSaleGeneration[nft][tokenId],
+            "nft already sold under another listing"
+        );
+        require(
             token.getApproved(tokenId) == address(this) || token.isApprovedForAll(seller, address(this)),
             "approval revoked"
         );
 
         // Effects before interactions
         l.active = false;
+        tokenSaleGeneration[nft][tokenId] += 1;
 
         uint256 burnFee = (price * BURN_FEE_BPS) / BPS_DENOMINATOR;
         uint256 opsFee = (price * OPS_FEE_BPS) / BPS_DENOMINATOR;
@@ -329,6 +367,7 @@ contract AQIMarketplace {
         }
 
         token.safeTransferFrom(seller, msg.sender, tokenId);
+        require(token.ownerOf(tokenId) == msg.sender, "nft not delivered to buyer");
 
         emit Sold(listingId, seller, msg.sender, nft, tokenId, paymentToken, price, fee);
     }
@@ -406,6 +445,7 @@ contract AQIMarketplace {
     function isListingExecutable(uint256 listingId) external view returns (bool) {
         Listing memory l = listings[listingId];
         if (!l.active || block.timestamp >= listingExpiresAt[listingId] || !isNFTAllowed(l.nft, l.tokenId)) return false;
+        if (listingGeneration[listingId] != tokenSaleGeneration[l.nft][l.tokenId]) return false;
         try IERC721Minimal(l.nft).ownerOf(l.tokenId) returns (address currentOwner) {
             if (currentOwner != l.seller) return false;
         } catch {
