@@ -17,13 +17,13 @@
   "donationWallet": "0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8",
   "updatedAt": "1/1/2027, 1:03:41 AM ET",
   "stats": {
-    "priceUsd": 6.42e-06,
+    "priceUsd": 0.00000642,
     "totalLiquidityUsd": 1066.74,
     "holders": 157,
     "burnedAqi": 27191709.56,
-    "circulatingAqi": 452243035.86,
+    "circulatingAqi": 416765151.11,
     "circulatingDefinition": "Only AQI sitting in open, tradeable pool reserves that can be bought right now (excludes wallets, locked LP vault, burned, and contracts).",
-    "vaultLockedAqi": 12186610.28
+    "vaultLockedAqi": 15843392.02
   },
   "contracts": {
     "aqi": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
@@ -53,7 +53,7 @@
       "symbol": "pMINT",
       "tokenContract": "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422",
       "decimals": 18,
-      "libertySwapV3Pool": "0x0cEc5C5Db2ecF572F0380bB9F7f524dfbA2e5D31"
+      "libertySwapV3Pool": "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31"
     },
     {
       "pair": "AQI / PLS",
@@ -68,27 +68,6 @@
       "tokenContract": "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39",
       "decimals": 8,
       "libertySwapV3Pool": "0x859959d9Eda8588DbC57Aa235B93675FC396cB31"
-    },
-    {
-      "pair": "AQI / eHEX",
-      "symbol": "eHEX",
-      "tokenContract": "0x57fde0a71132198BBeC939B98976993d8D89D225",
-      "decimals": 8,
-      "libertySwapV3Pool": null
-    },
-    {
-      "pair": "AQI / CLOVER",
-      "symbol": "CLOVER",
-      "tokenContract": "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d",
-      "decimals": 18,
-      "libertySwapV3Pool": "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3"
-    },
-    {
-      "pair": "AQI / MINTCOIN",
-      "symbol": "MINTCOIN",
-      "tokenContract": "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2",
-      "decimals": 18,
-      "libertySwapV3Pool": null
     },
     {
       "pair": "AQI / CV",
@@ -117,16 +96,75 @@
       "tokenContract": "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F",
       "decimals": 18,
       "libertySwapV3Pool": "0x16A517b95A91f43a5dc6eD23D061983A27B15550"
-    },
-    {
-      "pair": "AQI / WINTER",
-      "symbol": "WINTER",
-      "tokenContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
-      "decimals": 18,
-      "libertySwapV3Pool": null,
-      "note": "V3 pool added when the owner creates the vault WINTER position"
     }
   ],
+  "vaultV1": {
+    "status": "Sealed",
+    "sealedOn": "2027-01-01",
+    "contract": "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
+    "type": "LibertySwap V3",
+    "pairs": [
+      "AQI / pDAI",
+      "AQI / WPLS",
+      "AQI / pMINT",
+      "AQI / CV",
+      "AQI / PLSX",
+      "AQI / PRVX",
+      "AQI / pHEX",
+      "AQI / PCOCK"
+    ],
+    "pairList": "Closed by the owner on January 1, 2027. New pairs go to V2. The deployed V1 contract has no permanent freeze function.",
+    "actions": [
+      "Add liquidity to existing locked positions",
+      "Harvest and claim fees"
+    ],
+    "lpFees": "100% of V3 LP fees from positions locked in the vault go to registered .aqi name holders"
+  },
+  "vaultV2": {
+    "status": "Coming in V2 (Feb 14, 2027)",
+    "launchDate": "2027-02-14",
+    "contract": "pending-deploy",
+    "type": "LibertySwap V3",
+    "pairs": [
+      {
+        "pair": "AQI / eHEX",
+        "symbol": "eHEX",
+        "tokenContract": "0x57fde0a71132198BBeC939B98976993d8D89D225",
+        "decimals": 8,
+        "libertySwapV3Pool": null,
+        "type": "LibertySwap V3",
+        "status": "Coming in V2"
+      },
+      {
+        "pair": "AQI / CLOVER",
+        "symbol": "CLOVER",
+        "tokenContract": "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d",
+        "decimals": 18,
+        "libertySwapV3Pool": null,
+        "type": "LibertySwap V3",
+        "status": "Coming in V2"
+      },
+      {
+        "pair": "AQI / MINTCOIN",
+        "symbol": "MINTCOIN",
+        "tokenContract": "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2",
+        "decimals": 18,
+        "libertySwapV3Pool": null,
+        "type": "LibertySwap V3",
+        "status": "Coming in V2"
+      },
+      {
+        "pair": "AQI / WINTER",
+        "symbol": "WINTER",
+        "tokenContract": "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f",
+        "decimals": 18,
+        "libertySwapV3Pool": null,
+        "type": "LibertySwap V3",
+        "status": "Coming in V2"
+      }
+    ],
+    "note": "Additional approved V3 pairs will be announced before the V2 launch."
+  },
   "vaultV1Positions": [
     {
       "tokenId": 6077,
@@ -138,7 +176,8 @@
       "sym1": "pDAI",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 0
     },
     {
       "tokenId": 6076,
@@ -150,7 +189,21 @@
       "sym1": "WPLS",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 1
+    },
+    {
+      "tokenId": 6136,
+      "pair": "AQI / pMINT",
+      "pool": "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31",
+      "token0": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
+      "token1": "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422",
+      "sym0": "AQI",
+      "sym1": "pMINT",
+      "dec0": 18,
+      "dec1": 18,
+      "feeTier": "1%",
+      "vaultIndex": 2
     },
     {
       "tokenId": 6137,
@@ -162,7 +215,8 @@
       "sym1": "CV",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 3
     },
     {
       "tokenId": 6139,
@@ -174,7 +228,8 @@
       "sym1": "PLSX",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 4
     },
     {
       "tokenId": 6140,
@@ -186,7 +241,8 @@
       "sym1": "PRVX",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 5
     },
     {
       "tokenId": 6142,
@@ -198,7 +254,8 @@
       "sym1": "AQI",
       "dec0": 8,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 6
     },
     {
       "tokenId": 6143,
@@ -210,7 +267,8 @@
       "sym1": "PCOCK",
       "dec0": 18,
       "dec1": 18,
-      "feeTier": "1%"
+      "feeTier": "1%",
+      "vaultIndex": 7
     }
   ],
   "pages": {

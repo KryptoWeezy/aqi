@@ -37,7 +37,7 @@
 
     <div class="card">
       <h2>Step 1 — Deploy AQIPermanentLPVaultV2</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">V2 launch: Feb 14, 2027. Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
       <button id="deployVaultBtn" class="btn">Deploy AQIPermanentLPVaultV2</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Vault V2 Address:</label>
@@ -58,7 +58,7 @@
 
     <div class="card">
       <h2>Step 3 — Add More Tokens and Pools Later (Owner Only)</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Only the owner can add tokens and pools, at any time after launch. Every addition is permanent: pools cannot be removed or replaced. Add the token to the allowlist first, then register its LibertySwap V3 pool. Planned later additions: eHEX, CLOVER, MINTCOIN and WINTER.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Only the owner can add tokens and pools, at any time after launch. Every addition is permanent: pools cannot be removed or replaced. Add the token to the allowlist first, then register its LibertySwap V3 pool. Coming in V2 (Feb 14, 2027): eHEX, CLOVER, MINTCOIN and WINTER.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
         <div>
           <h3>Add Pair Tokens to the Router Allowlist</h3>
@@ -111,6 +111,7 @@
   <script src="./artifacts.js?v=aqi-addonly"></script>
   <script>
     const C = window.AQI_CONFIG;
+    const deploymentTokens = [...C.tokens, ...(C.v2Tokens || [])];
     const A = window.AQI_ARTIFACTS;
     const $ = (id) => document.getElementById(id);
     const log = (m) => { $("deployLog").textContent += "\n[" + new Date().toLocaleTimeString() + "] " + m; };
@@ -135,7 +136,7 @@
       try {
         if (!signer) await connect();
         const managers = [C.libertyNpm];
-        const pairTokens = C.tokens.map((t) => t.address);
+        const pairTokens = deploymentTokens.map((t) => t.address);
         log("Deploying AQIPermanentLPVaultV2 with " + pairTokens.length + " approved pair tokens...");
         const f = new ethers.ContractFactory(A.AQIPermanentLPVaultV2.abi, A.AQIPermanentLPVaultV2.bytecode, signer);
         const c = await f.deploy(C.aqins, C.aqi, managers, pairTokens);
@@ -201,7 +202,7 @@
     if ($("initialRouterList")) $("initialRouterList").textContent = C.routerInitialTokens.map((t) => "AQI / " + t.symbol + "\n  token " + t.address + "\n  pool  " + t.v3Pool).join("\n");
     if ($("allowlistInput")) {
       const initial = new Set(C.routerInitialTokens.map((t) => t.address.toLowerCase()));
-      $("allowlistInput").value = C.tokens.filter((t) => !initial.has(t.address.toLowerCase())).map((t) => t.symbol + "  " + t.address).join("\n");
+      $("allowlistInput").value = deploymentTokens.filter((t) => !initial.has(t.address.toLowerCase())).map((t) => t.symbol + "  " + t.address).join("\n");
     }
 
     const routerAddr = () => $("routerAddrInput").value.trim() || localStorage.getItem("aqi_custom_router") || C.routerAddress || "";

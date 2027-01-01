@@ -39,20 +39,16 @@ window.AQI_CONFIG = {
     "0x0000000000000000000000000000000000000369"
   ],
 
-  // Approved Paired Tokens (V3 only: LibertySwap V3 Vault pools). Final list confirmed by the owner.
+  // DEX pairs: LibertySwap V3 pools with LP locked in sealed Vault V1.
   tokens: [
     { symbol: "pDAI", name: "DAI from Ethereum (pDAI)", address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18, v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", v3FeeTier: 10000 },
     { symbol: "pMINT", name: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", decimals: 18, v3Pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31", v3FeeTier: 10000 },
     { symbol: "PLS", name: "Pulse / Wrapped PLS", address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", decimals: 18, isNative: true, v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", v3FeeTier: 10000 },
     { symbol: "pHEX", name: "HEX (PulseChain)", address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", decimals: 8, isNew: true, v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31", v3FeeTier: 10000 },
-    { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, isNew: true, v3Pool: "", v3FeeTier: 10000 },
-    { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, isNew: true, v3Pool: "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3", v3FeeTier: 10000 },
-    { symbol: "MINTCOIN", name: "Mint Coin (MC)", address: "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2", decimals: 18, isNew: true, v3Pool: "", v3FeeTier: 10000 },
     { symbol: "CV", name: "Commitment Value", address: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", decimals: 18, v3Pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", v3FeeTier: 10000 },
     { symbol: "PLSX", name: "PulseX", address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", decimals: 18, v3Pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", v3FeeTier: 10000 },
     { symbol: "PRVX", name: "ProveX", address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", decimals: 18, v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", v3FeeTier: 10000 },
     { symbol: "PCOCK", name: "Peacock", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", decimals: 18, v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", v3FeeTier: 10000 },
-    { symbol: "WINTER", name: "WINTER", address: "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f", decimals: 18, v3Pool: "", v3FeeTier: 10000, note: "V3 pool added when the owner creates the vault WINTER position" }
   ],
 
   // Initial router deployment: only pairs with liquidity in LP Vault V1 (verified on-chain).
@@ -68,10 +64,19 @@ window.AQI_CONFIG = {
     { symbol: "PCOCK", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550" }
   ],
 
-  // Existing Vault V1 Locked Positions (0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95)
+  // Coming in V2 (Feb 14, 2027). Token-level listing only.
+  v2Tokens: [
+    { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, v3Pool: "", v3FeeTier: 10000 },
+    { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, v3Pool: "", v3FeeTier: 10000 },
+    { symbol: "MINTCOIN", name: "Mint Coin (MC)", address: "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2", decimals: 18, v3Pool: "", v3FeeTier: 10000 },
+    { symbol: "WINTER", name: "WINTER", address: "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f", decimals: 18, v3Pool: "", v3FeeTier: 10000 }
+  ],
+
+  // Sealed Vault V1 Locked Positions (on-chain order) (0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95)
   vaultV1Positions: [
     { tokenId: 6077, pair: "AQI / pDAI", pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x6B175474E89094C44Da98b954EedeAC495271d0F", sym0: "AQI", sym1: "pDAI", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6076, pair: "AQI / WPLS", pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", sym0: "AQI", sym1: "WPLS", dec0: 18, dec1: 18, feeTier: "1%" },
+    { tokenId: 6136, pair: "AQI / pMINT", pool: "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", sym0: "AQI", sym1: "pMINT", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6137, pair: "AQI / CV", pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", sym0: "AQI", sym1: "CV", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6139, pair: "AQI / PLSX", pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", sym0: "AQI", sym1: "PLSX", dec0: 18, dec1: 18, feeTier: "1%" },
     { tokenId: 6140, pair: "AQI / PRVX", pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", sym0: "AQI", sym1: "PRVX", dec0: 18, dec1: 18, feeTier: "1%" },
@@ -79,7 +84,7 @@ window.AQI_CONFIG = {
     { tokenId: 6143, pair: "AQI / PCOCK", pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", token0: "0x4F9c985a762875f0A12C11eBA850b2945aEFD964", token1: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", sym0: "AQI", sym1: "PCOCK", dec0: 18, dec1: 18, feeTier: "1%" }
   ],
 
-  // All 29 Open AQI Trading Pools (V2 + V3) for Live Circulating Supply
+  // Open AQI Trading Pools for Live Circulating Supply
   allAqiPools: [
     "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b",
     "0xA4910e47803374CA4f13031EB44c198dAFF92470",
@@ -108,6 +113,5 @@ window.AQI_CONFIG = {
     "0x9210ee37d958C21Ca2657A320D861F980Fd08132",
     "0xeb053D4541B57c9fBcAc83f131B275E2C906c23a",
     "0x5b91ae036742c9eFC4aa94Bf63A9E7c23aA695EF",
-    "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3"
   ]
 };

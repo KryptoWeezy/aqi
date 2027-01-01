@@ -144,7 +144,7 @@
           <div class="step-card">
             <div class="step-num">3</div>
             <h3>Swap for AQI</h3>
-            <p class="muted">Open the <a href="./dex/"><strong>AQI DEX</strong></a> or <strong>LibertySwap</strong>, paste the verified AQI contract above, choose your pair (PLS, pDAI, pHEX, eHEX, CLOVER, MINTCOIN, CV, and more), and confirm.</p>
+            <p class="muted">Open the <a href="./dex/"><strong>AQI DEX</strong></a> or <strong>LibertySwap</strong>, paste the verified AQI contract above, choose your pair (PLS, pDAI, pHEX, pMINT, CV, PLSX, PRVX, PCOCK), and confirm.</p>
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
@@ -163,7 +163,7 @@
             <button class="btn btn-sm btn-ghost" type="button" data-tab-link="dex">Read Overview →</button>
           </div>
           <div class="step-card">
-            <h3>🔒 Permanent LP Vault</h3>
+            <h3>🔒 Permanent LP Vault V1 — Sealed</h3>
             <p class="muted">Permanently locked LibertySwap V3 liquidity where V3 vault LP fees reward <code>.aqi</code> name holders.</p>
             <button class="btn btn-sm btn-ghost" type="button" data-tab-link="vault">Open Vault Info →</button>
           </div>
@@ -215,8 +215,9 @@
     <!-- ==================== TAB 3: LP VAULT ==================== -->
     <section id="panel-vault" class="panel" role="tabpanel">
       <div class="card">
-        <h2>🔒 Permanent LP Vault</h2>
-        <p class="muted">LibertySwap V3 liquidity locked forever on PulseChain. Liquidity cannot be withdrawn, and <strong>V3 vault LP fees reward <code>.aqi</code> name holders</strong>.</p>
+        <h2>🔒 Permanent LP Vault V1 — Sealed</h2>
+        <p class="muted"><span class="pill ok">V1 · Sealed</span> The owner closed the V1 pair list on January 1, 2027 with these 8 LibertySwap V3 pairs. Existing positions can receive more liquidity, and new pairs go to V2. Liquidity cannot be withdrawn. <strong>100% of V3 LP fees from positions locked in the vault go to registered <code>.aqi</code> name holders.</strong></p>
+        <p class="muted" style="font-size:.82rem;">The closed pair list is an owner decision; the deployed V1 contract itself has no permanent freeze function.</p>
         <div class="contract-box">
           <span><strong>Vault V1 Contract:</strong> <code>0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</code></span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -232,15 +233,78 @@
           </div>
           <div class="stat-card">
             <div class="stat-label">Vault V1 Positions</div>
-            <div class="stat-val" id="vaultPosCount">—</div>
+            <div class="stat-val" id="vaultPosCount">8</div>
             <div class="stat-sub">Permanently locked LibertySwap V3 NFTs</div>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Token ID</th><th>Pair</th><th>Fee Tier</th><th>Pool Contract</th></tr></thead>
-            <tbody id="vaultPosRows"><tr><td colspan="4" class="muted">Loading vault positions…</td></tr></tbody>
+            <tbody id="vaultPosRows"><tr>
+        <td>#6077</td>
+        <td><strong>AQI / pDAI</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67" target="_blank" rel="noopener">0xE91b…1a67</a></td>
+      </tr><tr>
+        <td>#6076</td>
+        <td><strong>AQI / WPLS</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8" target="_blank" rel="noopener">0xc8F8…Cff8</a></td>
+      </tr><tr>
+        <td>#6136</td>
+        <td><strong>AQI / pMINT</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31" target="_blank" rel="noopener">0x0cEc…5D31</a></td>
+      </tr><tr>
+        <td>#6137</td>
+        <td><strong>AQI / CV</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1" target="_blank" rel="noopener">0xE95b…66f1</a></td>
+      </tr><tr>
+        <td>#6139</td>
+        <td><strong>AQI / PLSX</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0x688fDeD4E33912E433137c12BF7b4D780f128B1d" target="_blank" rel="noopener">0x688f…8B1d</a></td>
+      </tr><tr>
+        <td>#6140</td>
+        <td><strong>AQI / PRVX</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0xc5222bA04EF34152491DdacCF606860554510EA8" target="_blank" rel="noopener">0xc522…0EA8</a></td>
+      </tr><tr>
+        <td>#6142</td>
+        <td><strong>pHEX / AQI</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0x859959d9Eda8588DbC57Aa235B93675FC396cB31" target="_blank" rel="noopener">0x8599…cB31</a></td>
+      </tr><tr>
+        <td>#6143</td>
+        <td><strong>AQI / PCOCK</strong></td>
+        <td>1%</td>
+        <td><a class="mono" href="https://scan.pulsechain.com/address/0x16A517b95A91f43a5dc6eD23D061983A27B15550" target="_blank" rel="noopener">0x16A5…5550</a></td>
+      </tr></tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="card" id="coming-v2" style="margin-top:16px;border:1px solid rgba(192,132,252,.5);background:linear-gradient(135deg,rgba(49,16,110,.55),rgba(5,20,50,.9));">
+        <h2>🌌 Coming in V2 (Feb 14, 2027)</h2>
+        <p style="color:#dbeafe;margin-top:0;">These LibertySwap V3 pairs are planned for the next permanent LP vault. More approved V3 pairs will be listed here as they are announced.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;">
+            <div style="padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.28),rgba(8,25,65,.85));border:1px solid rgba(192,132,252,.45);box-shadow:0 0 22px rgba(139,92,246,.12);">
+              <div style="font-size:1.1rem;font-weight:800;color:#fff;">✨ AQI / eHEX</div>
+              <div style="margin-top:6px;font-size:.85rem;color:#c4b5fd;">LibertySwap V3 · Feb 14, 2027</div>
+            </div>
+            <div style="padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.28),rgba(8,25,65,.85));border:1px solid rgba(192,132,252,.45);box-shadow:0 0 22px rgba(139,92,246,.12);">
+              <div style="font-size:1.1rem;font-weight:800;color:#fff;">✨ AQI / CLOVER</div>
+              <div style="margin-top:6px;font-size:.85rem;color:#c4b5fd;">LibertySwap V3 · Feb 14, 2027</div>
+            </div>
+            <div style="padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.28),rgba(8,25,65,.85));border:1px solid rgba(192,132,252,.45);box-shadow:0 0 22px rgba(139,92,246,.12);">
+              <div style="font-size:1.1rem;font-weight:800;color:#fff;">✨ AQI / MINTCOIN</div>
+              <div style="margin-top:6px;font-size:.85rem;color:#c4b5fd;">LibertySwap V3 · Feb 14, 2027</div>
+            </div>
+            <div style="padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(124,58,237,.28),rgba(8,25,65,.85));border:1px solid rgba(192,132,252,.45);box-shadow:0 0 22px rgba(139,92,246,.12);">
+              <div style="font-size:1.1rem;font-weight:800;color:#fff;">✨ AQI / WINTER</div>
+              <div style="margin-top:6px;font-size:.85rem;color:#c4b5fd;">LibertySwap V3 · Feb 14, 2027</div>
+            </div>
         </div>
       </div>
 
@@ -490,7 +554,7 @@
 
       <div class="card">
         <h2>Verified AQI Pairs</h2>
-        <p class="muted">Approved PulseChain pairs for the AQI ecosystem (latest additions: <strong>pHEX, eHEX, CLOVER, MINTCOIN</strong>).</p>
+        <p class="muted">LibertySwap V3 pairs with liquidity locked in the sealed V1 vault. AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN and AQI / WINTER are coming in V2 (Feb 14, 2027).</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Pair</th><th>Token Contract</th><th>LibertySwap V3</th></tr></thead>

@@ -191,7 +191,7 @@
   function initDex() {
     const sel = $("tokenSelect");
     if (!sel) return;
-    sel.innerHTML = C.tokens.map((t) => {
+    sel.innerHTML = C.tokens.filter((t) => t.v3Pool).map((t) => {
       const tags = t.v3Pool ? "V3" : "Pending LP";
       return `<option value="${t.symbol}">${t.symbol} (${tags})</option>`;
     }).join("");
@@ -209,7 +209,7 @@
     // Render approved pairs table
     const tbody = $("pairsTbody");
     if (tbody) {
-      tbody.innerHTML = C.tokens.map((t) => `
+      tbody.innerHTML = C.tokens.filter((t) => t.v3Pool).map((t) => `
         <tr>
           <td><strong>AQI / ${t.symbol}</strong> ${t.isNew ? '<span class="pill gold" style="padding:2px 7px;font-size:0.7rem;">NEW</span>' : ''}</td>
           <td class="mono">${t.v3Pool ? `<a href="${C.explorer}/address/${t.v3Pool}" target="_blank">${shortAddr(t.v3Pool)}</a>` : '<span style="color:var(--muted)">Pending creation</span>'}</td>
@@ -220,7 +220,10 @@
     updateQuote();
   }
 
-  function currentToken() { return C.tokens.find((t) => t.symbol === selectedSym) || C.tokens[0]; }
+  function currentToken() {
+    const available = C.tokens.filter((t) => t.v3Pool);
+    return available.find((t) => t.symbol === selectedSym) || available[0];
+  }
 
   function updateSwapLabels() {
     const t = currentToken();
@@ -336,30 +339,26 @@
     }
   }
 
+  async function resolveV1Index(signer, idx) {
+    const vp = C.vaultV1Positions[idx];
+    if (!vp) throw new Error("Unknown vault position");
+    const v = new ethers.Contract(C.vaultV1Address, ["function lockedPositions() view returns (tuple(address manager, uint256 tokenId, address token0, address token1)[])"], signer);
+    const locked = await v.lockedPositions();
+    const found = locked.findIndex((p) => p.manager.toLowerCase() === C.libertyNpm.toLowerCase() && Number(p.tokenId) === Number(vp.tokenId));
+    if (found < 0) throw new Error("Position not found in Vault V1");
+    return found;
+  }
+
   // Vault: LibertySwap-style per-pair fee view (Uncollected via eth_call NPM.collect + Collected)
   async function loadVault() {
     const grid = $("vaultFeeGrid");
     if (!grid) return;
     grid.innerHTML = '<div style="color:var(--muted)">Loading live per-pair uncollected & collected fees from PulseChain...</div>';
 
-    const v2Addr = getVaultV2Addr();
     const lockBadge = $("pairLockBadge");
     if (lockBadge) {
-      if (v2Addr) {
-        try {
-          const fHex = await ethCall(v2Addr, "0x3c8f5c7b"); // fallback check via ethers if loaded
-          if (window.ethers) {
-            const p = new ethers.JsonRpcProvider(activeRpc);
-            const vc = new ethers.Contract(v2Addr, ["function pairsFrozen() view returns (bool)"], p);
-            const frozen = await vc.pairsFrozen();
-            lockBadge.textContent = frozen ? "PAIR LIST: LOCKED FOREVER" : "PAIR LIST: OPEN UNTIL LOCKED";
-            lockBadge.className = "pill " + (frozen ? "red" : "green");
-          }
-        } catch {}
-      } else {
-        lockBadge.textContent = "VAULT V2: READY TO DEPLOY · PAIR LIST OPEN UNTIL LOCKED";
-        lockBadge.className = "pill gold";
-      }
+      lockBadge.textContent = "V1 · Sealed · " + C.vaultV1Positions.length + " V3 Pairs";
+      lockBadge.className = "pill gold";
     }
 
     // Build collect calldata for exact live uncollected fees (LibertySwap method!)
@@ -390,8 +389,9 @@
           <div class="fee-row"><span>Uncollected ${vp.sym0}</span><strong style="color:var(--cyan)">${fmt(uncol0, 4)} ${vp.sym0}</strong></div>
           <div class="fee-row"><span>Uncollected ${vp.sym1}</span><strong style="color:var(--cyan)">${fmt(uncol1, 4)} ${vp.sym1}</strong></div>
           <div class="fee-row"><span>Liquidity Units</span><strong class="mono">${liq > 0n ? "Active" : "0"}</strong></div>
-          <div style="display:flex;gap:8px;margin-top:4px;">
+          <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
             <button class="btn btn-sm" style="flex:1" onclick="harvestVaultPos(${idx})">Harvest Fees</button>
+            <button class="btn btn-sm btn-ghost" style="flex:1" onclick="addVaultLiquidity(${idx})">Add LP</button>
             <a class="btn btn-sm btn-ghost" href="${C.explorer}/address/${vp.pool}" target="_blank">Pool ↗</a>
           </div>
         </div>`;
@@ -406,14 +406,96 @@
     try {
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
-      const target = getVaultV2Addr() || C.vaultV1Address;
+      const target = C.vaultV1Address;
       const v = new ethers.Contract(target, ["function harvestPosition(uint256)", "function harvestAll()"], signer);
       toast("Confirm harvest in wallet...");
-      const tx = idx === "all" ? await v.harvestAll() : await v.harvestPosition(idx);
+      const tx = idx === "all" ? await v.harvestAll() : await v.harvestPosition(await resolveV1Index(signer, idx));
       await tx.wait();
       toast("Fees harvested for .aqi holders!");
       loadVault();
     } catch (e) { toast("Harvest failed: " + (e.shortMessage || e.message)); }
+  };
+
+
+  window.addVaultLiquidity = async (idx) => {
+    if (!walletAddr) return connectWallet();
+    if (!window.ethers) return toast("ethers.js loading...");
+    const vp = C.vaultV1Positions[idx];
+    if (!vp) return;
+    document.getElementById("addLiquidityDialog")?.remove();
+    const dialog = document.createElement("dialog");
+    dialog.id = "addLiquidityDialog";
+    dialog.style.cssText = "width:min(92vw,440px);box-sizing:border-box;border:1px solid rgba(62,224,255,.55);border-radius:18px;padding:22px;background:linear-gradient(145deg,#100b35,#06152d);color:#eef6ff;box-shadow:0 0 50px rgba(62,224,255,.25);";
+    dialog.innerHTML = '<h3>🔒 Add LP to <span id="addLiquidityPair"></span></h3>'
+      + '<p style="color:#cbd5e1;font-size:.9rem;">Added liquidity is permanently locked in Vault V1 and cannot be withdrawn. Unused tokens are refunded.</p>'
+      + '<label><span id="addLabel0"></span><input id="addAmount0" type="number" min="0" step="any" value="0"></label>'
+      + '<label><span id="addLabel1"></span><input id="addAmount1" type="number" min="0" step="any" value="0"></label>'
+      + '<div id="addLiquidityStatus" role="status" style="font-size:.88rem;margin-bottom:12px;color:#fde68a;"></div>'
+      + '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">'
+      + '<button type="button" class="btn btn-ghost" id="addLiquidityCancel">Cancel</button>'
+      + '<button type="button" class="btn btn-primary" id="addLiquiditySubmit">Add Permanent LP</button></div>';
+    dialog.querySelector("#addLiquidityPair").textContent = vp.pair;
+    dialog.querySelector("#addLabel0").textContent = "Maximum " + vp.sym0;
+    dialog.querySelector("#addLabel1").textContent = "Maximum " + vp.sym1;
+    dialog.querySelectorAll("input").forEach((el) => {
+      el.style.cssText = "width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border-radius:9px;border:1px solid #334155;background:#040712;color:#fff;";
+    });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    let busy = false;
+    const status = dialog.querySelector("#addLiquidityStatus");
+    const submit = dialog.querySelector("#addLiquiditySubmit");
+    const cancel = dialog.querySelector("#addLiquidityCancel");
+    cancel.onclick = () => { if (!busy) dialog.remove(); };
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); if (!busy) dialog.remove(); });
+    submit.onclick = async () => {
+      if (busy) return;
+      try {
+        const a0 = dialog.querySelector("#addAmount0").value.trim() || "0";
+        const a1 = dialog.querySelector("#addAmount1").value.trim() || "0";
+        const amounts = [ethers.parseUnits(a0, vp.dec0), ethers.parseUnits(a1, vp.dec1)];
+        if (amounts.some((x) => x < 0n) || amounts.every((x) => x === 0n)) throw new Error("Enter an amount greater than zero.");
+        busy = true; submit.disabled = true; cancel.disabled = true;
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const signer = await provider.getSigner();
+        const net = await provider.getNetwork();
+        if (Number(net.chainId) !== C.chainId) throw new Error("Switch your wallet to PulseChain.");
+        const account = await signer.getAddress();
+        const index = await resolveV1Index(signer, idx);
+        const tokens = [vp.token0, vp.token1];
+        for (let i = 0; i < 2; i++) {
+          if (amounts[i] === 0n) continue;
+          const erc = new ethers.Contract(tokens[i], ["function allowance(address,address) view returns (uint256)", "function approve(address,uint256) returns (bool)"], signer);
+          const allowance = await erc.allowance(account, C.vaultV1Address);
+          if (allowance < amounts[i]) {
+            if (allowance > 0n) {
+              status.textContent = "Reset " + (i === 0 ? vp.sym0 : vp.sym1) + " approval in your wallet…";
+              await (await erc.approve(C.vaultV1Address, 0n)).wait();
+            }
+            status.textContent = "Approve " + (i === 0 ? vp.sym0 : vp.sym1) + " in your wallet…";
+            await (await erc.approve(C.vaultV1Address, amounts[i])).wait();
+          }
+        }
+        const v = new ethers.Contract(C.vaultV1Address, [
+          "function addLiquidityToPosition(uint256 index,uint256 amount0Desired,uint256 amount1Desired,uint256 amount0Min,uint256 amount1Min,uint256 deadline) returns (uint128 liquidity,uint256 amount0,uint256 amount1)"
+        ], signer);
+        const deadline = Math.floor(Date.now() / 1000) + 1200;
+        status.textContent = "Checking the liquidity amounts…";
+        const sim = await v.addLiquidityToPosition.staticCall(index, amounts[0], amounts[1], 0, 0, deadline);
+        const min0 = sim[1] * 98n / 100n;
+        const min1 = sim[2] * 98n / 100n;
+        status.textContent = "Confirm adding permanent liquidity in your wallet…";
+        const tx = await v.addLiquidityToPosition(index, amounts[0], amounts[1], min0, min1, deadline);
+        await tx.wait();
+        dialog.remove();
+        toast("Liquidity added permanently to Vault V1!");
+        loadVault();
+        loadLiveStats();
+      } catch (e) {
+        status.textContent = "Could not add liquidity: " + (e.shortMessage || e.message || e);
+        busy = false; submit.disabled = false; cancel.disabled = false;
+      }
+    };
   };
 
   window.claimAqiRewards = async () => {
@@ -424,7 +506,7 @@
       if (!id) return;
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
-      const target = getVaultV2Addr() || C.vaultV1Address;
+      const target = C.vaultV1Address;
       const v = new ethers.Contract(target, ["function claim(uint256)"], signer);
       toast("Confirm claim in wallet...");
       const tx = await v.claim(BigInt(id));
@@ -444,12 +526,12 @@
         rpcCall("eth_getBalance", [addr, "latest"]),
         erc20Bal(C.aqi, addr),
         erc20Bal(C.aqins, addr).catch(() => 0n),
-        ...C.tokens.map((t) => erc20Bal(t.address, addr).catch(() => 0n))
+        ...[...C.tokens, ...(C.v2Tokens || [])].map((t) => erc20Bal(t.address, addr).catch(() => 0n))
       ]);
       const rows = [
         { sym: "AQI", name: "Aquarian Innovation", bal: toUnits(aqiBig, 18), addr: C.aqi },
         { sym: "PLS (Native)", name: "PulseChain Native", bal: toUnits(hexToBig(plsHex), 18), addr: "" },
-        ...C.tokens.map((t, i) => ({ sym: t.symbol, name: t.name, bal: toUnits(tokBals[i], t.decimals), addr: t.address }))
+        ...[...C.tokens, ...(C.v2Tokens || [])].map((t, i) => ({ sym: t.symbol, name: t.name, bal: toUnits(tokBals[i], t.decimals), addr: t.address }))
       ];
       out.innerHTML = `
         <div class="pill-row" style="margin-bottom:12px;">
