@@ -78,7 +78,7 @@
 
   // ---- Tabs ----
   function activateTab(name, updateHash) {
-    const valid = ["home", "dex", "vault", "names", "marketplace", "stats", "newsletter", "zodiac"];
+    const valid = ["home", "dex", "vault", "names", "marketplace", "stats", "newsletter", "zodiac", "whitepapers"];
     const tab = valid.includes(name) ? name : "home";
     document.querySelectorAll(".tab-btn").forEach((b) => {
       const on = b.dataset.tab === tab;
