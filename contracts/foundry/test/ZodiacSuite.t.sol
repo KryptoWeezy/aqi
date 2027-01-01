@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 // ZODIAC final spec tests (Dec 31, 2026): 2,222 max, 222,222 AQI per ZODIAC,
-// redeem 1 ZODIAC -> 222 MINTER + 222 CV + 222 FUSEr, 22/day rolling cap, 30-day redeem delay.
+// redeem 1 ZODIAC -> 222 MINTER + 222 CV + 69 FUSEr, 22/day rolling cap, 30-day redeem delay.
 
 import {Test} from "forge-std/Test.sol";
 import {ZodiacToken} from "../src/ZodiacToken.sol";
@@ -50,6 +50,7 @@ contract ZodiacSuiteTest is Test {
     address carol = address(0xCA401);
     address constant DEAD = 0x000000000000000000000000000000000000dEaD;
     uint256 constant REQ = 493_284e18;
+    uint256 constant FREQ = 153_318e18;
 
     function setUp() public {
         vm.warp(1_800_000_000);
@@ -82,7 +83,7 @@ contract ZodiacSuiteTest is Test {
     function _fundAll() internal {
         sys.fund(address(minter), REQ);
         sys.fund(address(cv), REQ);
-        sys.fund(address(fuser), REQ);
+        sys.fund(address(fuser), FREQ);
     }
 
     function _launch() internal { _fundAll(); sys.start(); }
@@ -97,6 +98,9 @@ contract ZodiacSuiteTest is Test {
         assertEq(sys.PAYOUT_PER_ZODIAC(), 222e18);
         assertEq(sys.REQUIRED_RESERVE(), 493_284e18);
         assertEq(sys.REQUIRED_RESERVE(), 2222 * 222 * 1e18);
+        assertEq(sys.FUSER_PAYOUT_PER_ZODIAC(), 69e18);
+        assertEq(sys.REQUIRED_FUSER_RESERVE(), 153_318e18);
+        assertEq(sys.REQUIRED_FUSER_RESERVE(), 2222 * 69 * 1e18);
         assertEq(sys.DAILY_MINT_CAP(), 22);
         assertEq(sys.REDEEM_DELAY(), 30 days);
         assertEq(z.decimals(), 18);
@@ -111,7 +115,7 @@ contract ZodiacSuiteTest is Test {
 
         sys.fund(address(minter), REQ);
         sys.fund(address(cv), REQ);
-        sys.fund(address(fuser), REQ - 1);
+        sys.fund(address(fuser), FREQ - 1);
         assertFalse(sys.reserveFunded());
         vm.expectRevert("reserve not fully funded");
         sys.start();
@@ -205,7 +209,7 @@ contract ZodiacSuiteTest is Test {
         sys.redeem(1);
         assertEq(minter.balanceOf(alice), 222e18);
         assertEq(cv.balanceOf(alice), 222e18);
-        assertEq(fuser.balanceOf(alice), 222e18);
+        assertEq(fuser.balanceOf(alice), 69e18);
         assertEq(z.balanceOf(alice), 1e18);
         assertEq(z.totalSupply(), 1e18);
     }
@@ -230,7 +234,7 @@ contract ZodiacSuiteTest is Test {
         vm.warp(vm.getBlockTimestamp() + 1 days);
         vm.prank(alice);
         sys.redeem(1);
-        assertEq(fuser.balanceOf(alice), 222e18);
+        assertEq(fuser.balanceOf(alice), 69e18);
     }
 
     function test_TransferDoesNotBypassAge_MixedLots() public {
@@ -338,6 +342,8 @@ contract ZodiacSuiteTest is Test {
         assertEq(cv.balanceOf(address(sys)), 0);
         assertEq(fuser.balanceOf(address(sys)), 0);
         assertEq(minter.balanceOf(alice) + minter.balanceOf(bob), REQ);
+        assertEq(cv.balanceOf(alice) + cv.balanceOf(bob), REQ);
+        assertEq(fuser.balanceOf(alice) + fuser.balanceOf(bob), FREQ);
         assertEq(aqi.balanceOf(DEAD), 2222 * 222_222e18);
         // redeemed ZODIAC never frees cap room
         vm.prank(carol);
@@ -358,8 +364,8 @@ contract ZodiacSuiteTest is Test {
         assertEq(outstanding, 60);
         assertGe(minter.balanceOf(address(sys)), outstanding * 222e18);
         assertGe(cv.balanceOf(address(sys)), outstanding * 222e18);
-        assertGe(fuser.balanceOf(address(sys)), outstanding * 222e18);
-        assertEq(fuser.balanceOf(address(sys)), REQ - 50 * 222e18); // 50 redeemed
+        assertGe(fuser.balanceOf(address(sys)), outstanding * 69e18);
+        assertEq(fuser.balanceOf(address(sys)), FREQ - 50 * 69e18); // 50 redeemed
     }
 
     // ------------------------------------------------------------ reentrancy

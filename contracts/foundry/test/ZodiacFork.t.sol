@@ -21,6 +21,7 @@ contract ZodiacForkTest is Test {
     address constant FUSER = 0x2E4F88000eEbc128A2747064fE8b082e992d91fb;
     address constant DEAD = 0x000000000000000000000000000000000000dEaD;
     uint256 constant REQ = 493_284e18;
+    uint256 constant FREQ = 153_318e18;
 
     ZodiacSystem sys;
     ZodiacToken z;
@@ -44,29 +45,29 @@ contract ZodiacForkTest is Test {
     function test_Fork_PreloadStartMintRedeem_NoTax() public {
         deal(MINTER, owner, REQ);
         deal(CV, owner, REQ);
-        deal(FUSER, owner, REQ);
+        deal(FUSER, owner, FREQ);
         deal(AQI, user, 222_222e18 * 2);
         assertEq(IERC20Z(MINTER).balanceOf(owner), REQ, "deal minter");
         assertEq(IERC20Z(CV).balanceOf(owner), REQ, "deal cv");
-        assertEq(IERC20Z(FUSER).balanceOf(owner), REQ, "deal fuser");
+        assertEq(IERC20Z(FUSER).balanceOf(owner), FREQ, "deal fuser");
         assertEq(IERC20Z(AQI).balanceOf(user), 444_444e18, "deal aqi");
 
         vm.startPrank(owner);
         IERC20Z(MINTER).approve(address(sys), REQ);
         IERC20Z(CV).approve(address(sys), REQ);
-        IERC20Z(FUSER).approve(address(sys), REQ);
+        IERC20Z(FUSER).approve(address(sys), FREQ);
         vm.expectRevert("reserve not fully funded");
         sys.start();
         sys.fund(MINTER, REQ);
         sys.fund(CV, REQ);
-        sys.fund(FUSER, REQ);
+        sys.fund(FUSER, FREQ);
         sys.start();
         vm.stopPrank();
 
         (uint256 m, uint256 c, uint256 f) = sys.reserveBalances();
         assertEq(m, REQ);
         assertEq(c, REQ);
-        assertEq(f, REQ);
+        assertEq(f, FREQ);
 
         uint256 deadBefore = IERC20Z(AQI).balanceOf(DEAD);
         uint256 supplyBefore = IERC20Z(AQI).totalSupply();
@@ -87,11 +88,11 @@ contract ZodiacForkTest is Test {
         sys.redeem(1);
         assertEq(IERC20Z(MINTER).balanceOf(user), 222e18, "minter payout exact");
         assertEq(IERC20Z(CV).balanceOf(user), 222e18, "cv payout exact");
-        assertEq(IERC20Z(FUSER).balanceOf(user), 222e18, "fuser payout exact");
+        assertEq(IERC20Z(FUSER).balanceOf(user), 69e18, "fuser payout exact");
         (m, c, f) = sys.reserveBalances();
         assertEq(m, REQ - 222e18);
         assertEq(c, REQ - 222e18);
-        assertEq(f, REQ - 222e18);
+        assertEq(f, FREQ - 69e18);
     }
 
     function test_Fork_PlainTransfersHaveNoTax() public {
