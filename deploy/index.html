@@ -97,11 +97,8 @@
       
     <div class="card">
       <h2>Step 5 — Deploy AQIMarketplace (Trustless ERC-721 Marketplace)</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Non-custodial ERC-721 marketplace (supports <code>.aqi</code> Names &amp; any PulseChain ERC-721). Sellers keep NFTs in their wallet until purchased; buyers pay in PLS, AQI, pDAI, or DAI. No admin, no pause, no withdrawals, immutable fee.</p>
+      <p style="color:var(--muted);font-size:0.86rem;"><strong>Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs)</strong>. Non-custodial ERC-721 marketplace. Sellers keep NFTs in their wallet until purchased; buyers pay in PLS, AQI, pDAI, or DAI. 2.5% of every sale buys and burns AQI. Listings expire after 90 days. No .aqi name required. No pause, no withdrawals, immutable fees, no upgrade path.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
-        <label style="font-size:0.84rem;color:var(--muted);">Immutable Fee (bps, 100 = 1%, 0 = free, max 500):
-          <input id="mktFeeBpsInput" type="number" min="0" max="500" value="100" style="width:76px;background:#080818;color:#fff;border:1px solid #1838C8;border-radius:8px;padding:6px;margin-left:6px;">
-        </label>
         <button id="deployMktBtn" class="btn btn-sm">Deploy AQIMarketplace</button>
       </div>
       <input id="mktAddrInput" type="text" placeholder="Deployed AQIMarketplace address (0x…)" style="width:100%;background:#080818;color:#68E8F8;border:1px solid #1838C8;border-radius:10px;padding:9px;font-family:monospace;font-size:0.84rem;">
@@ -112,7 +109,7 @@
   </div>
 
   <script src="../dex/config.js"></script>
-  <script src="./artifacts.js"></script>
+  <script src="./artifacts.js?v=aqi-market2"></script>
   <script>
     const C = window.AQI_CONFIG;
     const A = window.AQI_ARTIFACTS;
@@ -234,11 +231,9 @@
     if ($("deployMktBtn")) $("deployMktBtn").addEventListener("click", async () => {
       try {
         if (!signer) await connect();
-        const feeBps = Math.max(0, Math.min(500, parseInt($("mktFeeBpsInput").value || "100", 10)));
-        const feeRecip = feeBps > 0 ? await signer.getAddress() : ethers.ZeroAddress;
-        log("Deploying AQIMarketplace (immutable fee " + (feeBps / 100).toFixed(2) + "%)...");
+        log("Deploying AQIMarketplace (immutable fees; 2.5% of every sale buys and burns AQI)...");
         const f = new ethers.ContractFactory(A.AQIMarketplace.abi, A.AQIMarketplace.bytecode, signer);
-        const c = await f.deploy(feeRecip, feeBps);
+        const c = await f.deploy(ethers.ZeroAddress);
         log("Tx sent: " + c.deploymentTransaction().hash);
         await c.waitForDeployment();
         const addr = await c.getAddress();

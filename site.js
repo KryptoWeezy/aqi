@@ -17,6 +17,10 @@
 
   const MKT_ABI = [
     "function list(address nft, uint256 tokenId, address paymentToken, uint256 price) external returns (uint256)",
+    "function isNFTAllowed(address nft, uint256 tokenId) external view returns (bool)",
+    "function expire(uint256 listingId) external",
+    "function flushBurn(address token) external returns (uint256)",
+    "function pendingBurn(address token) external view returns (uint256)",
     "function cancel(uint256 listingId) external",
     "function buy(uint256 listingId) external payable",
     "function isListingExecutable(uint256 listingId) external view returns (bool)",
@@ -340,7 +344,7 @@
     const lBody = $("mktListingsBody");
     if (lBody) {
       if (!active.length) {
-        lBody.innerHTML = '<tr><td colspan="5" class="muted">No active listings right now. List an ERC-721 or .aqi name above!</td></tr>';
+        lBody.innerHTML = '<tr><td colspan="5" class="muted">No active listings right now. List an .aqi name or an AQI-linked NFT above!</td></tr>';
       } else {
         lBody.innerHTML = active.map((l) => {
           const id = l.args.listingId.toString();
@@ -350,7 +354,7 @@
           const actionBtn = isSeller
             ? `<button class="btn btn-sm btn-ghost" data-mkt-cancel="${id}">Cancel</button>`
             : `<button class="btn btn-sm" data-mkt-buy="${id}" data-mkt-pay="${l.args.paymentToken}" data-mkt-price="${l.args.price.toString()}">Buy</button>`;
-          const nftLabel = l.args.nft.toLowerCase() === AQINS.toLowerCase() ? ".aqi Name" : shortAddr(l.args.nft);
+          const nftLabel = marketplaceNFTLabel(l.args.nft);
           return `<tr>
             <td>#${id}</td>
             <td><strong>${nftLabel}</strong> #${l.args.tokenId.toString()}</td>
@@ -370,7 +374,7 @@
         sBody.innerHTML = [...soldLogs].reverse().slice(0, 30).map((l) => {
           const sym = PAYMENT_LABELS[l.args.paymentToken.toLowerCase()] || shortAddr(l.args.paymentToken);
           const priceStr = fmtNum(Number(ethers.formatUnits(l.args.price, 18)), 4) + " " + sym;
-          const nftLabel = l.args.nft.toLowerCase() === AQINS.toLowerCase() ? ".aqi Name" : shortAddr(l.args.nft);
+          const nftLabel = marketplaceNFTLabel(l.args.nft);
           return `<tr>
             <td>#${l.args.listingId.toString()}</td>
             <td><strong>${nftLabel}</strong> #${l.args.tokenId.toString()}</td>
@@ -383,6 +387,56 @@
     }
   }
 
+  function marketplaceNFTLabel(nft) {
+    const a = nft.toLowerCase();
+    if (a === AQINS.toLowerCase()) return ".aqi Name";
+    if (a === "0x192c6e00cbb371a9d8863c9b5f805b8f9103dde5") return "AQI Card";
+    if (a === "0x21d32798d2cb14b2c2c64fd5c319fc674a7b5611") return "FUSEReserve";
+    if (a === "0x87fa4f1403a01b82cbc8e1d147f3e945679373fb") return "Conviction Position";
+    return "AQI NFT " + shortAddr(nft);
+  }
+
+  async function requireAQIMarketplaceNFT(addr, nft, tokenId) {
+    const mkt = new ethers.Contract(addr, MKT_ABI, signer);
+    if (!(await mkt.isNFTAllowed(nft, tokenId))) {
+      throw new Error("Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs).");
+    }
+  }
+
+  $("mktCollection")?.addEventListener("change", () => {
+    $("mktNftAddr").value = $("mktCollection").value;
+    if (!$("mktCollection").value) $("mktNftAddr").focus();
+  });
+
+  async function marketplacePublicAction(kind, value) {
+    const addr = getMarketplaceAddress();
+    if (!addr) { setText("mktPublicMsg", "Marketplace contract is launching soon."); return; }
+    try {
+      if (!signer) await connectWallet();
+      if (!signer) return;
+      const mkt = new ethers.Contract(addr, MKT_ABI, signer);
+      let tx;
+      if (kind === "flush") {
+        const pending = await mkt.pendingBurn(value);
+        if (pending === 0n) { setText("mktPublicMsg", "No queued burn funds for " + PAYMENT_LABELS[value.toLowerCase()] + "."); return; }
+        setText("mktPublicMsg", "Buying and burning AQI…");
+        tx = await mkt.flushBurn(value);
+      } else {
+        if (!/^[0-9]+$/.test(value)) throw new Error("Enter a listing ID.");
+        setText("mktPublicMsg", "Cleaning up expired listing…");
+        tx = await mkt.expire(BigInt(value));
+      }
+      await tx.wait();
+      setText("mktPublicMsg", kind === "flush" ? "AQI burn confirmed." : "Expired listing cleaned up.");
+      loadMarketplace();
+    } catch (e) { setText("mktPublicMsg", "Error: " + (e.shortMessage || e.message)); }
+  }
+
+  document.querySelectorAll("[data-mkt-flush]").forEach((btn) => {
+    btn.addEventListener("click", () => marketplacePublicAction("flush", btn.dataset.mktFlush));
+  });
+  $("mktExpireBtn")?.addEventListener("click", () => marketplacePublicAction("expire", $("mktExpireId").value.trim()));
+
   $("mktRefreshBtn")?.addEventListener("click", () => loadMarketplace().catch(() => {}));
 
   $("mktApproveBtn")?.addEventListener("click", async () => {
@@ -393,6 +447,7 @@
     try {
       const nft = new ethers.Contract($("mktNftAddr").value.trim(), ERC721_ABI, signer);
       const tokenId = BigInt($("mktTokenId").value.trim());
+      await requireAQIMarketplaceNFT(addr, $("mktNftAddr").value.trim(), tokenId);
       setText("mktActionMsg", "Sending NFT approval…");
       const tx = await nft.approve(addr, tokenId);
       await tx.wait();
@@ -412,6 +467,7 @@
       const tokenId = BigInt($("mktTokenId").value.trim());
       const pay = $("mktCurrency").value;
       const price = ethers.parseUnits($("mktPrice").value.trim(), 18);
+      await requireAQIMarketplaceNFT(addr, nftAddr, tokenId);
       setText("mktActionMsg", "Creating listing on-chain…");
       const tx = await mkt.list(nftAddr, tokenId, pay, price);
       await tx.wait();
