@@ -15,11 +15,16 @@
     "0xefd766ccb38eaf1dfd701853bfce31359239f305": "DAI"
   };
 
+  const MKT_ROUTER = "0x165C3410fC91EF562C50559f7d2289fEbed552d9";
+  const MKT_ROUTER_ABI = ["function getAmountsOut(uint256 amountIn, address[] path) external view returns (uint256[] memory)"];
   const MKT_ABI = [
     "function list(address nft, uint256 tokenId, address paymentToken, uint256 price) external returns (uint256)",
     "function isNFTAllowed(address nft, uint256 tokenId) external view returns (bool)",
     "function expire(uint256 listingId) external",
-    "function flushBurn(address token) external returns (uint256)",
+    "function flushBurn(address token, uint256 minAqiOut, uint256 deadline, uint256 amount) external returns (uint256)",
+    "function nextFlushAmount(address token) external view returns (uint256)",
+    "function burnPath(address token) external view returns (address[])",
+    "function flushFloor(address token) external view returns (uint256)",
     "function pendingBurn(address token) external view returns (uint256)",
     "function cancel(uint256 listingId) external",
     "function buy(uint256 listingId, uint256 expectedPrice, address expectedPaymentToken, uint256 expectedNonce) external payable",
@@ -339,12 +344,16 @@
     const execFlags = await Promise.all(
       activeCandidates.map((l) => mkt.isListingExecutable(l.args.listingId).catch(() => false))
     );
-    const active = activeCandidates.filter((_, i) => execFlags[i]);
+    const allActive = activeCandidates.filter((_, i) => execFlags[i]);
+    const buyFilter = $("mktBuyCurrency") ? $("mktBuyCurrency").value : AQI;
+    const active = allActive.filter((l) => buyFilter === "all" || l.args.paymentToken.toLowerCase() === buyFilter.toLowerCase());
+    active.sort((a, b) => Number(b.args.paymentToken.toLowerCase() === AQI.toLowerCase()) - Number(a.args.paymentToken.toLowerCase() === AQI.toLowerCase()));
+    showBurnQueue();
 
     const lBody = $("mktListingsBody");
     if (lBody) {
       if (!active.length) {
-        lBody.innerHTML = '<tr><td colspan="5" class="muted">No active listings right now. List an .aqi name or an AQI-linked NFT above!</td></tr>';
+        lBody.innerHTML = '<tr><td colspan="5" class="muted">No active listings in this currency right now. Choose another currency above, or list an .aqi name or an AQI-linked NFT.</td></tr>';
       } else {
         lBody.innerHTML = active.map((l) => {
           const id = l.args.listingId.toString();
@@ -359,7 +368,7 @@
             <td>#${id}</td>
             <td><strong>${nftLabel}</strong> #${l.args.tokenId.toString()}</td>
             <td class="mono">${shortAddr(l.args.seller)}</td>
-            <td><strong>${priceStr}</strong></td>
+            <td><strong>${priceStr}</strong>${l.args.paymentToken.toLowerCase() === AQI.toLowerCase() ? '<div style="margin-top:5px;color:#ffd76a;font-size:.8rem;font-weight:700;">Pay in AQI, burn instantly 🔥</div>' : ''}</td>
             <td>${actionBtn}</td>
           </tr>`;
         }).join("");
@@ -408,19 +417,80 @@
     if (!$("mktCollection").value) $("mktNftAddr").focus();
   });
 
+  async function readBurnQuote(mkt, readProvider, value) {
+    const pending = await mkt.pendingBurn(value);
+    if (pending === 0n) return { pending, amount: 0n };
+    const [amount, path, floor] = await Promise.all([mkt.nextFlushAmount(value), mkt.burnPath(value), mkt.flushFloor(value)]);
+    if (amount === 0n) return { pending, amount };
+    const router = new ethers.Contract(MKT_ROUTER, MKT_ROUTER_ABI, readProvider);
+    const amounts = await router.getAmountsOut(amount, Array.from(path));
+    const quote = BigInt(amounts[amounts.length - 1]);
+    let minimum = (quote * 98n) / 100n;
+    if (minimum < floor) minimum = floor;
+    if (minimum === 0n) minimum = 1n;
+    return { pending, amount, quote, minimum, floor };
+  }
+
+  function burnAmountText(amount, value) {
+    return fmtNum(Number(ethers.formatUnits(amount, 18)), 6) + " " + (PAYMENT_LABELS[value.toLowerCase()] || "");
+  }
+
+  async function showBurnQueue(autoSelect = false) {
+    const preview = $("mktFlushPreview");
+    const select = $("mktFlushCurrency");
+    const addr = getMarketplaceAddress();
+    if (!preview || !select || !/^0x[0-9a-fA-F]{40}$/.test(addr)) return;
+    try {
+      const p = await getReadProvider();
+      if (!p) return;
+      const mkt = new ethers.Contract(addr, MKT_ABI, p);
+      if (autoSelect) {
+        const options = Array.from(select.options).map((o) => o.value);
+        const balances = await Promise.all(options.map((v) => mkt.pendingBurn(v)));
+        const i = balances.findIndex((b) => b > 0n);
+        if (i >= 0) select.value = options[i];
+      }
+      const value = select.value;
+      const q = await readBurnQuote(mkt, p, value);
+      if (select.value !== value) return;
+      if (q.pending === 0n) {
+        preview.textContent = "No queued burn funds for " + PAYMENT_LABELS[value.toLowerCase()] + ".";
+      } else if (q.amount === 0n) {
+        preview.textContent = "Queued: " + burnAmountText(q.pending, value) + ". Pool liquidity is currently unavailable.";
+      } else if (q.floor === 0n) {
+        preview.textContent = "Queued: " + burnAmountText(q.pending, value) + ". The price history is warming up; flushing becomes available 30 minutes after marketplace deployment.";
+      } else {
+        preview.textContent = "Queued: " + burnAmountText(q.pending, value) + " · This flush: " + burnAmountText(q.amount, value) +
+          " → about " + fmtNum(Number(ethers.formatUnits(q.quote, 18)), 4) + " AQI · Minimum burn: " +
+          fmtNum(Number(ethers.formatUnits(q.minimum, 18)), 4) + " AQI";
+      }
+    } catch (e) {
+      preview.textContent = "Unable to load the live burn quote. " + (e.shortMessage || e.message || "");
+    }
+  }
+
   async function marketplacePublicAction(kind, value) {
     const addr = getMarketplaceAddress();
     if (!addr) { setText("mktPublicMsg", "Marketplace contract is launching soon."); return; }
+    const flushBtn = $("mktFlushBtn");
+    if (kind === "flush" && flushBtn && flushBtn.disabled) return;
     try {
+      if (kind === "flush" && flushBtn) flushBtn.disabled = true;
       if (!signer) await connectWallet();
       if (!signer) return;
       const mkt = new ethers.Contract(addr, MKT_ABI, signer);
       let tx;
       if (kind === "flush") {
-        const pending = await mkt.pendingBurn(value);
-        if (pending === 0n) { setText("mktPublicMsg", "No queued burn funds for " + PAYMENT_LABELS[value.toLowerCase()] + "."); return; }
-        setText("mktPublicMsg", "Buying and burning AQI…");
-        tx = await mkt.flushBurn(value);
+        setText("mktPublicMsg", "Getting a live quote…");
+        const q = await readBurnQuote(mkt, signer.provider, value);
+        if (q.pending === 0n) { setText("mktPublicMsg", "No queued burn funds for " + PAYMENT_LABELS[value.toLowerCase()] + "."); return; }
+        if (q.amount === 0n) throw new Error("Pool liquidity is currently unavailable.");
+        if (q.floor === 0n) throw new Error("The 30-minute price history is still warming up. Try again shortly.");
+        if (q.quote < q.floor) throw new Error("The live price is below the time-weighted protection floor. The burn funds remain queued; try again later.");
+        const block = await signer.provider.getBlock("latest");
+        const deadline = BigInt(block.timestamp + 5 * 60);
+        setText("mktPublicMsg", "Buying and burning at least " + fmtNum(Number(ethers.formatUnits(q.minimum, 18)), 4) + " AQI…");
+        tx = await mkt.flushBurn(value, q.minimum, deadline, q.amount);
       } else {
         if (!/^[0-9]+$/.test(value)) throw new Error("Enter a listing ID.");
         setText("mktPublicMsg", "Cleaning up expired listing…");
@@ -430,10 +500,22 @@
       setText("mktPublicMsg", kind === "flush" ? "AQI burn confirmed." : "Expired listing cleaned up.");
       loadMarketplace();
     } catch (e) { setText("mktPublicMsg", "Error: " + (e.shortMessage || e.message)); }
+    finally {
+      if (kind === "flush" && flushBtn) flushBtn.disabled = false;
+    }
   }
 
-  document.querySelectorAll("[data-mkt-flush]").forEach((btn) => {
-    btn.addEventListener("click", () => marketplacePublicAction("flush", btn.dataset.mktFlush));
+  $("mktFlushBtn")?.addEventListener("click", () => marketplacePublicAction("flush", $("mktFlushCurrency").value));
+  $("mktFlushCurrency")?.addEventListener("change", () => showBurnQueue());
+  $("mktBuyCurrency")?.addEventListener("change", () => loadMarketplace().catch((e) => toast(e.shortMessage || e.message)));
+  if ($("mktCurrency")) $("mktCurrency").value = AQI;
+  if ($("mktBuyCurrency")) $("mktBuyCurrency").value = AQI;
+  let burnQueueInitialized = false;
+  document.querySelectorAll('[data-tab="marketplace"], [data-tab-link="marketplace"]').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showBurnQueue(!burnQueueInitialized);
+      burnQueueInitialized = true;
+    });
   });
   $("mktExpireBtn")?.addEventListener("click", () => marketplacePublicAction("expire", $("mktExpireId").value.trim()));
 

@@ -88,6 +88,33 @@ contract AQIMarketplace {
     /// @notice True once the deployer has permanently given up addCollection/addVerifier.
     bool public deployerRenounced;
 
+    // ---- Burn limits (immutable) ----
+    // Fixed ceilings are about four times 0.5% of the PulseX V2 pools at deployment on 2027-01-01.
+    // pDAI and DAI are not equal in value on PulseX, so each token has its own ceiling.
+    uint256 public constant MAX_FLUSH_PLS = 1_000 ether;
+    uint256 public constant MAX_FLUSH_PDAI = 300 ether;
+    uint256 public constant MAX_FLUSH_DAI = 0.3 ether;
+    /// @notice Each flush is also limited to 0.5% of the input reserve of every pool on the route.
+    uint256 public constant MAX_FLUSH_POOL_BPS = 50;
+    /// @notice Caller minimum must be at least 90% of the time-weighted quote.
+    uint256 public constant FLUSH_FLOOR_BPS = 9_000;
+    uint256 public constant TWAP_WINDOW = 30 minutes;
+    uint256 public constant MAX_FLUSH_DEADLINE = 30 minutes;
+
+    address public constant PAIR_WPLS_AQI = 0xeD56dff45E813199164071d42Cb1E881933F55f4;
+    address public constant PAIR_PDAI_AQI = 0x45288EB1C40E952B0c08410D29140411Db06885B;
+    address public constant PAIR_DAI_PDAI = 0xfC64556FAA683e6087F425819C7Ca3C558e13aC1;
+    address public constant PAIR_DAI_WPLS = 0x146E1f1e060e5b5016Db0D118D2C5a11A240ae32;
+
+    /// @notice PulseX V2 pairs accumulate time-weighted prices. Indices: 0 WPLS->AQI, 1 PDAI->AQI, 2 DAI->PDAI, 3 DAI->WPLS.
+    struct BurnOracle {
+        uint256 cumulative;
+        uint64 timestamp;
+        uint256 twap; // Q112: output tokens per input token
+        bool initialized;
+    }
+    mapping(uint256 => BurnOracle) public burnOracle;
+
     event VerifierAdded(address indexed nft, Platform platform, address indexed verifier);
     event DeployerRenounced(address indexed deployer);
 
@@ -134,6 +161,7 @@ contract AQIMarketplace {
 
     /// @param _opsRecipient Immutable recipient; address(0) uses the deployer.
     constructor(address _opsRecipient) {
+        require(WPLS > AQI && PDAI > AQI && DAI > PDAI && DAI > WPLS, "pair order");
         deployer = msg.sender;
         opsRecipient = _opsRecipient == address(0) ? msg.sender : _opsRecipient;
         _addCollection(AQINS, 0);
@@ -144,6 +172,7 @@ contract AQIMarketplace {
         emit VerifierAdded(AQUARIUS_CARDS, Platform.SharedCollections, AQUARIUS_COLLECTION_REGISTRY);
         emit VerifierAdded(MINTER_RESERVE, Platform.MinterReserve, address(0));
         emit VerifierAdded(CONVICTION_VAULT, Platform.ConvictionVault, address(0));
+        for (uint256 i = 0; i < 4; i++) _updateOracle(i);
     }
 
     /// @notice Permanently give up the deployer's only powers (addCollection and addVerifier). Cannot be undone.
@@ -372,7 +401,7 @@ contract AQIMarketplace {
         emit Sold(listingId, seller, msg.sender, nft, tokenId, paymentToken, price, fee);
     }
 
-    /// @notice Best current PulseX V2 route from the payment token to AQI.
+    /// @notice Route from the payment token to AQI. For DAI, chooses the route expected to burn the most AQI within its cap.
     function burnPath(address token) public view returns (address[] memory path) {
         require(token == PLS || token == PDAI || token == DAI, "unsupported flush token");
         if (token == DAI) {
@@ -380,7 +409,17 @@ contract AQIMarketplace {
             viaPDAI[0] = DAI; viaPDAI[1] = PDAI; viaPDAI[2] = AQI;
             address[] memory viaWPLS = new address[](3);
             viaWPLS[0] = DAI; viaWPLS[1] = WPLS; viaWPLS[2] = AQI;
-            uint256 amount = pendingBurn[DAI] == 0 ? 1e18 : pendingBurn[DAI];
+            uint256 amount = pendingBurn[DAI] == 0 ? MAX_FLUSH_DAI : pendingBurn[DAI];
+            if (amount > MAX_FLUSH_DAI) amount = MAX_FLUSH_DAI;
+            uint256 amountA = amount;
+            uint256 amountB = amount;
+            uint256 limitA = _poolLimit(viaPDAI);
+            uint256 limitB = _poolLimit(viaWPLS);
+            if (amountA > limitA) amountA = limitA;
+            if (amountB > limitB) amountB = limitB;
+            uint256 a = _pathTwap(amountA, viaPDAI);
+            uint256 b = _pathTwap(amountB, viaWPLS);
+            if (a > 0 || b > 0) return a >= b ? viaPDAI : viaWPLS;
             return _quote(amount, viaPDAI) >= _quote(amount, viaWPLS) ? viaPDAI : viaWPLS;
         }
         path = new address[](2);
@@ -388,30 +427,86 @@ contract AQIMarketplace {
         path[1] = AQI;
     }
 
-    /// @notice Anyone may swap one queued payment token into AQI and send all purchased AQI to the dead address.
-    function flushBurn(address token) external nonReentrant returns (uint256 aqiBurned) {
-        require(token == PLS || token == PDAI || token == DAI, "unsupported flush token");
-        uint256 amount = pendingBurn[token];
-        require(amount > 0, "nothing to flush");
-        address[] memory path = burnPath(token);
-        uint256 quoted = IPulseXV2Router(PULSEX_V2_ROUTER).getAmountsOut(amount, path)[path.length - 1];
-        require(quoted > 0, "zero quote");
-        uint256 minOut = (quoted * 90) / 100; // maximum 10% slippage
-        if (minOut == 0) minOut = 1;
+    /// @notice Fixed maximum amount of one payment token per flush.
+    function maxFlush(address token) public pure returns (uint256) {
+        if (token == PLS) return MAX_FLUSH_PLS;
+        if (token == PDAI) return MAX_FLUSH_PDAI;
+        if (token == DAI) return MAX_FLUSH_DAI;
+        revert("unsupported flush token");
+    }
 
-        pendingBurn[token] = 0;
+    /// @notice Amount the next flush will swap: the queued amount, limited by the fixed maximum and by 0.5% of each pool.
+    function nextFlushAmount(address token) public view returns (uint256 amount) {
+        uint256 limit = maxFlush(token);
+        amount = pendingBurn[token];
+        if (amount == 0) return 0;
+        if (amount > limit) amount = limit;
+        address[] memory path = burnPath(token);
+        uint256 poolLimit = _poolLimit(path);
+        if (amount > poolLimit) amount = poolLimit;
+    }
+
+    /// @notice Lowest minAqiOut accepted for the next flush: 90% of the time-weighted quote.
+    function flushFloor(address token) public view returns (uint256 floor) {
+        uint256 amount = nextFlushAmount(token);
+        if (amount == 0) return 0;
+        uint256 twapQuote = _pathTwap(amount, burnPath(token));
+        if (twapQuote == 0) return 0;
+        floor = (twapQuote * FLUSH_FLOOR_BPS) / BPS_DENOMINATOR;
+        if (floor == 0) floor = 1;
+    }
+
+    /// @notice Time-weighted quote for the next flush, in AQI. Zero while the oracle is warming up.
+    function flushTwapQuote(address token) external view returns (uint256) {
+        uint256 amount = nextFlushAmount(token);
+        if (amount == 0) return 0;
+        return _pathTwap(amount, burnPath(token));
+    }
+
+    /// @notice Anyone may record new time-weighted price observations. Updates only observations at least 30 minutes old.
+    function updateBurnOracle() external {
+        for (uint256 i = 0; i < 4; i++) _updateOracle(i);
+    }
+
+    /// @notice Anyone may swap a capped amount of one queued payment token into AQI and send all purchased AQI to the dead address.
+    /// @dev The floor uses PulseX V2 cumulative prices over at least 30 minutes, which a trade in the same block cannot change.
+    ///      For the first 30 minutes after deployment no time-weighted price exists, and flushing waits; sales are unaffected.
+    ///      The website additionally quotes live and sets minAqiOut at 2% slippage.
+    /// @param minAqiOut Minimum AQI to receive. Passed to the router as amountOutMin.
+    /// @param deadline Last timestamp at which this flush may execute, at most 30 minutes ahead.
+    /// @param amount Exact input quoted by the caller. Prevents a front-runner or a new sale from increasing the swap above the quoted amount.
+    function flushBurn(address token, uint256 minAqiOut, uint256 deadline, uint256 amount) external nonReentrant returns (uint256 aqiBurned) {
+        require(token == PLS || token == PDAI || token == DAI, "unsupported flush token");
+        require(block.timestamp <= deadline, "flush expired");
+        require(deadline <= block.timestamp + MAX_FLUSH_DEADLINE, "deadline too far");
+        require(minAqiOut > 0, "zero min output");
+        require(pendingBurn[token] > 0, "nothing to flush");
+
+        address[] memory path = burnPath(token);
+        uint256 allowed = nextFlushAmount(token);
+        require(amount > 0, "zero flush amount");
+        require(amount <= allowed, "flush amount exceeds limit");
+        uint256 twapQuote = _pathTwap(amount, path);
+        require(twapQuote > 0, "burn oracle warming up");
+        uint256 floor = (twapQuote * FLUSH_FLOOR_BPS) / BPS_DENOMINATOR;
+        if (floor == 0) floor = 1;
+        require(minAqiOut >= floor, "min output below floor");
+
+        for (uint256 i = 0; i < path.length - 1; i++) _updateOracle(_hopIndex(path[i], path[i + 1]));
+
+        pendingBurn[token] -= amount;
         uint256 aqiBefore = _bal(AQI, address(this));
         uint256 inputBefore = token == PLS ? address(this).balance : _bal(token, address(this));
         require(inputBefore >= amount, "insufficient queued balance");
 
         if (token == PLS) {
             IPulseXV2Router(PULSEX_V2_ROUTER).swapExactETHForTokens{value: amount}(
-                minOut, path, address(this), block.timestamp
+                minAqiOut, path, address(this), deadline
             );
         } else {
             _approve(token, PULSEX_V2_ROUTER, amount);
             IPulseXV2Router(PULSEX_V2_ROUTER).swapExactTokensForTokens(
-                amount, minOut, path, address(this), block.timestamp
+                amount, minAqiOut, path, address(this), deadline
             );
         }
 
@@ -420,13 +515,99 @@ contract AQIMarketplace {
         uint256 aqiAfter = _bal(AQI, address(this));
         require(aqiAfter > aqiBefore, "no AQI received");
         aqiBurned = aqiAfter - aqiBefore;
-        require(aqiBurned >= minOut, "slippage exceeded");
+        require(aqiBurned >= minAqiOut, "slippage exceeded");
 
         uint256 deadBefore = _bal(AQI, DEAD);
         (bool ok, bytes memory data) = AQI.call(abi.encodeWithSignature("transfer(address,uint256)", DEAD, aqiBurned));
         require(ok && (data.length == 0 || (data.length >= 32 && abi.decode(data, (bool)))), "AQI burn transfer failed");
         require(_bal(AQI, DEAD) - deadBefore == aqiBurned, "AQI burn short");
         emit AQIBurned(token, amount, aqiBurned);
+    }
+
+    function _hopIndex(address input, address output) internal pure returns (uint256) {
+        if (input == WPLS && output == AQI) return 0;
+        if (input == PDAI && output == AQI) return 1;
+        if (input == DAI && output == PDAI) return 2;
+        if (input == DAI && output == WPLS) return 3;
+        revert("unsupported flush route");
+    }
+
+    /// @dev Reads a pair's reserves and cumulative price in the burn direction.
+    ///      In all four pairs the burn input token has the higher address, so it is token1.
+    function _pairData(uint256 i) internal view returns (bool ok, uint256 reserveIn, uint256 reserveOut, uint256 cumulative) {
+        address pair = i == 0 ? PAIR_WPLS_AQI : i == 1 ? PAIR_PDAI_AQI : i == 2 ? PAIR_DAI_PDAI : PAIR_DAI_WPLS;
+        if (pair.code.length == 0) return (false, 0, 0, 0);
+        (bool okR, bytes memory r) = pair.staticcall(abi.encodeWithSignature("getReserves()"));
+        (bool okC, bytes memory c) = pair.staticcall(abi.encodeWithSignature("price1CumulativeLast()"));
+        if (!okR || !okC || r.length < 96 || c.length < 32) return (false, 0, 0, 0);
+        uint112 r0;
+        uint112 r1;
+        uint32 last;
+        (r0, r1, last) = abi.decode(r, (uint112, uint112, uint32));
+        if (r0 == 0 || r1 == 0) return (false, 0, 0, 0);
+        reserveIn = r1;
+        reserveOut = r0;
+        cumulative = abi.decode(c, (uint256));
+        uint32 elapsed = uint32(block.timestamp) - last;
+        unchecked {
+            cumulative += ((reserveOut << 112) / reserveIn) * elapsed;
+        }
+        ok = true;
+    }
+
+    function _twap(uint256 i) internal view returns (uint256) {
+        BurnOracle storage o = burnOracle[i];
+        if (!o.initialized) return 0;
+        uint256 elapsed = block.timestamp - o.timestamp;
+        if (elapsed < TWAP_WINDOW) return o.twap;
+        (bool ok, , , uint256 cumulative) = _pairData(i);
+        if (!ok) return 0;
+        unchecked {
+            return (cumulative - o.cumulative) / elapsed;
+        }
+    }
+
+    function _updateOracle(uint256 i) internal {
+        BurnOracle storage o = burnOracle[i];
+        if (o.initialized && block.timestamp - o.timestamp < TWAP_WINDOW) return;
+        (bool ok, , , uint256 cumulative) = _pairData(i);
+        if (!ok) return;
+        if (o.initialized) {
+            unchecked {
+                o.twap = (cumulative - o.cumulative) / (block.timestamp - o.timestamp);
+            }
+        }
+        o.cumulative = cumulative;
+        o.timestamp = uint64(block.timestamp);
+        o.initialized = true;
+    }
+
+    function _pathTwap(uint256 amount, address[] memory path) internal view returns (uint256) {
+        for (uint256 i = 0; i < path.length - 1; i++) {
+            uint256 price = _twap(_hopIndex(path[i], path[i + 1]));
+            if (price == 0) return 0;
+            amount = (amount * price) >> 112;
+        }
+        return amount;
+    }
+
+    /// @dev Smallest 0.5%-of-reserve limit across the route, expressed in the first token.
+    function _poolLimit(address[] memory path) internal view returns (uint256 limit) {
+        uint256 first = _hopIndex(path[0], path[1]);
+        (bool ok, uint256 reserveIn, uint256 reserveOut, ) = _pairData(first);
+        if (!ok) return 0;
+        limit = (reserveIn * MAX_FLUSH_POOL_BPS) / BPS_DENOMINATOR;
+        if (path.length == 3) {
+            uint256 second = _hopIndex(path[1], path[2]);
+            (bool ok2, uint256 reserveIn2, , ) = _pairData(second);
+            if (!ok2) return 0;
+            uint256 secondLimit = (reserveIn2 * MAX_FLUSH_POOL_BPS) / BPS_DENOMINATOR;
+            uint256 price = _twap(first);
+            if (price == 0) price = (reserveOut << 112) / reserveIn;
+            if (price == 0) return 0;
+            uint256 converted = (secondLimit << 112) / price;
+            if (converted < limit) limit = converted;
+        }
     }
 
     function _quote(uint256 amount, address[] memory path) internal view returns (uint256) {

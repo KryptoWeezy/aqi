@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./whitepaper/whitepaper.css?v=wp1">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
   <script src="./dex/config.js" defer></script>
-  <script src="./site.js?v=aqi-market2" defer></script>
+  <script src="./site.js?v=aqi-market3" defer></script>
 <style>
 .aqi-credits { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #080828, #182848); border: 1px solid rgba(104,232,248,.28); color: #EBF7FF; box-shadow: 0 8px 24px rgba(8,8,24,.35); overflow-wrap: anywhere; }
 .aqi-credits h2 { margin: 0 0 10px !important; font-size: 1.02rem !important; color: #88F8F8; }
@@ -317,6 +317,7 @@
           The smart contract swaps NFT and payment atomically in one transaction and emits permanent on-chain events so anyone can independently verify who sold what, with zero trust required.
         </p>
         <p style="margin-top:12px;padding:12px 14px;border:1px solid #1838C8;border-radius:12px;background:linear-gradient(90deg,rgba(24,56,200,.35),rgba(104,232,248,.12));color:#88F8F8;font-weight:600;">Settled in PLS, AQI, pDAI or DAI · 2.5% of every sale buys &amp; burns AQI · no admin · Aquarian Innovation NFTs only · listings expire after 90 days</p>
+        <p style="margin:12px 0;"><span style='display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid #ffe08a;background:linear-gradient(90deg,#ff7a18,#e83e8c,#7b3fe4);color:#fff;font-weight:800;box-shadow:0 0 22px rgba(255,122,24,.38);font-size:1.15rem;'>Pay in AQI, burn instantly 🔥</span></p>
         <p class="muted"><strong>No .aqi name required.</strong> Any wallet can list an eligible NFT it owns, whether minted or purchased, and any wallet can buy.</p>
 
         <div class="grid-2" style="margin-top:14px;">
@@ -343,8 +344,8 @@
               </div>
               <div class="field">
                 <label for="mktCurrency">Payment Currency</label>
-                <select id="mktCurrency">
-                  <option value="0x4F9c985a762875f0A12C11eBA850b2945aEFD964">AQI</option>
+                <select id="mktCurrency" autocomplete="off">
+                  <option value="0x4F9c985a762875f0A12C11eBA850b2945aEFD964" selected>AQI — burn instantly 🔥</option>
                   <option value="0x6B175474E89094C44Da98b954EedeAC495271d0F">pDAI (PulseChain)</option>
                   <option value="0xefD766cCb38EaF1dfd701853BFCe31359239F305">DAI (Bridged)</option>
                   <option value="0x0000000000000000000000000000000000000000">PLS (Native)</option>
@@ -368,7 +369,7 @@
               <li><strong>No Escrow:</strong> Your NFT stays in your wallet until sold. Revoking approval or moving the NFT automatically invalidates the listing.</li>
               <li><strong>Atomic Swap:</strong> Payment and NFT transfer succeed together or revert together — no counterparty risk.</li>
               <li><strong>No Admin Keys:</strong> No owner fund controls, no pause switch, no upgrade proxy. The deployer can only add approved AQI collections or verifiers.</li>
-              <li><strong>AQI Buy &amp; Burn:</strong> 2.5% of every sale buys and burns AQI. AQI payments are sent directly to the burn address; other payments are queued until anyone processes the burn.</li>
+              <li><strong>AQI Buy &amp; Burn:</strong> 2.5% of every sale buys and burns AQI. AQI payments are sent directly to the burn address; other payments are queued until anyone processes the burn in limited amounts with price protection.</li>
               <li><strong>90-Day Listings:</strong> Listings expire after 90 days. The NFT remains with the seller, and anyone can clean up an expired listing.</li>
               <li><strong>Locked NFTs:</strong> Some NFT contracts prevent transfers until the NFT's own lock matures. A purchase before that point reverts.</li>
               <li><strong>Verifiable Sales Log:</strong> Every sale emits an immutable on-chain <code>Sold</code> event with seller, buyer, NFT, token ID, currency, and price.</li>
@@ -380,6 +381,19 @@
 
       <div class="card">
         <h2>Active Listings <button id="mktRefreshBtn" class="btn btn-sm btn-ghost" type="button">Refresh</button></h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;">
+          <div class="field" style="margin:0;min-width:220px;">
+            <label for="mktBuyCurrency">Buy with</label>
+            <select id="mktBuyCurrency" autocomplete="off">
+              <option value="0x4F9c985a762875f0A12C11eBA850b2945aEFD964" selected>AQI</option>
+              <option value="0x6B175474E89094C44Da98b954EedeAC495271d0F">pDAI (PulseChain)</option>
+              <option value="0xefD766cCb38EaF1dfd701853BFCe31359239F305">DAI (Bridged)</option>
+              <option value="0x0000000000000000000000000000000000000000">PLS (Native)</option>
+              <option value="all">All currencies</option>
+            </select>
+          </div>
+          <span style='display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid #ffe08a;background:linear-gradient(90deg,#ff7a18,#e83e8c,#7b3fe4);color:#fff;font-weight:800;box-shadow:0 0 22px rgba(255,122,24,.38);'>Pay in AQI, burn instantly 🔥</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>ID</th><th>NFT / Token ID</th><th>Seller</th><th>Price</th><th>Action</th></tr></thead>
@@ -403,11 +417,18 @@
       </div>
           <div class="card">
         <h3>🔥 Marketplace AQI Burns &amp; Expired Listings</h3>
-        <p class="muted">Anyone can convert queued marketplace burn funds into AQI and send that AQI to the burn address. Anyone can also clean up an expired listing.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" type="button" data-mkt-flush="0x0000000000000000000000000000000000000000">Burn PLS queue</button>
-          <button class="btn btn-sm" type="button" data-mkt-flush="0x6B175474E89094C44Da98b954EedeAC495271d0F">Burn pDAI queue</button>
-          <button class="btn btn-sm" type="button" data-mkt-flush="0xefD766cCb38EaF1dfd701853BFCe31359239F305">Burn DAI queue</button>
+        <p class="muted">Anyone can convert queued marketplace burn funds into AQI and send that AQI to the burn address. Each flush processes a limited amount at a live quote with 2% slippage and expires after 5 minutes. Larger queues burn over several flushes. Anyone can also clean up an expired listing.</p>
+        <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:14px;border-radius:14px;border:1px solid #1838C8;background:linear-gradient(120deg,rgba(24,56,200,.28),rgba(255,122,24,.16));">
+          <div class="field" style="margin:0;min-width:180px;">
+            <label for="mktFlushCurrency">Burn queue</label>
+            <select id="mktFlushCurrency">
+              <option value="0x0000000000000000000000000000000000000000">PLS</option>
+              <option value="0x6B175474E89094C44Da98b954EedeAC495271d0F">pDAI</option>
+              <option value="0xefD766cCb38EaF1dfd701853BFCe31359239F305">DAI</option>
+            </select>
+          </div>
+          <button id="mktFlushBtn" class="btn" type="button" style="font-weight:800;padding:11px 22px;background:linear-gradient(90deg,#ff7a18,#e83e8c);color:#fff;border:1px solid #ffe08a;">🔥 Flush burn</button>
+          <p class="muted" id="mktFlushPreview" aria-live="polite" style="flex:1 1 260px;margin:0;"></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <input id="mktExpireId" type="text" inputmode="numeric" aria-label="Expired listing ID" placeholder="Expired listing ID" style="max-width:220px;">
