@@ -3,7 +3,7 @@
   const C = window.ZODIAC_CONFIG;
   const $ = (id) => document.getElementById(id);
   const T = C.tokens;
-  const MAIN = ["AQI", "MINTER", "CV", "FUSEr"];
+  const MAIN = ["AQI", "CV", "FUSEr"];
   const QUOTES = ["pDAI", "DAI", "WPLS"];
   const S = {
     getPair: "e6a43905", getPool: "1698ee82", token0: "0dfe1681", token1: "d21220a7",
@@ -19,7 +19,7 @@
     index: k,
     start: k * C.perCycle + 1,
     end: Math.min((k + 1) * C.perCycle, C.maxSupply),
-    cost: C.startCost + Math.round(k * (C.endCost - C.startCost) / (C.cycleCount - 1))
+    cost: C.cyclePrices[k]
   }));
 
   function storageGet() { try { return localStorage.getItem("aqi_rpc") || ""; } catch { return ""; } }
@@ -487,7 +487,7 @@
     set("costAqi", cycleKnown ? num(c.cost) + " AQI" : "—");
     set("costUsd", cycleKnown ? usd(cost) + " per ZODIAC" : "—");
     set("payoutValue", usd(payout));
-    set("payoutSub", cycleKnown && Number.isFinite(ratio) ? mult(ratio) + " the cost of mining" : "Combined value of all three rewards");
+    set("payoutSub", cycleKnown && Number.isFinite(ratio) ? mult(ratio) + " the cost of mining" : "Combined value of both rewards");
     set("multipleValue", cycleKnown && Number.isFinite(ratio) ? mult(ratio) : "—");
     const net = payout - cost;
     set("multipleSub", cycleKnown && Number.isFinite(net) ? (net >= 0 ? "+" : "") + usd(net) + " net per ZODIAC before gas" : "—");

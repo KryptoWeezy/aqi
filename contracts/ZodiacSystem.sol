@@ -2,25 +2,25 @@
 pragma solidity ^0.8.20;
 
 // =============================================================================
-//  ZodiacSystem  -  PulseChain  -  FINAL SPEC (Dec 31, 2026)
+//  ZodiacSystem  -  PulseChain  -  FINAL SPEC (Jan 1, 2027, Option B)
 //
 //  Deploys its own ZodiacToken (ZODIAC) in the constructor; it is the token's only minter.
 //
-//  MINT    burn exactly 222,222 AQI -> 1 ZODIAC (whole ZODIAC only). AQI goes to 0x...dEaD.
+//  MINT    22 cycles x 101 ZODIAC. AQI burned per ZODIAC rises from 2,777 to 10,666.
+//          Each ZODIAC in a multi-mint pays its own cycle's price. AQI goes to 0x...dEaD.
+//          Full supply burns exactly 14,935,173 AQI.
 //          Max 2,222 ZODIAC ever (redeemed ZODIAC never frees room).
-//          Global cap: 22 ZODIAC per rolling 24 hours, across all minters.
-//  REDEEM  burn 1 ZODIAC -> 69 MINTER + 222 CV + 9 FUSEr. Only ZODIAC whose mint lot
+//          No daily cap: first come, first served until mined out.
+//  REDEEM  burn 1 ZODIAC -> 369 CV + 9 FUSEr. Only ZODIAC whose mint lot
 //          is at least 30 days old can be redeemed (lots follow the tokens on transfer).
-//  RESERVE preload 2,222 x 69 = 153,318 MINTER; 2,222 x 222 = 493,284 CV;
-//          2,222 x 9 = 19,998 FUSEr.
+//  RESERVE preload 2,222 x 369 = 819,918 CV; 2,222 x 9 = 19,998 FUSEr.
 //          Minting is disabled until start() is called. start() is one-way, only the
-//          deployer, and only when the reserve holds the full amount of all three.
+//          deployer, whenever the deployer chooses, and only when the reserve is full.
 //          After start() there are NO owner/admin functions: no withdraw, no pause,
 //          no parameter changes. Anyone may add reserve tokens (donations) any time.
-//  Invariant: MINTER reserve >= outstanding ZODIAC x 69; CV reserve >= outstanding ZODIAC x 222;
+//  Invariant: CV reserve >= outstanding ZODIAC x 369;
 //             FUSEr reserve >= outstanding ZODIAC x 9.
 // =============================================================================
-
 import {ZodiacToken} from "./ZodiacToken.sol";
 
 contract ZodiacSystem {
@@ -28,22 +28,42 @@ contract ZodiacSystem {
     uint256 private constant ENTERED = 2;
 
     address public constant AQI = 0x4F9c985a762875f0A12C11eBA850b2945aEFD964;
-    address public constant MINTER = 0x50E40a777ba7dd8B57f12BB8531dD999BDeb5bA1;
     address public constant CV = 0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa;
     address public constant FUSER = 0x2E4F88000eEbc128A2747064fE8b082e992d91fb;
     address public constant DEAD = 0x000000000000000000000000000000000000dEaD;
 
     uint256 public constant MAX_SUPPLY = 2222;            // whole ZODIAC
-    uint256 public constant AQI_PER_ZODIAC = 222_222e18;  // AQI burned per 1 ZODIAC
-    uint256 public constant MINTER_PAYOUT_PER_ZODIAC = 69e18; // MINTER per 1 ZODIAC
-    uint256 public constant CV_PAYOUT_PER_ZODIAC = 222e18;    // CV per 1 ZODIAC
-    uint256 public constant FUSER_PAYOUT_PER_ZODIAC = 9e18; // FUSEr per 1 ZODIAC
-    uint256 public constant REQUIRED_MINTER_RESERVE = 2222 * 69e18;  // 153,318e18 MINTER
-    uint256 public constant REQUIRED_CV_RESERVE = 2222 * 222e18;     // 493,284e18 CV
-    uint256 public constant REQUIRED_FUSER_RESERVE = 2222 * 9e18; // 19,998e18 FUSEr
-    uint256 public constant DAILY_MINT_CAP = 22;          // whole ZODIAC per rolling 24h
+    uint256 public constant CYCLE_COUNT = 22;
+    uint256 public constant ZODIAC_PER_CYCLE = 101;
+    uint256 public constant TOTAL_AQI_BURN = 14_935_173e18;
+    uint256 public constant CYCLE_0_PRICE = 2_777e18;
+    uint256 public constant CYCLE_1_PRICE = 3_153e18;
+    uint256 public constant CYCLE_2_PRICE = 3_528e18;
+    uint256 public constant CYCLE_3_PRICE = 3_904e18;
+    uint256 public constant CYCLE_4_PRICE = 4_280e18;
+    uint256 public constant CYCLE_5_PRICE = 4_655e18;
+    uint256 public constant CYCLE_6_PRICE = 5_031e18;
+    uint256 public constant CYCLE_7_PRICE = 5_407e18;
+    uint256 public constant CYCLE_8_PRICE = 5_782e18;
+    uint256 public constant CYCLE_9_PRICE = 6_158e18;
+    uint256 public constant CYCLE_10_PRICE = 6_534e18;
+    uint256 public constant CYCLE_11_PRICE = 6_909e18;
+    uint256 public constant CYCLE_12_PRICE = 7_285e18;
+    uint256 public constant CYCLE_13_PRICE = 7_661e18;
+    uint256 public constant CYCLE_14_PRICE = 8_036e18;
+    uint256 public constant CYCLE_15_PRICE = 8_412e18;
+    uint256 public constant CYCLE_16_PRICE = 8_788e18;
+    uint256 public constant CYCLE_17_PRICE = 9_163e18;
+    uint256 public constant CYCLE_18_PRICE = 9_539e18;
+    uint256 public constant CYCLE_19_PRICE = 9_915e18;
+    uint256 public constant CYCLE_20_PRICE = 10_290e18;
+    uint256 public constant CYCLE_21_PRICE = 10_666e18;
+
+    uint256 public constant CV_PAYOUT_PER_ZODIAC = 369e18;
+    uint256 public constant FUSER_PAYOUT_PER_ZODIAC = 9e18;
+    uint256 public constant REQUIRED_CV_RESERVE = 819_918e18;
+    uint256 public constant REQUIRED_FUSER_RESERVE = 19_998e18;
     uint256 public constant REDEEM_DELAY = 30 days;
-    uint256 public constant DAY = 24 hours;
 
     ZodiacToken public immutable zodiac;
     address public immutable deployer;
@@ -52,11 +72,6 @@ contract ZodiacSystem {
     uint256 public startedAt;
     uint256 public totalMinted;   // whole ZODIAC, cumulative, never decreases
     uint256 public totalRedeemed; // whole ZODIAC, cumulative
-
-    // rolling 24h window of mints (ring buffer)
-    struct MintRecord { uint64 time; uint64 amount; }
-    MintRecord[] private _mints;
-    uint256 private _mintHead;
 
     uint256 private _status = NOT_ENTERED;
 
@@ -79,10 +94,10 @@ contract ZodiacSystem {
 
     // ---------------------------------------------------------------- funding
 
-    /// @notice Add a reserve token (MINTER, CV or FUSEr). Anyone may fund, before or after start.
+    /// @notice Add a reserve token (CV or FUSEr). Anyone may fund, before or after start.
     ///         Pulls with transferFrom, so approve this contract first.
     function fund(address token, uint256 amount) external nonReentrant {
-        require(token == MINTER || token == CV || token == FUSER, "not a reserve token");
+        require(token == CV || token == FUSER, "not a reserve token");
         require(amount > 0, "zero amount");
         uint256 before = _bal(token, address(this));
         _transferFrom(token, msg.sender, address(this), amount);
@@ -91,9 +106,9 @@ contract ZodiacSystem {
         emit ReserveFunded(msg.sender, token, got);
     }
 
-    /// @notice One-way start. Only the deployer, only once, only when MINTER holds at least
-    ///         153,318, CV holds at least 493,284, and FUSEr holds at least 19,998. After this, minting opens and nobody has
-    ///         any admin power over this contract.
+    /// @notice One-way start. Only the deployer, only once, at any time the deployer chooses,
+    ///         and only when CV holds at least 819,918 and FUSEr holds at least 19,998.
+    ///         After this, minting opens and nobody has any admin power over this contract.
     function start() external {
         require(msg.sender == deployer, "only deployer");
         require(!started, "already started");
@@ -103,23 +118,83 @@ contract ZodiacSystem {
         emit Started(block.timestamp);
     }
 
+    // ---------------------------------------------------------------- pricing views
+
+    /// @notice Fixed AQI price (18 decimals) of one ZODIAC in cycle k (0..21).
+    function priceForCycle(uint256 k) public pure returns (uint256) {
+        if (k == 0) return CYCLE_0_PRICE;
+        if (k == 1) return CYCLE_1_PRICE;
+        if (k == 2) return CYCLE_2_PRICE;
+        if (k == 3) return CYCLE_3_PRICE;
+        if (k == 4) return CYCLE_4_PRICE;
+        if (k == 5) return CYCLE_5_PRICE;
+        if (k == 6) return CYCLE_6_PRICE;
+        if (k == 7) return CYCLE_7_PRICE;
+        if (k == 8) return CYCLE_8_PRICE;
+        if (k == 9) return CYCLE_9_PRICE;
+        if (k == 10) return CYCLE_10_PRICE;
+        if (k == 11) return CYCLE_11_PRICE;
+        if (k == 12) return CYCLE_12_PRICE;
+        if (k == 13) return CYCLE_13_PRICE;
+        if (k == 14) return CYCLE_14_PRICE;
+        if (k == 15) return CYCLE_15_PRICE;
+        if (k == 16) return CYCLE_16_PRICE;
+        if (k == 17) return CYCLE_17_PRICE;
+        if (k == 18) return CYCLE_18_PRICE;
+        if (k == 19) return CYCLE_19_PRICE;
+        if (k == 20) return CYCLE_20_PRICE;
+        if (k == 21) return CYCLE_21_PRICE;
+        revert("invalid cycle");
+    }
+
+    /// @notice Current zero-based cycle (0..21). Returns 22 when the supply is mined out.
+    function currentCycle() public view returns (uint256) {
+        return totalMinted / ZODIAC_PER_CYCLE;
+    }
+
+    /// @notice AQI price of the next ZODIAC. Returns 0 when mined out.
+    function currentPriceAQI() external view returns (uint256) {
+        if (totalMinted >= MAX_SUPPLY) return 0;
+        return priceForCycle(totalMinted / ZODIAC_PER_CYCLE);
+    }
+
+    /// @notice Whole ZODIAC left in the current cycle.
+    function remainingInCycle() external view returns (uint256) {
+        if (totalMinted >= MAX_SUPPLY) return 0;
+        return ZODIAC_PER_CYCLE - (totalMinted % ZODIAC_PER_CYCLE);
+    }
+
+    /// @notice Exact AQI required to mint the next n ZODIAC, crossing cycles as needed.
+    function quote(uint256 n) public view returns (uint256 cost) {
+        require(n <= MAX_SUPPLY - totalMinted, "max supply 2,222 reached");
+        uint256 pos = totalMinted;
+        while (n > 0) {
+            uint256 k = pos / ZODIAC_PER_CYCLE;
+            uint256 left = ZODIAC_PER_CYCLE - (pos % ZODIAC_PER_CYCLE);
+            uint256 take = n < left ? n : left;
+            cost += take * priceForCycle(k);
+            pos += take;
+            n -= take;
+        }
+    }
+
     // ---------------------------------------------------------------- mint
 
-    /// @notice Burn zodiacCount x 222,222 AQI and receive zodiacCount whole ZODIAC.
+    /// @notice Burn the quoted AQI and receive zodiacCount whole ZODIAC.
     function mint(uint256 zodiacCount) external nonReentrant {
         require(started, "not started");
         require(zodiacCount > 0, "zero amount");
-        require(totalMinted + zodiacCount <= MAX_SUPPLY, "max supply 2,222 reached");
-        require(mintedLast24h() + zodiacCount <= DAILY_MINT_CAP, "daily cap 22 reached");
+        require(zodiacCount <= MAX_SUPPLY - totalMinted, "max supply 2,222 reached");
 
         uint256 outstanding = totalMinted - totalRedeemed; // before this mint
-        uint256 aqiAmount = zodiacCount * AQI_PER_ZODIAC;
+        uint256 aqiAmount = quote(zodiacCount);
         uint256 deadBefore = _bal(AQI, DEAD);
+        uint256 senderBefore = _bal(AQI, msg.sender);
         _transferFrom(AQI, msg.sender, DEAD, aqiAmount);
         require(_bal(AQI, DEAD) - deadBefore == aqiAmount, "AQI burn short");
+        require(senderBefore - _bal(AQI, msg.sender) == aqiAmount, "AQI debit mismatch");
 
         totalMinted += zodiacCount;
-        _mints.push(MintRecord({time: uint64(block.timestamp), amount: uint64(zodiacCount)}));
         zodiac.systemMint(msg.sender, zodiacCount * 1e18, uint64(block.timestamp));
 
         _checkInvariant(outstanding + zodiacCount);
@@ -129,7 +204,7 @@ contract ZodiacSystem {
     // ---------------------------------------------------------------- redeem
 
     /// @notice Burn zodiacCount whole ZODIAC (each at least 30 days old) for
-    ///         zodiacCount x 69 MINTER, zodiacCount x 222 CV, plus zodiacCount x 9 FUSEr.
+    ///         zodiacCount x 369 CV plus zodiacCount x 9 FUSEr.
     function redeem(uint256 zodiacCount) external nonReentrant {
         require(started, "not started");
         require(zodiacCount > 0, "zero amount");
@@ -140,7 +215,6 @@ contract ZodiacSystem {
         zodiac.systemRedeemBurn(msg.sender, zodiacCount * 1e18, uint64(block.timestamp - REDEEM_DELAY));
         totalRedeemed += zodiacCount;
 
-        _payOut(MINTER, zodiacCount * MINTER_PAYOUT_PER_ZODIAC);
         _payOut(CV, zodiacCount * CV_PAYOUT_PER_ZODIAC);
         _payOut(FUSER, zodiacCount * FUSER_PAYOUT_PER_ZODIAC);
 
@@ -155,7 +229,6 @@ contract ZodiacSystem {
     }
 
     function _checkInvariant(uint256 outstandingAfter) internal view {
-        require(_bal(MINTER, address(this)) >= outstandingAfter * MINTER_PAYOUT_PER_ZODIAC, "MINTER reserve invariant");
         require(_bal(CV, address(this)) >= outstandingAfter * CV_PAYOUT_PER_ZODIAC, "CV reserve invariant");
         require(_bal(FUSER, address(this)) >= outstandingAfter * FUSER_PAYOUT_PER_ZODIAC, "FUSER reserve invariant");
     }
@@ -163,27 +236,12 @@ contract ZodiacSystem {
     // ---------------------------------------------------------------- views
 
     function reserveFunded() public view returns (bool) {
-        return _bal(MINTER, address(this)) >= REQUIRED_MINTER_RESERVE && _bal(CV, address(this)) >= REQUIRED_CV_RESERVE
+        return _bal(CV, address(this)) >= REQUIRED_CV_RESERVE
             && _bal(FUSER, address(this)) >= REQUIRED_FUSER_RESERVE;
     }
 
-    function reserveBalances() external view returns (uint256 minterBal, uint256 cvBal, uint256 fuserBal) {
-        return (_bal(MINTER, address(this)), _bal(CV, address(this)), _bal(FUSER, address(this)));
-    }
-
-    /// @notice ZODIAC minted in the last rolling 24 hours.
-    function mintedLast24h() public view returns (uint256 sum) {
-        uint256 n = _mints.length;
-        for (uint256 i = _mintHead; i < n; i++) {
-            if (block.timestamp - _mints[i].time < DAY) sum += _mints[i].amount;
-        }
-    }
-
-    function dailyMintRemaining() external view returns (uint256) {
-        uint256 m = mintedLast24h();
-        uint256 left = m >= DAILY_MINT_CAP ? 0 : DAILY_MINT_CAP - m;
-        uint256 supplyLeft = MAX_SUPPLY - totalMinted;
-        return left < supplyLeft ? left : supplyLeft;
+    function reserveBalances() external view returns (uint256 cvBal, uint256 fuserBal) {
+        return (_bal(CV, address(this)), _bal(FUSER, address(this)));
     }
 
     /// @notice Whole ZODIAC still outstanding (minted minus redeemed).
