@@ -21,7 +21,7 @@ contract ZodiacForkTest is Test {
     address constant FUSER = 0x2E4F88000eEbc128A2747064fE8b082e992d91fb;
     address constant DEAD = 0x000000000000000000000000000000000000dEaD;
     uint256 constant REQ = 493_284e18;
-    uint256 constant FREQ = 153_318e18;
+    uint256 constant FREQ = 19_998e18;
 
     ZodiacSystem sys;
     ZodiacToken z;
@@ -88,11 +88,11 @@ contract ZodiacForkTest is Test {
         sys.redeem(1);
         assertEq(IERC20Z(MINTER).balanceOf(user), 222e18, "minter payout exact");
         assertEq(IERC20Z(CV).balanceOf(user), 222e18, "cv payout exact");
-        assertEq(IERC20Z(FUSER).balanceOf(user), 69e18, "fuser payout exact");
+        assertEq(IERC20Z(FUSER).balanceOf(user), 9e18, "fuser payout exact");
         (m, c, f) = sys.reserveBalances();
         assertEq(m, REQ - 222e18);
         assertEq(c, REQ - 222e18);
-        assertEq(f, FREQ - 69e18);
+        assertEq(f, FREQ - 9e18);
     }
 
     function test_Fork_PlainTransfersHaveNoTax() public {

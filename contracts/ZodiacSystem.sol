@@ -9,16 +9,16 @@ pragma solidity ^0.8.20;
 //  MINT    burn exactly 222,222 AQI -> 1 ZODIAC (whole ZODIAC only). AQI goes to 0x...dEaD.
 //          Max 2,222 ZODIAC ever (redeemed ZODIAC never frees room).
 //          Global cap: 22 ZODIAC per rolling 24 hours, across all minters.
-//  REDEEM  burn 1 ZODIAC -> 222 MINTER + 222 CV + 69 FUSEr. Only ZODIAC whose mint lot
+//  REDEEM  burn 1 ZODIAC -> 222 MINTER + 222 CV + 9 FUSEr. Only ZODIAC whose mint lot
 //          is at least 30 days old can be redeemed (lots follow the tokens on transfer).
 //  RESERVE preload 2,222 x 222 = 493,284 each of MINTER and CV;
-//          2,222 x 69 = 153,318 FUSEr.
+//          2,222 x 9 = 19,998 FUSEr.
 //          Minting is disabled until start() is called. start() is one-way, only the
 //          deployer, and only when the reserve holds the full amount of all three.
 //          After start() there are NO owner/admin functions: no withdraw, no pause,
 //          no parameter changes. Anyone may add reserve tokens (donations) any time.
 //  Invariant: MINTER and CV reserves >= outstanding ZODIAC x 222;
-//             FUSEr reserve >= outstanding ZODIAC x 69.
+//             FUSEr reserve >= outstanding ZODIAC x 9.
 // =============================================================================
 
 import {ZodiacToken} from "./ZodiacToken.sol";
@@ -36,9 +36,9 @@ contract ZodiacSystem {
     uint256 public constant MAX_SUPPLY = 2222;            // whole ZODIAC
     uint256 public constant AQI_PER_ZODIAC = 222_222e18;  // AQI burned per 1 ZODIAC
     uint256 public constant PAYOUT_PER_ZODIAC = 222e18;   // MINTER and CV per 1 ZODIAC
-    uint256 public constant FUSER_PAYOUT_PER_ZODIAC = 69e18; // FUSEr per 1 ZODIAC
+    uint256 public constant FUSER_PAYOUT_PER_ZODIAC = 9e18; // FUSEr per 1 ZODIAC
     uint256 public constant REQUIRED_RESERVE = 2222 * 222e18; // 493,284e18 each of MINTER and CV
-    uint256 public constant REQUIRED_FUSER_RESERVE = 2222 * 69e18; // 153,318e18 FUSEr
+    uint256 public constant REQUIRED_FUSER_RESERVE = 2222 * 9e18; // 19,998e18 FUSEr
     uint256 public constant DAILY_MINT_CAP = 22;          // whole ZODIAC per rolling 24h
     uint256 public constant REDEEM_DELAY = 30 days;
     uint256 public constant DAY = 24 hours;
@@ -90,7 +90,7 @@ contract ZodiacSystem {
     }
 
     /// @notice One-way start. Only the deployer, only once, only when MINTER and CV
-    ///         hold at least 493,284 each and FUSEr holds at least 153,318. After this, minting opens and nobody has
+    ///         hold at least 493,284 each and FUSEr holds at least 19,998. After this, minting opens and nobody has
     ///         any admin power over this contract.
     function start() external {
         require(msg.sender == deployer, "only deployer");
@@ -127,7 +127,7 @@ contract ZodiacSystem {
     // ---------------------------------------------------------------- redeem
 
     /// @notice Burn zodiacCount whole ZODIAC (each at least 30 days old) for
-    ///         zodiacCount x 222 of each of MINTER and CV, plus zodiacCount x 69 FUSEr.
+    ///         zodiacCount x 222 of each of MINTER and CV, plus zodiacCount x 9 FUSEr.
     function redeem(uint256 zodiacCount) external nonReentrant {
         require(started, "not started");
         require(zodiacCount > 0, "zero amount");
