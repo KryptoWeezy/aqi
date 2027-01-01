@@ -60,6 +60,9 @@ jobs:
                       print('restored', p, len(d), '->', len(b))
           PY
 
+      - name: Build downloadable app and light RPC kit
+        run: python3 scripts/build-download.py _site/dex/aqi-app-and-light-rpc.zip
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
