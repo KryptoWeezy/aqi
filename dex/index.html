@@ -42,7 +42,7 @@
       <img src="../domains/aqi-banner.jpg" onerror="this.onerror=null;this.src='./aqi-banner.jpg';" alt="Aquarian Innovation Water Bearer Cosmic Banner">
       <div class="hero-overlay">
         <h1>AQI DEX · Permanent LP Vault · All-in-One App</h1>
-        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Choose PulseX V2 or LibertySwap V3 pools (V3 vault LP fees reward .aqi name holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
+        <p>100% on-chain PulseChain routing exclusively through verified AQI pairs. Swap only through verified LibertySwap V3 AQI pools (V3 only; V3 vault LP fees reward .aqi name holders), track live circulating &amp; burned AQI, inspect per-pair Vault fees, or run it locally via IPFS + Light RPC.</p>
         <div class="pill-row">
           <span class="pill">Chain 369 · PulseChain</span>
           <span class="pill gold">0.30% Fixed DEX Fee</span>
@@ -118,23 +118,19 @@
           </div>
 
           <div class="route-toggle">
-            <button id="routeV2" class="route-opt" type="button">
-              <strong>V2 Route (PulseX V2)</strong>
-              <span id="v2StatusText">Checking…</span>
-            </button>
-            <button id="routeV3" class="route-opt active" type="button">
-              <strong>V3 Route (Vault LP)</strong>
+            <div class="route-opt active">
+              <strong>LibertySwap V3 Pool (V3 only)</strong>
               <span id="v3StatusText">Checking…</span>
-            </button>
+            </div>
           </div>
 
           <div class="route-note">
-            <strong>How V2 vs V3 Works:</strong> Choose between verified PulseX V2 pools and LibertySwap V3 pools. V3 vault LP fees reward .aqi name holders. Every swap uses a fixed 0.30% protocol DEX fee.
+            <strong>V3 Only:</strong> Every swap routes through a verified LibertySwap V3 AQI pool. V3 vault LP fees reward .aqi name holders. Every swap uses a fixed 0.30% protocol DEX fee.
           </div>
 
           <div class="quote-meta">
             <div><span>Selected Pool</span><strong id="quotePool" class="mono">—</strong></div>
-            <div><span>Fixed DEX Fee (0.30% → Owner)</span><strong id="quoteFee">0.30%</strong></div>
+            <div><span>Fixed DEX Fee (0.30%)</span><strong id="quoteFee">0.30%</strong></div>
             <div><span>Pool LP Fee Destination</span><strong id="quoteLpFee">—</strong></div>
           </div>
 
@@ -142,11 +138,11 @@
         </div>
 
         <div class="card">
-          <h2>Verified AQI V2 &amp; V3 Pair Registry</h2>
-          <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. Once the owner finishes adding the final V2 &amp; V3 pairs and calls <code>freezePools()</code>, the registry locks forever and ownership is renounced.</p>
+          <h2>Verified AQI V3 Pair Registry</h2>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. Once the owner finishes adding the final V3 pools and calls <code>freezePools()</code>, the registry locks forever and ownership is renounced.</p>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Pair</th><th>V2 (PulseX V2)</th><th>V3 (Vault LP)</th></tr></thead>
+              <thead><tr><th>Pair</th><th>LibertySwap V3 Pool (Vault LP)</th></tr></thead>
               <tbody id="pairsTbody"></tbody>
             </table>
           </div>

@@ -27,7 +27,7 @@
       <img src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Banner">
       <div class="hero-overlay">
         <h1>One-Tap Deploy: Vault V2 &amp; AQI DEX Router</h1>
-        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing V2/V3 pools.</p>
+        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets, approved tokens, and existing LibertySwap V3 AQI pools (V3 only).</p>
         <div class="pill-row">
           <span class="pill gold">Fixed 0.30% DEX Fee</span>
           <span class="pill">Donation Wallet: 0x8aad…0fC8</span>
@@ -37,7 +37,7 @@
 
     <div class="card">
       <h2>Step 1 — Deploy AQIPermanentLPVaultV2</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Permanent LP locking &amp; adding. Approves all 10 paired tokens (pDAI, WPLS, pHEX, eHEX, CLOVER, MINTCOIN, CV, PLSX, PRVX, PCOCK). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
       <button id="deployVaultBtn" class="btn">Deploy AQIPermanentLPVaultV2</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Vault V2 Address:</label>
@@ -47,7 +47,7 @@
 
     <div class="card">
       <h2>Step 2 — Deploy AQIDexRouter</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). Prefilled with the verified PulseX V2 AQI pairs (29 bps) and LibertySwap V3 AQI pools.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). V3 only. Prefilled with the approved pair-token allowlist and the verified LibertySwap V3 AQI pools. The router registers a pool only if its non-AQI token is on the allowlist.</p>
       <button id="deployRouterBtn" class="btn">Deploy AQIDexRouter</button>
       <div style="margin-top:10px;">
         <label style="font-size:0.82rem;color:var(--muted);">Deployed Router Address:</label>
@@ -57,14 +57,14 @@
 
     <div class="card">
       <h2>Step 3 — Register New Pools After Creating Remaining Pairs</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">After you create the remaining pairs (eHEX V3, MINTCOIN V3), paste their addresses below (one per line) and register them before freezing.</p>
+      <p style="color:var(--muted);font-size:0.86rem;">After you create the remaining V3 pools (eHEX, MINTCOIN, WINTER), paste their addresses below (one per line) and register them before freezing.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
         <div>
-          <h3>Register Extra V2 Pairs</h3>
-          <textarea id="extraV2Input" rows="4" placeholder="0x... (one V2 pair address per line)" style="width:100%;background:#040712;color:#fff;border:1px solid #334155;border-radius:10px;padding:9px;font-family:monospace;font-size:0.82rem;"></textarea>
-          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
-            <label style="font-size:0.82rem;color:var(--muted);">V2 Fee bps: <input id="v2FeeBpsInput" type="number" value="29" style="width:60px;background:#040712;color:#fff;border:1px solid #334155;border-radius:6px;padding:4px;"></label>
-            <button id="regV2Btn" class="btn btn-sm">Register V2 Pools</button>
+          <h3>Approved Pair-Token Allowlist (Router)</h3>
+          <p style="color:var(--muted);font-size:0.82rem;margin-top:0;">Set at router deploy from the approved list below. Add more tokens only before freezing.</p>
+          <textarea id="allowlistInput" rows="4" placeholder="0x... (one approved non-AQI token address per line)" style="width:100%;background:#040712;color:#fff;border:1px solid #334155;border-radius:10px;padding:9px;font-family:monospace;font-size:0.82rem;"></textarea>
+          <div style="margin-top:8px;">
+            <button id="allowBtn" class="btn btn-sm">Add Tokens to Allowlist</button>
           </div>
         </div>
         <div>
@@ -79,11 +79,11 @@
 
     <div class="card" style="border-color:rgba(248,113,113,0.55);background:rgba(40,10,18,0.75);">
       <h2 style="color:var(--red);">Step 4 — Permanent One-Way Freeze (IRREVERSIBLE)</h2>
-      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> Only click these AFTER every single V2 &amp; V3 pair has been created and registered!
+      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> Only click these AFTER every final V3 pool has been created and registered!
         <br>• <code>freezePools()</code> on Router locks the pool list forever AND renounces ownership (<code>owner = 0x0</code>).
         <br>• <code>freezePairs()</code> on Vault V2 locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).</p>
       <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.88rem;color:#fde68a;">
-        <input id="freezeConfirm" type="checkbox"> I confirm all final V2 &amp; V3 pairs are registered and I want to permanently lock the lists.
+        <input id="freezeConfirm" type="checkbox"> I confirm all final V3 pools are registered and I want to permanently lock the lists.
       </label>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button id="freezeRouterBtn" class="btn btn-danger">Freeze Router Pools Forever (freezePools)</button>
@@ -109,7 +109,7 @@
   </div>
 
   <script src="../dex/config.js"></script>
-  <script src="./artifacts.js?v=aqi-market3"></script>
+  <script src="./artifacts.js?v=aqi-v3only"></script>
   <script>
     const C = window.AQI_CONFIG;
     const A = window.AQI_ARTIFACTS;
@@ -139,7 +139,7 @@
         const pairTokens = C.tokens.map((t) => t.address);
         log("Deploying AQIPermanentLPVaultV2 with " + pairTokens.length + " approved pair tokens...");
         const f = new ethers.ContractFactory(A.AQIPermanentLPVaultV2.abi, A.AQIPermanentLPVaultV2.bytecode, signer);
-        const c = await f.deploy(C.aqins, C.aqi, managers, pairTokens, []);
+        const c = await f.deploy(C.aqins, C.aqi, managers, pairTokens);
         log("Tx sent: " + c.deploymentTransaction().hash);
         await c.waitForDeployment();
         const addr = await c.getAddress();
@@ -152,12 +152,12 @@
     $("deployRouterBtn").addEventListener("click", async () => {
       try {
         if (!signer) await connect();
-        const v2Pools = C.tokens.map((t) => t.v2Pool).filter(Boolean);
+        const allowedTokens = C.tokens.map((t) => t.address);
         const v3Pools = C.tokens.map((t) => t.v3Pool).filter(Boolean);
         const feeRecip = await signer.getAddress();
-        log("Deploying AQIDexRouter (" + v2Pools.length + " V2 pools, " + v3Pools.length + " V3 pools)...");
+        log("Deploying V3-only AQIDexRouter (" + allowedTokens.length + " approved pair tokens, " + v3Pools.length + " V3 pools)...");
         const f = new ethers.ContractFactory(A.AQIDexRouter.abi, A.AQIDexRouter.bytecode, signer);
-        const c = await f.deploy(feeRecip, v2Pools, 29, v3Pools);
+        const c = await f.deploy(feeRecip, allowedTokens, v3Pools);
         log("Tx sent: " + c.deploymentTransaction().hash);
         await c.waitForDeployment();
         const addr = await c.getAddress();
@@ -169,18 +169,19 @@
 
     const parseAddrs = (txt) => txt.split(/[\s,]+/).map((s) => s.trim()).filter((s) => /^0x[0-9a-fA-F]{40}$/.test(s));
 
-    $("regV2Btn").addEventListener("click", async () => {
+    if ($("allowlistInput")) $("allowlistInput").value = C.tokens.map((t) => t.symbol + "  " + t.address).join("\n");
+
+    $("allowBtn").addEventListener("click", async () => {
       try {
         if (!signer) await connect();
         const rAddr = $("routerAddrInput").value.trim();
-        const list = parseAddrs($("extraV2Input").value);
-        const feeBps = Number($("v2FeeBpsInput").value || 29);
-        if (!rAddr || !list.length) return log("Enter Router address and at least one V2 pool address.");
+        const list = parseAddrs($("allowlistInput").value);
+        if (!rAddr || !list.length) return log("Enter Router address and at least one approved token address.");
         const r = new ethers.Contract(rAddr, A.AQIDexRouter.abi, signer);
-        const tx = await r.registerV2Pools(list, feeBps);
-        log("Registering " + list.length + " V2 pools... tx: " + tx.hash);
+        const tx = await r.allowPairTokens(list);
+        log("Adding " + list.length + " tokens to the router allowlist... tx: " + tx.hash);
         await tx.wait();
-        log("V2 pools registered!");
+        log("Allowlist updated!");
       } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
     });
 

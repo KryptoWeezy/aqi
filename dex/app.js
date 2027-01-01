@@ -32,7 +32,6 @@
   let customVaultV2 = localStorage.getItem("aqi_custom_vault_v2") || "";
   let walletAddr = "";
   let direction = "buy"; // "buy" = Token -> AQI, "sell" = AQI -> Token
-  let routeVer = "V3";   // "V2" | "V3"
   let selectedSym = "pDAI";
 
   function getRouterAddr() { return (C.routerAddress || customRouter || "").trim(); }
@@ -193,7 +192,7 @@
     const sel = $("tokenSelect");
     if (!sel) return;
     sel.innerHTML = C.tokens.map((t) => {
-      const tags = [t.v2Pool ? "V2" : "", t.v3Pool ? "V3" : ""].filter(Boolean).join("+") || "Pending LP";
+      const tags = t.v3Pool ? "V3" : "Pending LP";
       return `<option value="${t.symbol}">${t.symbol} (${tags})</option>`;
     }).join("");
     sel.value = selectedSym;
@@ -205,8 +204,6 @@
       updateSwapLabels();
       updateQuote();
     });
-    $("routeV2")?.addEventListener("click", () => { routeVer = "V2"; updateRouteButtons(); updateQuote(); });
-    $("routeV3")?.addEventListener("click", () => { routeVer = "V3"; updateRouteButtons(); updateQuote(); });
     $("swapBtn")?.addEventListener("click", executeSwap);
 
     // Render approved pairs table
@@ -215,7 +212,6 @@
       tbody.innerHTML = C.tokens.map((t) => `
         <tr>
           <td><strong>AQI / ${t.symbol}</strong> ${t.isNew ? '<span class="pill gold" style="padding:2px 7px;font-size:0.7rem;">NEW</span>' : ''}</td>
-          <td class="mono">${t.v2Pool ? `<a href="${C.explorer}/address/${t.v2Pool}" target="_blank">${shortAddr(t.v2Pool)}</a>` : '<span style="color:var(--muted)">Pending creation</span>'}</td>
           <td class="mono">${t.v3Pool ? `<a href="${C.explorer}/address/${t.v3Pool}" target="_blank">${shortAddr(t.v3Pool)}</a>` : '<span style="color:var(--muted)">Pending creation</span>'}</td>
         </tr>`).join("");
     }
@@ -236,16 +232,13 @@
 
   function updateRouteButtons() {
     const t = currentToken();
-    $("routeV2")?.classList.toggle("active", routeVer === "V2");
-    $("routeV3")?.classList.toggle("active", routeVer === "V3");
-    if ($("v2StatusText")) $("v2StatusText").textContent = t.v2Pool ? "PulseX V2 · " + shortAddr(t.v2Pool) : "Pair not yet active";
     if ($("v3StatusText")) $("v3StatusText").textContent = t.v3Pool ? "Vault LP · " + shortAddr(t.v3Pool) : "Pair pending owner creation";
   }
 
   async function updateQuote() {
     const t = currentToken();
     const rawIn = parseFloat($("amountIn")?.value || "0");
-    const poolAddr = routeVer === "V2" ? t.v2Pool : t.v3Pool;
+    const poolAddr = t.v3Pool;
     const routerAddr = getRouterAddr();
 
     if ($("launchBanner")) $("launchBanner").style.display = routerAddr ? "none" : "block";
@@ -254,17 +247,17 @@
         $("swapBtn").textContent = "Router Launching Soon (Quotes Live)";
         $("swapBtn").disabled = true;
       } else if (!poolAddr) {
-        $("swapBtn").textContent = routeVer + " Pair Pending Owner Creation";
+        $("swapBtn").textContent = "V3 Pool Pending Owner Creation";
         $("swapBtn").disabled = true;
       } else {
-        $("swapBtn").textContent = walletAddr ? `Swap via ${routeVer} (${routeVer === "V2" ? "V2 Pool" : "V3 Vault"})` : "Connect Wallet to Swap";
+        $("swapBtn").textContent = walletAddr ? "Swap via V3 (V3 Vault)" : "Connect Wallet to Swap";
         $("swapBtn").disabled = false;
       }
     }
 
     if ($("quotePool")) $("quotePool").textContent = poolAddr ? shortAddr(poolAddr) : "Not created yet";
     if ($("quoteFee")) $("quoteFee").textContent = rawIn > 0 ? `${fmt(rawIn * 0.003, 6)} ${direction === "buy" ? t.symbol : "AQI"} (0.30%)` : "0.30% fixed";
-    if ($("quoteLpFee")) $("quoteLpFee").textContent = routeVer === "V2" ? "0.29% → Owner V2 LP" : "1.00% → Vault (.aqi holders)";
+    if ($("quoteLpFee")) $("quoteLpFee").textContent = "1.00% → Vault (.aqi holders)";
 
     if (!poolAddr || !rawIn || rawIn <= 0) {
       if ($("amountOut")) $("amountOut").value = "";
@@ -276,23 +269,6 @@
       const outDec = direction === "buy" ? 18 : t.decimals;
       const inAfterFee = rawIn * (1 - C.dexFeeBps / 10000);
 
-      if (routeVer === "V2") {
-        const [t0Hex, resHex] = await Promise.all([
-          ethCall(poolAddr, "0x0dfe1681"), // token0()
-          ethCall(poolAddr, "0x0902f1ac")  // getReserves()
-        ]);
-        const t0 = "0x" + t0Hex.slice(26, 66).toLowerCase();
-        const r0 = BigInt("0x" + resHex.slice(2, 66));
-        const r1 = BigInt("0x" + resHex.slice(66, 130));
-        const inAddr = (direction === "buy" ? t.address : C.aqi).toLowerCase();
-        const inIs0 = t0 === inAddr;
-        const rIn = Number(inIs0 ? r0 : r1) / Math.pow(10, inDec);
-        const rOut = Number(inIs0 ? r1 : r0) / Math.pow(10, outDec);
-        if (rIn <= 0 || rOut <= 0) { $("amountOut").value = "0 (empty pool)"; return; }
-        const amtInWithFee = inAfterFee * (1 - (t.v2FeeBps || 29) / 10000);
-        const out = (amtInWithFee * rOut) / (rIn + amtInWithFee);
-        $("amountOut").value = fmt(out, 6);
-      } else {
         // V3 spot quote from slot0 sqrtPriceX96 (adjusted for 1% pool fee)
         const [t0Hex, slot0Hex] = await Promise.all([
           ethCall(poolAddr, "0x0dfe1681"),
@@ -308,7 +284,6 @@
         const spotOutPerIn = inIs0 ? (price1Per0Raw * scale) : (scale / price1Per0Raw);
         const estOut = inAfterFee * spotOutPerIn * (1 - (t.v3FeeTier || 10000) / 1e6);
         $("amountOut").value = fmt(estOut, 6);
-      }
     } catch {
       if ($("amountOut")) $("amountOut").value = "Quote error";
     }
@@ -320,7 +295,7 @@
     if (!routerAddr) return toast("Router not deployed yet.");
     if (!window.ethers) return toast("ethers.js still loading — try again in a second.");
     const t = currentToken();
-    const poolAddr = routeVer === "V2" ? t.v2Pool : t.v3Pool;
+    const poolAddr = t.v3Pool;
     if (!poolAddr) return toast("Selected pool not created yet.");
     const rawIn = $("amountIn").value;
     if (!rawIn || Number(rawIn) <= 0) return toast("Enter an amount.");

@@ -17,7 +17,7 @@ window.AQI_CONFIG = {
   aqins: "0x7be9e392e91a30b1d034125ddbf08f64724c3c41",
   vaultV1Address: "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
 
-  // Deployed V2 Contracts (leave empty until owner deploys from /deploy/)
+  // Router, Vault V2 and Marketplace (leave empty until owner deploys from /deploy/)
   routerAddress: "",
   vaultV2Address: "",
   marketplaceAddress: "",
@@ -28,8 +28,6 @@ window.AQI_CONFIG = {
   // DEX Infrastructure (PulseChain)
   libertyNpm: "0x19b1347900840e7a299F339868881750918FAD91",
   libertyFactory: "0x796fcbDC956b85797EFe21145Aa97599B7FB36a6",
-  pulsexV2Router: "0x165C3410fC91EF562C50559f7d2289fEbed552d9",
-  pulsexV2Factory: "0x29eA7545DEf87022BAdc76323F373EA1e707C523",
 
   // IPFS CID (updated automatically during build)
   ipfsCid: "bafybeicvmj4tkarf3eryjdz2sdwkcrmn55mmrlauvw53hapuzkfqidxbjy",
@@ -41,18 +39,20 @@ window.AQI_CONFIG = {
     "0x0000000000000000000000000000000000000369"
   ],
 
-  // Approved Paired Tokens (V2 = PulseX V2 Pool, V3 = LibertySwap V3 Vault Pool)
+  // Approved Paired Tokens (V3 only: LibertySwap V3 Vault pools). Final list confirmed by the owner.
   tokens: [
-    { symbol: "pDAI", name: "DAI from Ethereum (pDAI)", address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18, v2Pool: "0x45288EB1C40E952B0c08410D29140411Db06885B", v2FeeBps: 29, v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", v3FeeTier: 10000 },
-    { symbol: "PLS", name: "Pulse / Wrapped PLS", address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", decimals: 18, isNative: true, v2Pool: "0xeD56dff45E813199164071d42Cb1E881933F55f4", v2FeeBps: 29, v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", v3FeeTier: 10000 },
-    { symbol: "pHEX", name: "HEX (PulseChain)", address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", decimals: 8, isNew: true, v2Pool: "0x9210ee37d958C21Ca2657A320D861F980Fd08132", v2FeeBps: 29, v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31", v3FeeTier: 10000 },
-    { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, isNew: true, v2Pool: "0x6eCC5AD0020314Bb2342f6860EA943AC2Be81433", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
-    { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, isNew: true, v2Pool: "0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995", v2FeeBps: 29, v3Pool: "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3", v3FeeTier: 10000 },
-    { symbol: "MINTCOIN", name: "Mint Coin (MC)", address: "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2", decimals: 18, isNew: true, v2Pool: "0x65bAaaFEDc89a86Ed3C29175eED3327dcf192138", v2FeeBps: 29, v3Pool: "", v3FeeTier: 10000 },
-    { symbol: "CV", name: "Commitment Value", address: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", decimals: 18, v2Pool: "0x0DceF9771E7111D0fb1d040c2Bd17E8192e1d15b", v2FeeBps: 29, v3Pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", v3FeeTier: 10000 },
-    { symbol: "PLSX", name: "PulseX", address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", decimals: 18, v2Pool: "", v2FeeBps: 29, v3Pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", v3FeeTier: 10000 },
-    { symbol: "PRVX", name: "ProveX", address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", decimals: 18, v2Pool: "", v2FeeBps: 29, v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", v3FeeTier: 10000 },
-    { symbol: "PCOCK", name: "Peacock", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", decimals: 18, v2Pool: "0x88dC214f1663215B0d178f060f109acC6A2d2E7F", v2FeeBps: 29, v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", v3FeeTier: 10000 }
+    { symbol: "pDAI", name: "DAI from Ethereum (pDAI)", address: "0x6B175474E89094C44Da98b954EedeAC495271d0F", decimals: 18, v3Pool: "0xE91b5130BCD4CaF2Aa852198Cc5EcF74908A1a67", v3FeeTier: 10000 },
+    { symbol: "pMINT", name: "pMINT", address: "0xFf640cBd35A618Df1348D861B5e47f7eaB05b422", decimals: 18, v3Pool: "0x0cEc5C5Db2ecF572F0380bB9F7f524dfbA2e5D31", v3FeeTier: 10000 },
+    { symbol: "PLS", name: "Pulse / Wrapped PLS", address: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27", decimals: 18, isNative: true, v3Pool: "0xc8F8cbbB3C65991559aD613AfC21ee1211AfCff8", v3FeeTier: 10000 },
+    { symbol: "pHEX", name: "HEX (PulseChain)", address: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39", decimals: 8, isNew: true, v3Pool: "0x859959d9Eda8588DbC57Aa235B93675FC396cB31", v3FeeTier: 10000 },
+    { symbol: "eHEX", name: "HEX from Ethereum (eHEX)", address: "0x57fde0a71132198BBeC939B98976993d8D89D225", decimals: 8, isNew: true, v3Pool: "", v3FeeTier: 10000 },
+    { symbol: "CLOVER", name: "Clover", address: "0xAAca7cAEbab5a3593D83B1f461D7f4f4f2795D9d", decimals: 18, isNew: true, v3Pool: "0xe9D663570687a8A65FFB2AbAE238ed27cadaF4a3", v3FeeTier: 10000 },
+    { symbol: "MINTCOIN", name: "Mint Coin (MC)", address: "0x2ba46688cA3D83cBfe7a5e1572Fc55EE724651f2", decimals: 18, isNew: true, v3Pool: "", v3FeeTier: 10000 },
+    { symbol: "CV", name: "Commitment Value", address: "0x83c8b596B0825326707F5BC88E2bd2a052d3FfBa", decimals: 18, v3Pool: "0xE95bDc695266DF6c8cc0Ef0D4C0B1fF42CD866f1", v3FeeTier: 10000 },
+    { symbol: "PLSX", name: "PulseX", address: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab", decimals: 18, v3Pool: "0x688fDeD4E33912E433137c12BF7b4D780f128B1d", v3FeeTier: 10000 },
+    { symbol: "PRVX", name: "ProveX", address: "0xF6f8Db0aBa00007681F8fAF16A0FDa1c9B030b11", decimals: 18, v3Pool: "0xc5222bA04EF34152491DdacCF606860554510EA8", v3FeeTier: 10000 },
+    { symbol: "PCOCK", name: "Peacock", address: "0xc10A4Ed9b4042222d69ff0B374eddd47ed90fC1F", decimals: 18, v3Pool: "0x16A517b95A91f43a5dc6eD23D061983A27B15550", v3FeeTier: 10000 },
+    { symbol: "WINTER", name: "WINTER", address: "0x1Ac4691e8b308a7E01C1ed9611D198590bf3e18f", decimals: 18, v3Pool: "", v3FeeTier: 10000, note: "V3 pool added when the owner creates the vault WINTER position" }
   ],
 
   // Existing Vault V1 Locked Positions (0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95)
@@ -73,7 +73,6 @@ window.AQI_CONFIG = {
     "0x1525E48AE562cFE710E9c4bb5ec4A252D1a83995",
     "0x28F19618D7E63833595fc59EF50f48F2af421f0E",
     "0x45288EB1C40E952B0c08410D29140411Db06885B",
-    "0x63B3084383dA37ce596d62A93b1d0fb3198f62dD",
     "0xA4821D1D3bc001De3d3Df72EdB7BCF90472589b8",
     "0x0CEC5C5Db2ecf572F0380bB9F7f524dfbA2e5D31",
     "0x688fDeD4E33912E433137c12BF7b4D780f128B1d",

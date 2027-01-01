@@ -129,13 +129,11 @@
     const pairsBody = $("pairsBody");
     if (pairsBody) {
       pairsBody.innerHTML = tokens.map((t) => {
-        const v2 = t.v2Pool ? `<a class="mono" href="${EXPLORER}/address/${t.v2Pool}" target="_blank" rel="noopener">${shortAddr(t.v2Pool)}</a>` : '<span class="muted">—</span>';
         const v3 = t.v3Pool ? `<a class="mono" href="${EXPLORER}/address/${t.v3Pool}" target="_blank" rel="noopener">${shortAddr(t.v3Pool)}</a>` : '<span class="muted">—</span>';
         const badge = t.isNew ? ' <span class="pill" style="padding:2px 7px;font-size:0.7rem;">New</span>' : '';
         return `<tr>
           <td><strong>AQI / ${t.symbol}</strong>${badge}</td>
           <td><a class="mono" href="${EXPLORER}/token/${t.address}" target="_blank" rel="noopener">${shortAddr(t.address)}</a></td>
-          <td>${v2}</td>
           <td>${v3}</td>
         </tr>`;
       }).join("");

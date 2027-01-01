@@ -169,8 +169,8 @@ a:hover { text-decoration: underline; }
   background: #0b1430; color: var(--cyan); font-size: 1.1rem; font-weight: 900; cursor: pointer;
 }
 
-/* V2/V3 Switch */
-.route-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+/* V3 route indicator */
+.route-toggle { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0; }
 .route-opt {
   padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(147,168,204,0.28);
   background: rgba(5,9,24,0.7); color: var(--muted); cursor: pointer; text-align: left;

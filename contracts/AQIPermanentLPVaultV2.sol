@@ -20,32 +20,21 @@ pragma solidity ^0.8.20;
 //  - Fees only ever go to .aqi holders. There is no owner withdrawal path and
 //    no way to redirect fees.
 //
-//  TWO FEE BUCKETS
-//   (a) ZODIAC bucket: positions whose non-AQI side is FUSEr, pCOIN, MINTCOIN,
-//       TEDDY BEAR, $DEX or WINTER. Their harvested fees are pushed to the
-//       ZodiacLockVault, which pays them to .aqi wallets that locked ZODIAC.
-//   (b) .aqi bucket: every other AQI pair. Fees are split evenly across the
-//       .aqi names registered with this vault (same accounting as V1).
-//       Tokens sent straight to the vault (donations, and the AQI DEX router
-//       fee) also go to bucket (b).
+//  FEES
+//  - 100% of the V3 LP fees collected from positions locked in this vault go to
+//    .aqi holders: they are split evenly across the .aqi names registered with
+//    this vault (same accounting as V1). There is no other fee destination.
+//  - Tokens sent straight to the vault (donations) also go to .aqi holders.
+//  - Every locked AQI pair is treated the same; no pair gets special treatment.
 //
 //  WHY A REGISTRY (same reason as V1): .aqi tokenIds are keccak hashes, AQINS
 //  has no enumeration, so each .aqi name registers here once and earns from
 //  harvests that happen after it registered.
 //
-//  DEPLOYMENT LINK: VaultV2 and ZodiacLockVault point at each other, so the
-//  lock vault address cannot be known in this constructor. The owner may set it
-//  ONCE with setZodiacLockVault(), and only before freezePairs(). After the
-//  freeze the destination is permanent. Until it is set, bucket (a) fees are
-//  held here (accounted separately) and forwarded on the next harvest.
 // =============================================================================
 
 interface IAQINS {
     function ownerOf(uint256 tokenId) external view returns (address);
-}
-
-interface IZodiacLockVault {
-    function notifyReward(address token, uint256 amount) external;
 }
 
 interface INonfungiblePositionManager {
@@ -98,9 +87,6 @@ contract AQIPermanentLPVaultV2 {
     uint256 private constant NOT_ENTERED = 1;
     uint256 private constant ENTERED = 2;
 
-    uint8 public constant BUCKET_AQI = 0; // bucket (b): all registered .aqi names
-    uint8 public constant BUCKET_ZODIAC = 1; // bucket (a): ZodiacLockVault
-
     IAQINS public immutable aqins;
     address public immutable aqi;
     address public immutable owner;
@@ -109,23 +95,16 @@ contract AQIPermanentLPVaultV2 {
     address[] private _managerList;
     mapping(address => bool) public allowedPositionManager;
 
-    /// @notice The six non-AQI tokens whose pairs feed the ZodiacLockVault (bucket a).
-    mapping(address => bool) public zodiacBucketToken;
-
     /// @notice Approved non-AQI side of a locked pair. Frozen by freezePairs().
     mapping(address => bool) public allowedPairToken;
     address[] private _pairTokenList;
     bool public pairsFrozen;
-
-    /// @notice Destination of bucket (a) fees. Set once, locked by freezePairs().
-    address public zodiacLockVault;
 
     struct LockedPosition {
         address manager;
         uint256 tokenId;
         address token0;
         address token1;
-        uint8 bucket;
     }
 
     LockedPosition[] private _locked;
@@ -139,18 +118,15 @@ contract AQIPermanentLPVaultV2 {
     mapping(uint256 => uint256) public registeredAt; // 1-based registration number; 0 = not registered
     mapping(uint256 => uint64) public registeredAtTime;
 
-    // ---- bucket (b) reward accounting (V1 logic) ----
+    // ---- .aqi reward accounting (V1 logic) ----
     address[] private _rewardTokens;
     mapping(address => bool) public isRewardToken;
     mapping(address => uint256) public accPerDomain; // scaled by 1e36
     mapping(address => uint256) public undistributed; // harvested while 0 domains were registered
-    /// @notice Tokens held here that belong to bucket (b) .aqi holders.
+    /// @notice Tokens held here that belong to .aqi holders.
     mapping(address => uint256) public accountedBalance;
-    /// @notice Bucket (a) fees held here waiting to be forwarded to the ZodiacLockVault.
-    mapping(address => uint256) public zodiacPending;
-    mapping(address => uint256) public totalHarvestedAqiBucket;
-    mapping(address => uint256) public totalHarvestedZodiacBucket;
-    mapping(address => uint256) public totalForwardedToZodiac;
+    /// @notice Total fees harvested from locked positions and credited to .aqi holders, per token.
+    mapping(address => uint256) public totalHarvested;
 
     // Cumulative collected fees per locked position index (LibertySwap-style per-pair fee view).
     mapping(uint256 => uint256) public positionCollected0;
@@ -169,7 +145,6 @@ contract AQIPermanentLPVaultV2 {
         uint128 tokensOwed1;
         uint256 collected0;
         uint256 collected1;
-        uint8 bucket;
     }
     mapping(address => uint256) public totalPaid;
     mapping(uint256 => mapping(address => uint256)) public rewardDebt;
@@ -178,16 +153,13 @@ contract AQIPermanentLPVaultV2 {
     uint256 public harvestCount;
     uint256 private _status = NOT_ENTERED;
 
-    event PositionLocked(uint256 indexed index, address indexed positionManager, uint256 tokenId, address token0, address token1, uint8 bucket);
+    event PositionLocked(uint256 indexed index, address indexed positionManager, uint256 tokenId, address token0, address token1);
     event PairTokenAllowed(address indexed token);
     event PairsFrozen(uint256 pairTokenCount);
-    event ZodiacLockVaultSet(address indexed zodiacLockVault);
     event DomainRegistered(uint256 indexed aqiTokenId, uint256 indexed registrationNumber);
     event RewardTokenAdded(address indexed token);
-    event Harvested(uint256 indexed index, address indexed manager, uint256 tokenId, address token, uint256 amount, uint8 bucket);
+    event Harvested(uint256 indexed index, address indexed manager, uint256 tokenId, address token, uint256 amount);
     event Donated(address indexed token, uint256 amount);
-    event ForwardedToZodiac(address indexed token, uint256 amount, address indexed zodiacLockVault);
-    event ZodiacForwardFailed(address indexed token, uint256 amount);
     event Claimed(uint256 indexed aqiTokenId, address indexed to, address indexed token, uint256 amount);
     event LiquidityAdded(uint256 indexed index, uint128 liquidity, uint256 amount0, uint256 amount1);
 
@@ -206,15 +178,12 @@ contract AQIPermanentLPVaultV2 {
     /// @param _aqins AQINS 0x7be9e392e91a30b1d034125ddbf08f64724c3c41
     /// @param _aqi AQI 0x4F9c985a762875f0A12C11eBA850b2945aEFD964
     /// @param _managers V3 position managers, e.g. LibertySwap 0x19b1347900840e7a299F339868881750918FAD91
-    /// @param _pairTokens Approved pair tokens (the 19).
-    /// @param _zodiacBucketTokens The six bucket (a) tokens: FUSEr, pCOIN, MINTCOIN, TEDDY, $DEX, WINTER.
-    ///        Each must also be in _pairTokens.
+    /// @param _pairTokens Approved non-AQI pair tokens.
     constructor(
         address _aqins,
         address _aqi,
         address[] memory _managers,
-        address[] memory _pairTokens,
-        address[] memory _zodiacBucketTokens
+        address[] memory _pairTokens
     ) {
         require(_aqins != address(0), "zero aqins");
         require(_aqi != address(0), "zero aqi");
@@ -232,15 +201,10 @@ contract AQIPermanentLPVaultV2 {
             _allowPairToken(_pairTokens[i]);
         }
         _addRewardToken(_aqi);
-        for (uint256 i = 0; i < _zodiacBucketTokens.length; i++) {
-            address t = _zodiacBucketTokens[i];
-            require(allowedPairToken[t], "zodiac token not a pair token");
-            zodiacBucketToken[t] = true;
-        }
     }
 
     // =========================================================================
-    //  Owner setup: pair list, freeze, ZodiacLockVault link
+    //  Owner setup: pair list and freeze
     // =========================================================================
 
     /// @notice Approve another non-AQI token for AQI pairs. Only before freezePairs().
@@ -255,15 +219,6 @@ contract AQIPermanentLPVaultV2 {
         for (uint256 i = 0; i < tokens.length; i++) {
             _allowPairToken(tokens[i]);
         }
-    }
-
-    /// @notice Link the ZodiacLockVault. Callable once, only before freezePairs().
-    function setZodiacLockVault(address lockVault) external onlyOwner {
-        require(!pairsFrozen, "pairs frozen");
-        require(zodiacLockVault == address(0), "already set");
-        require(lockVault != address(0) && lockVault.code.length > 0, "bad lock vault");
-        zodiacLockVault = lockVault;
-        emit ZodiacLockVaultSet(lockVault);
     }
 
     /// @notice One-way: locks the pair list forever. After this no new token pair
@@ -309,11 +264,10 @@ contract AQIPermanentLPVaultV2 {
         address partner = _partnerOf(token0, token1);
         require(!isLockedPosition[msg.sender][tokenId], "already locked");
 
-        uint8 bucket = zodiacBucketToken[partner] ? BUCKET_ZODIAC : BUCKET_AQI;
         uint256 index = _locked.length;
-        _locked.push(LockedPosition({manager: msg.sender, tokenId: tokenId, token0: token0, token1: token1, bucket: bucket}));
+        _locked.push(LockedPosition({manager: msg.sender, tokenId: tokenId, token0: token0, token1: token1}));
         isLockedPosition[msg.sender][tokenId] = true;
-        emit PositionLocked(index, msg.sender, tokenId, token0, token1, bucket);
+        emit PositionLocked(index, msg.sender, tokenId, token0, token1);
         return this.onERC721Received.selector;
     }
 
@@ -332,7 +286,7 @@ contract AQIPermanentLPVaultV2 {
         require(index < _locked.length, "bad index");
         LockedPosition memory p = _locked[index];
 
-        // Baselines include fees held for .aqi holders / Zodiac, so refunds never touch them.
+        // Baselines include fees held for .aqi holders, so refunds never touch them.
         uint256 base0 = _balanceOf(p.token0, address(this));
         uint256 base1 = _balanceOf(p.token1, address(this));
 
@@ -374,7 +328,7 @@ contract AQIPermanentLPVaultV2 {
     //  .aqi domain registry
     // =========================================================================
 
-    /// @notice Register an existing .aqi name so it earns from FUTURE bucket (b) harvests.
+    /// @notice Register an existing .aqi name so it earns from FUTURE harvests.
     function registerDomain(uint256 aqiTokenId) public returns (uint256 registrationNumber) {
         require(registeredAt[aqiTokenId] == 0, "already registered");
         require(aqins.ownerOf(aqiTokenId) != address(0), "missing token");
@@ -406,21 +360,17 @@ contract AQIPermanentLPVaultV2 {
         for (uint256 i = 0; i < n; i++) {
             _harvestOne(i);
         }
-        _forwardZodiac();
     }
 
     function harvestPosition(uint256 index) external nonReentrant {
         require(index < _locked.length, "bad index");
         _distributeDonations();
         _harvestOne(index);
-        _forwardZodiac();
     }
 
-    /// @notice Credit tokens sent directly here (donations, AQI DEX router fees) to bucket (b),
-    ///         and retry forwarding any bucket (a) fees still waiting.
+    /// @notice Credit tokens sent directly here (donations) to .aqi holders.
     function syncDonations() external nonReentrant {
         _distributeDonations();
-        _forwardZodiac();
     }
 
     function _harvestOne(uint256 index) internal {
@@ -449,55 +399,26 @@ contract AQIPermanentLPVaultV2 {
     function _credit(uint256 index, LockedPosition memory p, address token, uint256 amount) internal {
         if (amount == 0) return;
         harvestCount += 1;
-        if (p.bucket == BUCKET_ZODIAC) {
-            zodiacPending[token] += amount;
-            totalHarvestedZodiacBucket[token] += amount;
-        } else {
-            accountedBalance[token] += amount;
-            totalHarvestedAqiBucket[token] += amount;
-            _distribute(token, amount + undistributed[token]);
-        }
-        emit Harvested(index, p.manager, p.tokenId, token, amount, p.bucket);
+        // 100% of harvested V3 LP fees go to .aqi holders.
+        accountedBalance[token] += amount;
+        totalHarvested[token] += amount;
+        _distribute(token, amount + undistributed[token]);
+        emit Harvested(index, p.manager, p.tokenId, token, amount);
     }
 
-    /// @dev Any balance above what is owed to bucket (b) and what is waiting for bucket (a)
-    ///      is a donation and goes to bucket (b).
+    /// @dev Any balance above what is owed to .aqi holders is a donation and goes to .aqi holders.
     function _distributeDonations() internal {
         uint256 n = _rewardTokens.length;
         for (uint256 i = 0; i < n; i++) {
             address token = _rewardTokens[i];
             uint256 bal = _balanceOf(token, address(this));
-            uint256 kept = accountedBalance[token] + zodiacPending[token];
+            uint256 kept = accountedBalance[token];
             if (bal > kept) {
                 uint256 extra = bal - kept;
                 accountedBalance[token] += extra;
                 harvestCount += 1;
                 _distribute(token, extra + undistributed[token]);
                 emit Donated(token, extra);
-            }
-        }
-    }
-
-    /// @dev Push waiting bucket (a) fees to the ZodiacLockVault. Never reverts the harvest.
-    function _forwardZodiac() internal {
-        address lv = zodiacLockVault;
-        if (lv == address(0)) return;
-        uint256 n = _rewardTokens.length;
-        for (uint256 i = 0; i < n; i++) {
-            address token = _rewardTokens[i];
-            uint256 amount = zodiacPending[token];
-            if (amount == 0) continue;
-            uint256 before = _balanceOf(token, lv);
-            _safeTransfer(token, lv, amount);
-            uint256 received = _balanceOf(token, lv) - before;
-            try IZodiacLockVault(lv).notifyReward(token, received) {
-                zodiacPending[token] = 0;
-                totalForwardedToZodiac[token] += amount;
-                emit ForwardedToZodiac(token, received, lv);
-            } catch {
-                // Roll back the transfer so accounting stays exact; retry later.
-                emit ZodiacForwardFailed(token, amount);
-                revert("zodiac forward failed");
             }
         }
     }
@@ -514,7 +435,7 @@ contract AQIPermanentLPVaultV2 {
     }
 
     // =========================================================================
-    //  Claims (bucket b). Anyone may trigger; payout goes to the current .aqi owner.
+    //  Claims. Anyone may trigger; payout goes to the current .aqi owner.
     // =========================================================================
 
     function claim(uint256 aqiTokenId) public nonReentrant returns (uint256[] memory amounts) {
@@ -613,10 +534,10 @@ contract AQIPermanentLPVaultV2 {
     function lockedPosition(uint256 index)
         external
         view
-        returns (address manager, uint256 tokenId, address token0, address token1, uint8 bucket)
+        returns (address manager, uint256 tokenId, address token0, address token1)
     {
         LockedPosition memory p = _locked[index];
-        return (p.manager, p.tokenId, p.token0, p.token1, p.bucket);
+        return (p.manager, p.tokenId, p.token0, p.token1);
     }
 
     function positionManagers() external view returns (address[] memory) {
@@ -649,7 +570,6 @@ contract AQIPermanentLPVaultV2 {
         info.token1 = p.token1;
         info.collected0 = positionCollected0[index];
         info.collected1 = positionCollected1[index];
-        info.bucket = p.bucket;
         try INonfungiblePositionManager(p.manager).positions(p.tokenId) returns (
             uint96,
             address,

@@ -159,7 +159,7 @@
         <div class="grid-3">
           <div class="step-card">
             <h3>⚡ AQI DEX + Aggregator</h3>
-            <p class="muted">Verified AQI-only routing across PulseX V2 &amp; LibertySwap V3 with IPFS &amp; Light RPC support.</p>
+            <p class="muted">Verified AQI-only routing through LibertySwap V3 pools (V3 only) with IPFS &amp; Light RPC support.</p>
             <button class="btn btn-sm btn-ghost" type="button" data-tab-link="dex">Read Overview →</button>
           </div>
           <div class="step-card">
@@ -186,7 +186,7 @@
             <h3>Key Features</h3>
             <ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:6px;">
               <li><strong>Verified AQI Pools Only:</strong> Trades route exclusively through the official AQI pair registry — no spoofed tokens or rogue pools.</li>
-              <li><strong>V2 / V3 Route Choice:</strong> Pick between PulseX V2 pools and LibertySwap V3 pools with live quotes side by side.</li>
+              <li><strong>V3 Only:</strong> Every swap routes through a verified LibertySwap V3 AQI pool, with live on-chain quotes.</li>
               <li><strong>Fixed 0.30% Protocol Fee:</strong> Transparent, immutable 0.30% DEX fee locked in the router contract.</li>
               <li><strong>Frozen Pool List:</strong> Once finalized and frozen on-chain, the pool registry cannot be altered.</li>
               <li><strong>V3 Vault Rewards:</strong> V3 vault LP fees reward <code>.aqi</code> name holders.</li>
@@ -199,7 +199,7 @@
               <li>Open <a href="./dex/"><strong>/dex/</strong></a> and click <strong>Connect Wallet</strong> on PulseChain (Chain ID 369).</li>
               <li>Optional: enter your preferred PulseChain RPC in the top RPC bar (or click <strong>Local Light RPC (8545)</strong> if running the Light RPC kit).</li>
               <li>Pick the token you want to swap into or out of AQI and enter an amount.</li>
-              <li>Compare the live <strong>V2 (PulseX)</strong> and <strong>V3 (LibertySwap Vault)</strong> quotes and select your preferred route.</li>
+              <li>Check the live <strong>LibertySwap V3</strong> quote for the selected AQI pair.</li>
               <li>Approve the token (first time only) and confirm the swap in your wallet.</li>
             </ol>
           </div>
@@ -493,8 +493,8 @@
         <p class="muted">Approved PulseChain pairs for the AQI ecosystem (latest additions: <strong>pHEX, eHEX, CLOVER, MINTCOIN</strong>).</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Pair</th><th>Token Contract</th><th>PulseX V2</th><th>LibertySwap V3</th></tr></thead>
-            <tbody id="pairsBody"><tr><td colspan="4" class="muted">Loading pairs…</td></tr></tbody>
+            <thead><tr><th>Pair</th><th>Token Contract</th><th>LibertySwap V3</th></tr></thead>
+            <tbody id="pairsBody"><tr><td colspan="3" class="muted">Loading pairs…</td></tr></tbody>
           </table>
         </div>
       </div>

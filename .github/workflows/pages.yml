@@ -39,7 +39,7 @@ jobs:
           if [ -d deploy ]; then cp -a deploy _site/deploy; fi
           if [ -d zodiac ]; then cp -a zodiac _site/zodiac; fi
           if [ -d whitepaper ]; then cp -a whitepaper _site/whitepaper; fi
-          if [ -d contracts ]; then cp -a contracts _site/contracts; fi
+          # Solidity sources are intentionally NOT published (contracts/ stays in the repo only).
 
       - name: Restore binary assets stored as UTF-8 text
         run: |
