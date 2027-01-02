@@ -23,10 +23,10 @@
 
 ## Ecosystem Pages
 - Home & How to Buy: https://kryptoweezy.github.io/aqi/
-- AQI DEX + Aggregator: https://kryptoweezy.github.io/aqi/dex/ (fixed 0.30% DEX fee, verified LibertySwap V3 AQI pools only (V3 only), IPFS & Light RPC ready)
+- AQI DEX + Aggregator: https://kryptoweezy.github.io/aqi/dex/ (live verified router 0x6a209C3dBCF789551104722903de90c8882fBB05; sealed: 8 pairs, no owner; fixed 0.30% DEX fee, verified LibertySwap V3 AQI pools only (V3 only), IPFS & Light RPC ready)
 - Permanent LP Vault: https://kryptoweezy.github.io/aqi/vault/ (Vault V1, Sealed: 0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95; V3 vault LP fees reward .aqi name holders)
 - .aqi Name Service (AQINS): https://kryptoweezy.github.io/aqi/domains/ (ERC-721: 0x7Be9E392E91a30B1d034125DdbF08F64724c3C41; 100% of registration/renewal AQI burned; 11 registered)
-- Trustless ERC-721 Marketplace: https://kryptoweezy.github.io/aqi/#marketplace (Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs); no escrow; Settled in PLS, AQI, pDAI or DAI; 2.5% of every sale buys and burns AQI; listings expire after 90 days; No .aqi name required; verifiable on-chain events; launching soon)
+- Trustless ERC-721 Marketplace: https://kryptoweezy.github.io/aqi/#marketplace (Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs); no escrow; Settled in PLS, AQI, pDAI or DAI; 2.5% of every sale buys and burns AQI; listings expire after 90 days; No .aqi name required; verifiable on-chain events; live and verified: 0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa)
 - Newsletter (Aquarian Innovation Weekly, 100% Free): https://kryptoweezy.github.io/aqi/newsletter/
 - Mystery: https://kryptoweezy.github.io/aqi/mystery/ (Mystery Mining Contract — dropping February 3rd. Something new is coming to the Aquarian universe.)
 - Telegram: https://t.me/AquarianInnovation

@@ -202,7 +202,7 @@
     }).join("");
     sel.value = selectedSym;
 
-    sel.addEventListener("change", () => { selectedSym = sel.value; updateRouteButtons(); updateQuote(); });
+    sel.addEventListener("change", () => { selectedSym = sel.value; updateSwapLabels(); updateRouteButtons(); updateQuote(); });
     $("amountIn")?.addEventListener("input", () => updateQuote());
     $("flipBtn")?.addEventListener("click", () => {
       direction = direction === "buy" ? "sell" : "buy";
@@ -223,6 +223,48 @@
     updateSwapLabels();
     updateRouteButtons();
     updateQuote();
+    loadRouterPools();
+  }
+
+  let quoteSequence = 0;
+  async function resolveRouterPool(routerAddr, t) {
+    const data = await ethCall(routerAddr, "0xbbe4f6db" + padAddr(t.v3Pool));
+    if (!data || data.length < 2 + 256) throw new Error("Live router returned no pool data.");
+    const word = (i) => data.slice(2 + i * 64, 2 + (i + 1) * 64);
+    const token0 = "0x" + word(0).slice(24).toLowerCase();
+    const token1 = "0x" + word(1).slice(24).toLowerCase();
+    const aqi = C.aqi.toLowerCase();
+    const partner = (t.isNative ? C.wpls : t.address).toLowerCase();
+    const matches = (token0 === aqi && token1 === partner) || (token1 === aqi && token0 === partner);
+    if (BigInt("0x" + word(3)) !== 1n || !matches) throw new Error("This pair is not registered on the live AQI router.");
+    return { address: t.v3Pool, token0, token1, fee: Number(BigInt("0x" + word(2))) };
+  }
+
+  async function loadRouterPools() {
+    const routerAddr = getRouterAddr();
+    if (!routerAddr || !($("pairsTbody") || $("routerPoolStatus"))) return;
+    try {
+      const [countHex, listHex] = await Promise.all([
+        ethCall(routerAddr, "0xf525cb68"),
+        ethCall(routerAddr, "0xff657f55")
+      ]);
+      const count = Number(hexToBig(countHex));
+      const hex = listHex.slice(2);
+      const offset = Number(BigInt("0x" + hex.slice(0, 64))) * 2;
+      const length = Number(BigInt("0x" + hex.slice(offset, offset + 64)));
+      const pools = Array.from({ length }, (_, i) => "0x" + hex.slice(offset + 64 + i * 64 + 24, offset + 128 + i * 64).toLowerCase());
+      if (count !== pools.length) throw new Error("Router pool list mismatch.");
+      window.AQI_ROUTER_POOLS = { count, pools };
+      if ($("routerPoolStatus")) $("routerPoolStatus").textContent = "🟢 Live router · " + count + " registered pools";
+      if ($("pairsTbody")) {
+        $("pairsTbody").innerHTML = pools.map((pool) => {
+          const t = C.tokens.find((x) => x.v3Pool.toLowerCase() === pool);
+          return '<tr><td><strong>AQI / ' + (t ? t.symbol : shortAddr(pool)) + '</strong> ' + (t && t.isNew ? '<span class="pill gold" style="padding:2px 7px;font-size:0.7rem;">NEW</span>' : '') + '</td><td class="mono"><a href="' + C.explorer + '/address/' + pool + '" target="_blank" rel="noopener">' + shortAddr(pool) + '</a></td></tr>';
+        }).join("");
+      }
+    } catch {
+      if ($("routerPoolStatus")) $("routerPoolStatus").textContent = "Unable to load live router pools — refresh to try again.";
+    }
   }
 
   function currentToken() {
@@ -244,6 +286,8 @@
   }
 
   async function updateQuote() {
+    const sequence = ++quoteSequence;
+    const selectedDirection = direction;
     const t = currentToken();
     const rawIn = parseFloat($("amountIn")?.value || "0");
     const poolAddr = t.v3Pool;
@@ -264,7 +308,7 @@
     }
 
     if ($("quotePool")) $("quotePool").textContent = poolAddr ? shortAddr(poolAddr) : "Not created yet";
-    if ($("quoteFee")) $("quoteFee").textContent = rawIn > 0 ? `${fmt(rawIn * 0.003, 6)} ${direction === "buy" ? t.symbol : "AQI"} (0.30%)` : "0.30% fixed";
+    if ($("quoteFee")) $("quoteFee").textContent = rawIn > 0 ? `${fmt(rawIn * 0.003, 6)} ${selectedDirection === "buy" ? t.symbol : "AQI"} (0.30%)` : "0.30% fixed";
     if ($("quoteLpFee")) $("quoteLpFee").textContent = "1.00% → Vault (.aqi holders)";
 
     if (!poolAddr || !rawIn || rawIn <= 0) {
@@ -273,26 +317,56 @@
     }
 
     try {
-      const inDec = direction === "buy" ? t.decimals : 18;
-      const outDec = direction === "buy" ? 18 : t.decimals;
-      const inAfterFee = rawIn * (1 - C.dexFeeBps / 10000);
-
-        // V3 spot quote from slot0 sqrtPriceX96 (adjusted for 1% pool fee)
-        const [t0Hex, slot0Hex] = await Promise.all([
-          ethCall(poolAddr, "0x0dfe1681"),
-          ethCall(poolAddr, "0x3850c7bd")
+      const inDec = selectedDirection === "buy" ? t.decimals : 18;
+      const outDec = selectedDirection === "buy" ? 18 : t.decimals;
+      let route = null;
+      let feeBps = C.dexFeeBps;
+      if (routerAddr) {
+        const [liveRoute, feeHex] = await Promise.all([
+          resolveRouterPool(routerAddr, t),
+          ethCall(routerAddr, "0xbf333f2c")
         ]);
-        const t0 = "0x" + t0Hex.slice(26, 66).toLowerCase();
-        const sqrtP = Number(BigInt("0x" + slot0Hex.slice(2, 66))) / Math.pow(2, 96);
-        if (!sqrtP) { $("amountOut").value = "0 (uninitialized)"; return; }
-        const price1Per0Raw = sqrtP * sqrtP; // raw token1 / raw token0
-        const inAddr = (direction === "buy" ? t.address : C.aqi).toLowerCase();
-        const inIs0 = t0 === inAddr;
-        const scale = Math.pow(10, inDec - outDec);
-        const spotOutPerIn = inIs0 ? (price1Per0Raw * scale) : (scale / price1Per0Raw);
-        const estOut = inAfterFee * spotOutPerIn * (1 - (t.v3FeeTier || 10000) / 1e6);
-        $("amountOut").value = fmt(estOut, 6);
+        route = liveRoute;
+        feeBps = Number(hexToBig(feeHex));
+      }
+      const inAfterFee = rawIn * (1 - feeBps / 10000);
+      const activePool = route ? route.address : poolAddr;
+      const t0 = route ? route.token0 : "0x" + (await ethCall(activePool, "0x0dfe1681")).slice(26, 66).toLowerCase();
+      const slot0Hex = await ethCall(activePool, "0x3850c7bd");
+      const sqrtP = Number(BigInt("0x" + slot0Hex.slice(2, 66))) / Math.pow(2, 96);
+      if (sequence !== quoteSequence) return;
+      if (!sqrtP) { $("amountOut").value = "0 (uninitialized)"; return; }
+      const price1Per0Raw = sqrtP * sqrtP; // raw token1 / raw token0
+      const inAddr = (selectedDirection === "buy" ? (t.isNative ? C.wpls : t.address) : C.aqi).toLowerCase();
+      const inIs0 = t0 === inAddr;
+      const scale = Math.pow(10, inDec - outDec);
+      const spotOutPerIn = inIs0 ? (price1Per0Raw * scale) : (scale / price1Per0Raw);
+      const poolFee = route ? route.fee : (t.v3FeeTier || 10000);
+      let estOut = inAfterFee * spotOutPerIn * (1 - poolFee / 1e6);
+
+      // Native PLS input can be simulated directly on the live router, including price impact.
+      if (routerAddr && selectedDirection === "buy" && t.isNative && window.ethers) {
+        try {
+          const amount = ethers.parseUnits($("amountIn").value, 18);
+          const quoteAccount = "0x0000000000000000000000000000000000001234";
+          const iface = new ethers.Interface(["function swapExactIn(address,address,address,uint256,uint256,address,uint256) payable returns (uint256)"]);
+          const data = iface.encodeFunctionData("swapExactIn", [activePool, ethers.ZeroAddress, C.aqi, amount, 0, quoteAccount, Math.floor(Date.now() / 1000) + 1200]);
+          const simulated = await rpcCall("eth_call", [
+            { from: quoteAccount, to: routerAddr, value: "0x" + amount.toString(16), data },
+            "latest",
+            { [quoteAccount]: { balance: "0x" + amount.toString(16) } }
+          ]);
+          if (simulated && simulated !== "0x") estOut = toUnits(BigInt(simulated), 18);
+        } catch {
+          // Keep the pool-price estimate if the RPC does not support quote simulation.
+        }
+      }
+      if (sequence !== quoteSequence) return;
+      if ($("quoteFee")) $("quoteFee").textContent = fmt(rawIn * feeBps / 10000, 6) + " " + (selectedDirection === "buy" ? t.symbol : "AQI") + " (" + (feeBps / 100).toFixed(2) + "%)";
+      if ($("v3StatusText") && route) $("v3StatusText").textContent = "Live AQI router · " + shortAddr(activePool);
+      $("amountOut").value = fmt(estOut, 6);
     } catch {
+      if (sequence !== quoteSequence) return;
       if ($("amountOut")) $("amountOut").value = "Quote error";
     }
   }
@@ -309,6 +383,7 @@
     if (!rawIn || Number(rawIn) <= 0) return toast("Enter an amount.");
 
     try {
+      await resolveRouterPool(routerAddr, t);
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
       const inIsNative = direction === "buy" && t.isNative;
@@ -607,6 +682,7 @@
   let dashboardInitialized = false;
   function refreshAll() {
     loadLiveStats();
+    if (dashboardInitialized) loadRouterPools();
     updateQuote();
     loadVault();
     if (dashboardInitialized) window.dispatchEvent(new Event("aqi:refresh"));

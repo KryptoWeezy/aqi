@@ -29,9 +29,9 @@
     "aqi": "0x4F9c985a762875f0A12C11eBA850b2945aEFD964",
     "aqins": "0x7Be9E392E91a30B1d034125DdbF08F64724c3C41",
     "vaultV1": "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
-    "router": "pending-deploy",
+    "router": "0x6a209C3dBCF789551104722903de90c8882fBB05",
     "vaultV2": "pending-deploy",
-    "marketplace": "pending-deploy"
+    "marketplace": "0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa"
   },
   "aqins": {
     "contract": "0x7Be9E392E91a30B1d034125DdbF08F64724c3C41",

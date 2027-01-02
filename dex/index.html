@@ -95,9 +95,7 @@
       <div class="dex-layout">
         <div class="card">
           <h2>AQI-Only Single-Hop Swap</h2>
-          <div id="launchBanner" class="launch-banner">
-            <strong>Router Launching Soon:</strong> Live on-chain quotes are active now. Swaps enable automatically as soon as the owner deploys <code>AQIDexRouter</code> from the <a href="../deploy/">Deploy page</a>.
-          </div>
+          <div id="launchBanner" class="launch-banner" style="display:none;"><strong>Router Live:</strong> Swaps route through the sealed V1 AQI DEX router.</div>
 
           <div class="swap-box">
             <div class="swap-box-top"><span id="inLabel">You Pay</span><span>Slippage: <input id="slippageInput" type="number" value="2" min="0.1" max="50" step="0.1" style="width:48px;background:#0a1026;color:#fff;border:1px solid #334155;border-radius:6px;padding:1px 4px;font-size:0.78rem;">%</span></div>
@@ -134,11 +132,12 @@
             <div><span>Pool LP Fee Destination</span><strong id="quoteLpFee">—</strong></div>
           </div>
 
-          <button id="swapBtn" class="btn btn-primary">Router Launching Soon (Quotes Live)</button>
+          <button id="swapBtn" class="btn btn-primary">Connect Wallet to Swap</button>
         </div>
 
         <div class="card">
           <h2>Verified AQI V3 Pair Registry</h2>
+          <p id="routerPoolStatus" style="color:#a7f3d0;font-weight:700;">Checking live router pools…</p>
           <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">Every trade has AQI on one side and routes strictly through explicitly registered pairs. The V1 router is permanently sealed to these 8 pairs: pDAI, WPLS, pMINT, CV, PLSX, PRVX, pHEX and PCOCK.</p>
           <div class="tbl-wrap">
             <table>
@@ -149,9 +148,13 @@
           <p style="color:var(--muted);font-size:0.86rem;margin-bottom:0;">✨ AQI DEX Phase 2 (Feb 14) — still V3-only: AQI / eHEX, AQI / CLOVER, AQI / MINTCOIN and AQI / WINTER, all LibertySwap V3.</p>
         </div>
       </div>
+<section id="live-contracts" style="margin:20px 0;padding:20px;border:1px solid #7c3aed;border-radius:18px;background:linear-gradient(135deg,#10103a,#21104a 55%,#073047);color:#f8fafc;box-shadow:0 0 28px rgba(124,58,237,.18);">
+<h3 style="margin:0 0 14px;color:#fff;">✨ Live AQI DEX &amp; Marketplace Contracts</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;">
+<div style="padding:14px;border:1px solid rgba(104,232,248,.35);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">⚡ Sealed V1 AQIDexRouter</strong><a href="https://scan.pulsechain.com/address/0x6a209C3dBCF789551104722903de90c8882fBB05" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x6a209C3dBCF789551104722903de90c8882fBB05</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">🔒 Sealed: 8 pairs, no owner</span></div></div>
+<div style="padding:14px;border:1px solid rgba(244,114,182,.4);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">🏛️ AQIMarketplace</strong><a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">Live · .aqi names &amp; AQI NFTs</span></div></div>
+</div></section>
     </section>
-
-    <!-- TAB 2: PERMANENT LP VAULT -->
     <section id="panel-vault" class="panel">
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
@@ -169,7 +172,7 @@
           <div>
             <div style="font-weight:800;color:var(--gold);margin-bottom:4px;">Vault LP Donation Wallet (Owner-Controlled Treasury)</div>
             <div class="addr-chip">0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8</div>
-            <div style="font-size:0.83rem;color:#e2e8f0;margin-top:6px;">Everything donated is added to the AQI Vault LP pairs by the owner.</div>
+            <div style="font-size:0.83rem;color:#e2e8f0;margin-top:6px;">Everything donated is added to the AQI Vault LP pairs by the owner. Donations are optional and separate from router fees.</div>
           </div>
           <button class="btn" onclick="copyText('0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8', 'Donation address copied!')">Copy Donation Address</button>
         </div>
@@ -264,8 +267,8 @@
 
   <div id="toast" class="toast"></div>
   <script>window.AQI_DEFAULT_TAB = "dex";</script>
-  <script src="./config.js?v=aqi-sealed-v1"></script>
-  <script src="./app.js?v=aqi-sealed-v1"></script>
+  <script src="./config.js?v=aqi-live-20270102"></script>
+  <script src="./app.js?v=aqi-live-20270102"></script>
   <script>
     (function () {
       function openSelfhost() {

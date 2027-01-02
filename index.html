@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./styles.css?v=burn1">
   <link rel="stylesheet" href="./whitepaper/whitepaper.css?v=wp1">
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
-  <script src="./dex/config.js" defer></script>
+  <script src="./dex/config.js?v=aqi-live-20270102" defer></script>
   <script src="./site.js?v=aqi-market3" defer></script>
 <style>
 .aqi-credits { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #080828, #182848); border: 1px solid rgba(104,232,248,.28); color: #EBF7FF; box-shadow: 0 8px 24px rgba(8,8,24,.35); overflow-wrap: anywhere; }
@@ -210,6 +210,12 @@
           <a class="btn btn-cobalt" href="./dex/aqi-app-and-light-rpc.zip" download>Download App + Light RPC Kit (.zip)</a>
           <a class="btn btn-ghost" href="./deploy/">Contract Deploy Console</a>
         </div>
+      <section id="live-contracts" style="margin:20px 0;padding:20px;border:1px solid #7c3aed;border-radius:18px;background:linear-gradient(135deg,#10103a,#21104a 55%,#073047);color:#f8fafc;box-shadow:0 0 28px rgba(124,58,237,.18);">
+<h3 style="margin:0 0 14px;color:#fff;">✨ Live AQI DEX &amp; Marketplace Contracts</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;">
+<div style="padding:14px;border:1px solid rgba(104,232,248,.35);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">⚡ Sealed V1 AQIDexRouter</strong><a href="https://scan.pulsechain.com/address/0x6a209C3dBCF789551104722903de90c8882fBB05" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x6a209C3dBCF789551104722903de90c8882fBB05</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">🔒 Sealed: 8 pairs, no owner</span></div></div>
+<div style="padding:14px;border:1px solid rgba(244,114,182,.4);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">🏛️ AQIMarketplace</strong><a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">Live · .aqi names &amp; AQI NFTs</span></div></div>
+</div></section>
       </div>
     </section>
 
@@ -374,7 +380,7 @@
       <div class="card">
         <h2>
           🏛️ Trustless ERC-721 Marketplace
-          <span class="pill warn" id="mktStatusPill">Launching Soon</span>
+          <span class="pill ok" id="mktStatusPill">Live On-Chain</span>
         </h2>
         <p class="muted">
           <strong>Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs)</strong>, traded with <strong>zero escrow</strong>.
@@ -425,7 +431,8 @@
               <button id="mktApproveBtn" class="btn btn-sm btn-ghost" type="button" disabled>1. Approve NFT</button>
               <button id="mktListBtn" class="btn btn-sm" type="button" disabled>2. Create Listing</button>
             </div>
-            <p class="muted" id="mktActionMsg" style="margin:10px 0 0;font-size:0.82rem;">Marketplace contract is launching soon. Once deployed via <a href="./deploy/">/deploy/</a>, listing and buying activate automatically.</p>
+            <p style="margin:12px 0;overflow-wrap:anywhere;"><strong>🏛️ Marketplace contract:</strong> <a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a> <span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span></p>
+            <p class="muted" id="mktActionMsg" style="margin:10px 0 0;font-size:0.82rem;">Marketplace contract: 0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</p>
           </div>
 
           <div class="step-card">
@@ -463,7 +470,7 @@
           <table>
             <thead><tr><th>ID</th><th>NFT / Token ID</th><th>Seller</th><th>Price</th><th>Action</th></tr></thead>
             <tbody id="mktListingsBody">
-              <tr><td colspan="5" class="muted">Marketplace launching soon — active on-chain listings will appear here automatically.</td></tr>
+              <tr><td colspan="5" class="muted">No active listings loaded yet.</td></tr>
             </tbody>
           </table>
         </div>

@@ -26,74 +26,60 @@
     <section class="hero">
       <img src="../domains/aqi-banner.jpg" alt="Aquarian Innovation Banner">
       <div class="hero-overlay">
-        <h1>One-Tap Deploy: Phase 2 Vault &amp; AQI DEX Router</h1>
-        <p>Deploy directly from your Internet Money or ZKX Wallet on PulseChain (369). Prefilled with your verified wallets and the LP Vault V1 pairs (V3 only).</p>
+        <h1>AQI DEX &amp; Marketplace Deployments</h1>
+        <p>The sealed V1 router and the marketplace are live on PulseChain (369).</p>
         <div class="pill-row">
-          <span class="pill gold">Fixed 0.30% DEX Fee</span>
-          <span class="pill">Donation Wallet: 0x8aad…0fC8</span>
+          <span class="pill gold">Fixed 0.30% DEX Fee → Protocol Fee Recipient</span>
+          <span class="pill">Optional Community Donations Only: 0x8aad…0fC8</span>
         </div>
+        <p style="font-size:.86rem;">Router fees go to the protocol fee recipient fixed when the router was deployed. They do not go to the donation wallet.</p>
       </div>
     </section>
 
-    <div class="card">
-      <h2>Step 1 — Deploy AQIPermanentLPVaultV2</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">AQI DEX Phase 2 (Feb 14) — still V3-only. Permanent LP locking &amp; adding. Approves all 12 paired tokens (pDAI, WPLS, CV, CLOVER, eHEX, pHEX, MINTCOIN, PLSX, PRVX, PCOCK, pMINT, WINTER). V3 vault LP fees reward <code>.aqi</code> name holders.</p>
-      <button id="deployVaultBtn" class="btn">Deploy AQIPermanentLPVaultV2</button>
-      <div style="margin-top:10px;">
-        <label style="font-size:0.82rem;color:var(--muted);">Deployed Phase 2 Vault Address:</label>
-        <input id="vaultAddrInput" type="text" placeholder="0x... (auto-fills after deploy)" style="width:100%;margin-top:4px;background:#040712;color:var(--cyan);border:1px solid #334155;border-radius:10px;padding:9px 11px;font-family:monospace;">
-      </div>
+    <div class="card" style="opacity:.85;">
+      <h2>Step 1 — Old Phase 2 Vault</h2>
+      <p><strong>Superseded — V2 is being rebuilt</strong></p>
+      <button id="deployVaultBtn" class="btn" disabled>Disabled</button>
     </div>
 
-    <div class="card">
-      <h2>Step 2 — Deploy Sealed V1 AQIDexRouter</h2>
-      <p style="color:var(--muted);font-size:0.86rem;">Immutable 0.30% DEX fee (recipient defaults to your connected deployer wallet). V3 only. Deploying permanently seals the V1 router to these eight pairs with liquidity in LP Vault V1: pDAI, WPLS, pMINT, CV, PLSX, PRVX, pHEX and PCOCK. Before deploying, this page checks those pools against Vault V1 on-chain. The router registers a pool only if its non-AQI token is on the allowlist. After deployment, nobody can add, remove or replace pools. A separate router for eHEX, CLOVER, MINTCOIN and WINTER is planned for Feb 14, 2027.</p>
-      <pre id="initialRouterList" class="code-block" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.78rem;"></pre>
-      <button id="deployRouterBtn" class="btn">Deploy AQIDexRouter</button>
-      <div style="margin-top:10px;">
-        <label style="font-size:0.82rem;color:var(--muted);">Deployed Router Address:</label>
-        <input id="routerAddrInput" type="text" placeholder="0x... (auto-fills after deploy)" style="width:100%;margin-top:4px;background:#040712;color:var(--cyan);border:1px solid #334155;border-radius:10px;padding:9px 11px;font-family:monospace;">
-      </div>
+    <div class="card" style="border-color:#34d399;">
+      <h2>Step 2 — Sealed V1 AQIDexRouter</h2>
+      <p><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ DEPLOYED</span> <span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span> <span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">🔒 Sealed: 8 pairs, no owner</span></p>
+      <p style="color:var(--muted);font-size:0.86rem;">Live on PulseChain. V3 only, permanently sealed to eight AQI pairs: pDAI, WPLS, pMINT, CV, PLSX, PRVX, pHEX and PCOCK. The immutable 0.30% DEX fee goes to the protocol fee recipient fixed at deployment, not to the community donation wallet.</p>
+      <p style="margin:14px 0;"><a href="https://scan.pulsechain.com/address/0x6a209C3dBCF789551104722903de90c8882fBB05" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x6a209C3dBCF789551104722903de90c8882fBB05</a></p>
+      <input id="routerAddrInput" type="hidden" value="0x6a209C3dBCF789551104722903de90c8882fBB05">
+      <button id="deployRouterBtn" class="btn" disabled>DEPLOYED</button>
+      <a class="btn" href="../dex/" style="margin-left:8px;">Open AQI DEX →</a>
+      <details style="margin-top:14px;"><summary>View the eight registered pairs</summary><pre id="initialRouterList" class="code-block" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.78rem;"></pre></details>
     </div>
 
-    <div class="card" style="border-color:rgba(248,113,113,0.55);background:rgba(40,10,18,0.75);">
-      <h2 style="color:var(--red);">Step 3 — Phase 2 Vault Permanent Pair-List Freeze (IRREVERSIBLE)</h2>
-      <p style="color:#fecaca;font-size:0.88rem;"><strong>WARNING:</strong> <code>freezePairs()</code> on Phase 2 Vault locks the allowed token pair list forever (you keep owner-only power to lock/add LP into existing pairs).
-        <br>The V1 router is permanently sealed to its eight pairs when it is deployed and has no owner.</p>
-      <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.88rem;color:#fde68a;">
-        <input id="freezeConfirm" type="checkbox"> I confirm the Phase 2 Vault pair list is final and I want to permanently lock it.
-      </label>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button id="freezeVaultBtn" class="btn btn-danger">Freeze Vault Pair List Forever (freezePairs)</button>
-      </div>
+    <div class="card" style="opacity:.85;">
+      <h2>Step 3 — Old Phase 2 Vault Pair-List Freeze</h2>
+      <p><strong>Superseded — V2 is being rebuilt</strong></p>
+      <button id="freezeVaultBtn" class="btn" disabled>Disabled</button>
     </div>
 
+    <div class="card" style="border-color:#34d399;">
+      <h2>Step 4 — AQIMarketplace (Trustless ERC-721 Marketplace)</h2>
+      <p><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ DEPLOYED</span> <span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span></p>
+      <p style="color:var(--muted);font-size:0.86rem;"><strong>Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs)</strong>. Non-custodial ERC-721 marketplace. Sellers keep NFTs in their wallet until purchased; buyers pay in PLS, AQI, pDAI, or DAI. 2.5% of every sale buys and burns AQI. Listings expire after 90 days.</p>
+      <p style="margin:14px 0;"><a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a></p>
+      <input id="mktAddrInput" type="hidden" value="0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa">
+      <button id="deployMktBtn" class="btn" disabled>DEPLOYED</button>
+      <a class="btn" href="../#marketplace" style="margin-left:8px;">Open Marketplace →</a>
+    </div>
 
     <div class="card">
       <h3>Console Log</h3>
-      
-    <div class="card">
-      <h2>Step 4 — Deploy AQIMarketplace (Trustless ERC-721 Marketplace)</h2>
-      <p style="color:var(--muted);font-size:0.86rem;"><strong>Aquarian Innovation NFTs only (.aqi names and AQI-linked NFTs)</strong>. Non-custodial ERC-721 marketplace. Sellers keep NFTs in their wallet until purchased; buyers pay in PLS, AQI, pDAI, or DAI. 2.5% of every sale buys and burns AQI. Listings expire after 90 days. No .aqi name required. No pause, no withdrawals, immutable fees, no upgrade path.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
-        <button id="deployMktBtn" class="btn btn-sm">Deploy AQIMarketplace</button>
-      </div>
-      <input id="mktAddrInput" type="text" placeholder="Deployed AQIMarketplace address (0x…)" style="width:100%;background:#080818;color:#68E8F8;border:1px solid #1838C8;border-radius:10px;padding:9px;font-family:monospace;font-size:0.84rem;">
-    </div>
-
-      <div id="deployLog" class="code-block" style="min-height:90px;">Ready. Connect your owner wallet on PulseChain (369).</div>
+      <div id="deployLog" class="code-block" style="min-height:90px;">Deployments complete. Router and marketplace are live.</div>
     </div>
   </div>
 
-  <script src="../dex/config.js?v=aqi-sealed-v1"></script>
-  <script src="./artifacts.js?v=aqi-sealed-v1"></script>
+  <script src="../dex/config.js?v=aqi-live-20270102"></script>
   <script>
     const C = window.AQI_CONFIG;
-    const deploymentTokens = [...C.tokens, ...(C.v2Tokens || [])];
-    const A = window.AQI_ARTIFACTS;
     const $ = (id) => document.getElementById(id);
     const log = (m) => { $("deployLog").textContent += "\n[" + new Date().toLocaleTimeString() + "] " + m; };
-    let signer = null;
 
     async function connect() {
       if (!window.ethereum) return log("No injected wallet found. Open in Internet Money or ZKX Wallet.");
@@ -103,118 +89,13 @@
       if (Number(net.chainId) !== 369) {
         await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x171" }] });
       }
-      signer = await provider.getSigner();
+      const signer = await provider.getSigner();
       const addr = await signer.getAddress();
       $("connectBtn").textContent = addr.slice(0, 6) + "…" + addr.slice(-4);
       log("Connected owner wallet: " + addr);
     }
-    $("connectBtn").addEventListener("click", connect);
-
-    $("deployVaultBtn").addEventListener("click", async () => {
-      try {
-        if (!signer) await connect();
-        const managers = [C.libertyNpm];
-        const pairTokens = deploymentTokens.map((t) => t.address);
-        log("Deploying AQIPermanentLPVaultV2 with " + pairTokens.length + " approved pair tokens...");
-        const f = new ethers.ContractFactory(A.AQIPermanentLPVaultV2.abi, A.AQIPermanentLPVaultV2.bytecode, signer);
-        const c = await f.deploy(C.aqins, C.aqi, managers, pairTokens);
-        log("Tx sent: " + c.deploymentTransaction().hash);
-        await c.waitForDeployment();
-        const addr = await c.getAddress();
-        $("vaultAddrInput").value = addr;
-        localStorage.setItem("aqi_custom_vault_v2", addr);
-        log("SUCCESS! AQIPermanentLPVaultV2 deployed at: " + addr);
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-
-    $("deployRouterBtn").addEventListener("click", async () => {
-      try {
-        if (!signer) await connect();
-        const allowedTokens = C.routerInitialTokens.map((t) => t.address);
-        const v3Pools = C.routerInitialTokens.map((t) => t.v3Pool);
-        if (allowedTokens.length !== 8 || new Set(allowedTokens.map((a) => a.toLowerCase())).size !== 8 || new Set(v3Pools.map((a) => a.toLowerCase())).size !== 8) {
-          throw new Error("The V1 router requires exactly eight distinct tokens and pools.");
-        }
-        log("Checking initial pools against LP Vault V1 on-chain...");
-        const v1 = new ethers.Contract(C.vaultV1Address, [
-          "function lockedPositionCount() view returns (uint256)",
-          "function lockedPosition(uint256) view returns (address manager, uint256 tokenId, address token0, address token1)"
-        ], signer);
-        const managerAbi = [
-          "function ownerOf(uint256) view returns (address)",
-          "function factory() view returns (address)",
-          "function positions(uint256) view returns (uint96 sequence, address operator, address token0, address token1, uint24 fee, int24 tickLower, int24 tickUpper, uint128 liquidity, uint256 feeGrowthInside0LastX128, uint256 feeGrowthInside1LastX128, uint128 tokensOwed0, uint128 tokensOwed1)"
-        ];
-        const eligible = new Map();
-        const count = Number(await v1.lockedPositionCount());
-        for (let i = 0; i < count; i++) {
-          const lp = await v1.lockedPosition(i);
-          const m = new ethers.Contract(lp.manager, managerAbi, signer);
-          const pos = await m.positions(lp.tokenId);
-          const holder = await m.ownerOf(lp.tokenId);
-          if (pos.liquidity === 0n || holder.toLowerCase() !== C.vaultV1Address.toLowerCase()) continue;
-          if (lp.manager.toLowerCase() !== C.libertyNpm.toLowerCase()) continue;
-          const factoryAddr = C.libertyFactory;
-          const fac = new ethers.Contract(factoryAddr, ["function getPool(address,address,uint24) view returns (address)"], signer);
-          const pool = await fac.getPool(pos.token0, pos.token1, pos.fee);
-          const partner = pos.token0.toLowerCase() === C.aqi.toLowerCase() ? pos.token1 : pos.token0;
-          eligible.set(pool.toLowerCase(), partner.toLowerCase());
-        }
-        if (eligible.size !== 8) {
-          throw new Error("LP Vault V1 does not match the eight expected pools. Router not deployed.");
-        }
-        for (const t of C.routerInitialTokens) {
-          if (eligible.get(t.v3Pool.toLowerCase()) !== t.address.toLowerCase()) {
-            throw new Error(t.symbol + " has no matching liquidity in LP Vault V1. Router not deployed.");
-          }
-        }
-        const feeRecip = await signer.getAddress();
-        log("Deploying V3-only AQIDexRouter (" + allowedTokens.length + " approved pair tokens, " + v3Pools.length + " V3 pools)...");
-        const f = new ethers.ContractFactory(A.AQIDexRouter.abi, A.AQIDexRouter.bytecode, signer);
-        const c = await f.deploy(feeRecip, allowedTokens, v3Pools);
-        log("Tx sent: " + c.deploymentTransaction().hash);
-        await c.waitForDeployment();
-        const addr = await c.getAddress();
-        $("routerAddrInput").value = addr;
-        localStorage.setItem("aqi_custom_router", addr);
-        log("SUCCESS! AQIDexRouter deployed at: " + addr);
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-
+    $("connectBtn").addEventListener("click", () => connect().catch((e) => log("ERROR: " + (e.shortMessage || e.message || e))));
     if ($("initialRouterList")) $("initialRouterList").textContent = C.routerInitialTokens.map((t) => "AQI / " + t.symbol + "\n  token " + t.address + "\n  pool  " + t.v3Pool).join("\n");
-    if ($("routerAddrInput")) $("routerAddrInput").value = localStorage.getItem("aqi_custom_router") || C.routerAddress || "";
-
-    $("freezeVaultBtn").addEventListener("click", async () => {
-      if (!$("freezeConfirm").checked) return log("Check the confirmation box first.");
-      try {
-        if (!signer) await connect();
-        const vAddr = $("vaultAddrInput").value.trim();
-        if (!vAddr) return log("Enter deployed Phase 2 Vault address.");
-        const v = new ethers.Contract(vAddr, A.AQIPermanentLPVaultV2.abi, signer);
-        const tx = await v.freezePairs();
-        log("Freezing Phase 2 Vault pair list forever... tx: " + tx.hash);
-        await tx.wait();
-        log("PHASE 2 VAULT PAIR LIST FROZEN FOREVER!");
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-  
-
-    if ($("mktAddrInput")) $("mktAddrInput").value = localStorage.getItem("aqi_custom_marketplace") || C.marketplaceAddress || "";
-    if ($("deployMktBtn")) $("deployMktBtn").addEventListener("click", async () => {
-      try {
-        if (!signer) await connect();
-        log("Deploying AQIMarketplace (immutable fees; 2.5% of every sale buys and burns AQI)...");
-        const f = new ethers.ContractFactory(A.AQIMarketplace.abi, A.AQIMarketplace.bytecode, signer);
-        const c = await f.deploy(ethers.ZeroAddress);
-        log("Tx sent: " + c.deploymentTransaction().hash);
-        await c.waitForDeployment();
-        const addr = await c.getAddress();
-        $("mktAddrInput").value = addr;
-        localStorage.setItem("aqi_custom_marketplace", addr);
-        log("SUCCESS! AQIMarketplace deployed at: " + addr);
-      } catch (e) { log("ERROR: " + (e.shortMessage || e.message)); }
-    });
-
   </script>
 <footer style="padding:20px 16px;text-align:center;background:#080d26;color:#c9dcf2;border-top:1px solid #203858;">Aquarian Innovation (AQI) · <a style="color:#68e8f8" href="https://t.me/AquarianInnovation">Telegram</a><small class="aqi-financial-note" style="display:block;width:100%;flex-basis:100%;clear:both;margin:10px 0 0;font-size:.74rem;line-height:1.5;text-align:center;font-weight:400;">Not financial advice. Rewards depend on on-chain trading activity.</small></footer>
 </body>

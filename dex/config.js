@@ -17,10 +17,10 @@ window.AQI_CONFIG = {
   aqins: "0x7be9e392e91a30b1d034125ddbf08f64724c3c41",
   vaultV1Address: "0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95",
 
-  // Router, Phase 2 Vault and Marketplace (leave empty until owner deploys from /deploy/)
-  routerAddress: "",
+  // Live router and marketplace (January 2, 2027). Phase 2 vault is being rebuilt for V2.
+  routerAddress: "0x6a209C3dBCF789551104722903de90c8882fBB05",
   vaultV2Address: "",
-  marketplaceAddress: "",
+  marketplaceAddress: "0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa",
   // Community Donation & Protocol Config
   donationWallet: "0x8aad046364b13aDBfCfa1D6C0011393Bb1450fC8",
   dexFeeBps: 30, // Fixed 0.30% immutable DEX fee
