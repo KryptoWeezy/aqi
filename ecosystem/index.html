@@ -524,6 +524,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 <div style="padding:14px;border:1px solid rgba(244,114,182,.4);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">🏛️ AQIMarketplace</strong><a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">Live · .aqi names &amp; AQI NFTs</span></div></div>
 </div></section>
 <div class="fd-actions"><a class="fd-btn" href="https://github.com/KryptoWeezy/aqi/commit/a46c2dab0da7fec6f638ac306884deeed96b48cc" target="_blank" rel="noopener">View sealed router contract commit ↗</a><a class="fd-btn ghost" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener">Vault V1 on PulseScan ↗</a></div>
+<div data-v1-admin></div>
 </section>
 <section class="official-brand"><img src="../domains/aqi-banner.jpg" alt="Official Aquarian Innovation Cosmic Water Bearer Banner" width="1200" height="400" loading="lazy"></section>
 <section class="community"><div><h2>Join the Aquarian community.</h2><p>Follow every launch and announcement with Aquarian Innovation.</p></div><div class="actions"><a class="btn" href="https://t.me/AquarianInnovation" target="_blank" rel="noopener">Join Telegram ↗</a><a class="btn ghost" href="https://x.com/KryptoWeezy" target="_blank" rel="noopener">@KryptoWeezy on X ↗</a></div></section>
@@ -580,5 +581,14 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 </script>
 <script src="../dex/config.js?v=aqi-live-20270102"></script>
 <script src="../assets/transparency.js?v=20270101-2"></script>
+<template id="v1-admin-template"><div class="admin-key-powers" data-v1-admin-box style="margin:18px 0;padding:20px;border:1px solid #fbbf24;border-radius:18px;background:linear-gradient(135deg,#11103c,#25124d 60%,#073047);color:#f8fafc;overflow-wrap:anywhere;">
+<h3 style="margin:0 0 12px;color:#fff;">🔑 Admin key powers · Vault V1</h3>
+<p>The <strong>owner key is immutable and can't be renounced</strong>. It can never withdraw or move LP, touch fees, change payouts, or stop adds, harvests or claims.</p>
+<p>Its only power is enabling or disabling the position managers and pair tokens that allow new positions. The owner key can re-enable them later; the project commits never to re-enable new positions after sealing.</p>
+<p data-v1-summary aria-live="polite" style="font-weight:600;padding:10px 12px;border-radius:10px;background:rgba(5,8,30,.65);">Checking live status…</p>
+<div data-v1-managers></div>
+<p data-v1-tokens style="margin:8px 0 0;font-size:.84rem;color:#cbd5e1;"></p>
+</div></template>
+<script src="../assets/vault-v1-seal.js?v=20270102-seal1" defer></script>
 </body>
 </html>

@@ -173,8 +173,9 @@
         </div>
 
         <p style="color:var(--muted);font-size:0.86rem;">V1 pair list closed by the owner on January 1, 2027. These 8 V3 positions are permanently locked. No new pairs will be added to Vault V1. Adding LP to these 8 existing positions and claiming remain open. The owner, or anyone else, can add permanent liquidity to these existing positions with <code>addLiquidityToPosition</code>. Anyone can harvest fees with <code>harvestPosition</code> or <code>harvestAll</code>. Registered <code>.aqi</code> holders claim with <code>claim</code>, and rewards always go to the current owner of the name. A new name must be registered once to earn future harvests. 100% of V3 LP fees from positions locked in the vault go to registered <code>.aqi</code> name holders.</p>
-        <p style="color:var(--muted);font-size:0.8rem;">The closed pair list is an owner decision; the deployed V1 contract itself has no permanent freeze function. New pairs are planned for Phase 2.</p>
+        <p style="color:var(--muted);font-size:0.8rem;">Vault V1 has no permanent freeze function. See Admin key powers below for the live on-chain status of new positions. New pairs are planned for Phase 2.</p>
 
+<div data-v1-admin></div>
         <div id="vaultFeeGrid" class="fee-grid"></div>
       </div>
       <div class="card" id="coming-v2" style="margin-top:16px;border:1px solid rgba(192,132,252,.5);background:linear-gradient(135deg,rgba(49,16,110,.55),rgba(5,20,50,.9));">
@@ -322,6 +323,7 @@
 <div style="padding:14px;border:1px solid rgba(244,114,182,.4);border-radius:14px;background:rgba(5,8,30,.65);"><strong style="display:block;margin-bottom:8px;">🏛️ AQIMarketplace</strong><a href="https://scan.pulsechain.com/address/0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa" target="_blank" rel="noopener" style="color:#68E8F8;font-family:monospace;overflow-wrap:anywhere;">0x7D920E3aF9f8cD347A36ecAb90B5b386bC2C2cDa</a><div style="margin-top:8px;"><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">✅ Verified</span><span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid #34d399;border-radius:999px;background:rgba(16,185,129,.16);color:#a7f3d0;font-size:.8rem;font-weight:800;">Live · .aqi names &amp; AQI NFTs</span></div></div>
 </div></section>
 <div class="fd-actions"><a class="fd-btn" href="https://github.com/KryptoWeezy/aqi/commit/a46c2dab0da7fec6f638ac306884deeed96b48cc" target="_blank" rel="noopener">View sealed router contract commit ↗</a><a class="fd-btn ghost" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener">Vault V1 on PulseScan ↗</a></div>
+<div data-v1-admin></div>
 </section>
     <footer class="footer">
       Aquarian Innovation (AQI) · PulseChain (369) · 100% Free &amp; Open · <a href="https://t.me/AquarianInnovation" target="_blank">t.me/AquarianInnovation</a>
@@ -333,5 +335,14 @@
   <script src="../dex/config.js?v=aqi-live-20270102"></script>
   <script src="../assets/transparency.js?v=20270101-2"></script>
   <script src="../dex/app.js?v=aqi-live-20270102"></script>
+<template id="v1-admin-template"><div class="admin-key-powers" data-v1-admin-box style="margin:18px 0;padding:20px;border:1px solid #fbbf24;border-radius:18px;background:linear-gradient(135deg,#11103c,#25124d 60%,#073047);color:#f8fafc;overflow-wrap:anywhere;">
+<h3 style="margin:0 0 12px;color:#fff;">🔑 Admin key powers · Vault V1</h3>
+<p>The <strong>owner key is immutable and can't be renounced</strong>. It can never withdraw or move LP, touch fees, change payouts, or stop adds, harvests or claims.</p>
+<p>Its only power is enabling or disabling the position managers and pair tokens that allow new positions. The owner key can re-enable them later; the project commits never to re-enable new positions after sealing.</p>
+<p data-v1-summary aria-live="polite" style="font-weight:600;padding:10px 12px;border-radius:10px;background:rgba(5,8,30,.65);">Checking live status…</p>
+<div data-v1-managers></div>
+<p data-v1-tokens style="margin:8px 0 0;font-size:.84rem;color:#cbd5e1;"></p>
+</div></template>
+<script src="../assets/vault-v1-seal.js?v=20270102-seal1" defer></script>
 </body>
 </html>

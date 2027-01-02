@@ -21,6 +21,7 @@ files = {
     "domains/aqi-banner.jpg": "domains/aqi-banner.jpg",
     "mystery/index.html": "mystery/index.html",
     "assets/transparency.js": "assets/transparency.js",
+    "assets/vault-v1-seal.js": "assets/vault-v1-seal.js",
     "assets/transparency.css": "assets/transparency.css",
     "assets/mystery-emblem.svg": "assets/mystery-emblem.svg",
     "aqi.json": "aqi.json",

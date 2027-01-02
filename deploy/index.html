@@ -69,6 +69,41 @@
       <a class="btn" href="../#marketplace" style="margin-left:8px;">Open Marketplace →</a>
     </div>
 
+<!-- VAULT V1 SEAL SECTION START -->
+    <section class="card" id="seal-vault-v1" style="margin-top:24px;border:1px solid #a78bfa;background:linear-gradient(135deg,#11103c,#25124d 60%,#073047);box-shadow:0 0 28px rgba(124,58,237,.2);overflow-wrap:anywhere;">
+      <h2>🔒 Seal Vault V1</h2>
+      <p>Permanent LP Vault V1: <a style="color:#68e8f8;font-family:monospace;" href="https://scan.pulsechain.com/address/0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95" target="_blank" rel="noopener">0x4f54261DA7EDbB1A3DA06746aF9602bF129d5f95</a></p>
+      <p data-v1-summary aria-live="polite" style="padding:12px;border-radius:12px;background:rgba(5,8,30,.65);">Checking live status…</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0;">
+        <div style="padding:14px;border:1px solid #34d399;border-radius:14px;background:rgba(16,185,129,.1);">
+          <h3 style="margin-top:0;color:#a7f3d0;">💧 Stays working</h3>
+          <ul style="padding-left:20px;margin-bottom:0;"><li>Anyone can add LP to the existing 8 positions.</li><li>Anyone can harvest fees.</li><li>Claims pay the current .aqi name owners, and .aqi names can still register.</li></ul>
+        </div>
+        <div style="padding:14px;border:1px solid #f472b6;border-radius:14px;background:rgba(244,114,182,.1);">
+          <h3 style="margin-top:0;color:#f9a8d4;">🔐 Closed after sealing</h3>
+          <ul style="padding-left:20px;margin-bottom:0;"><li>No new LP NFTs can be locked through Vault V1.</li><li>Direct transfers of new LP NFTs to Vault V1 are rejected.</li><li>Both position managers and all 14 pair tokens are disabled.</li></ul>
+        </div>
+      </div>
+      <p style="color:#cbd5e1;font-size:.88rem;">Vault V1 keeps its 8 existing LibertySwap positions: 6076, 6077, 6136, 6137, 6139, 6140, 6142 and 6143. The LP in these positions can never be withdrawn. This seal changes the vault's allowlists; the immutable owner key could technically switch them back on. The project commits never to do so.</p>
+      <h3>Live position manager status</h3>
+      <div data-v1-managers></div>
+      <div style="margin:16px 0;padding-top:8px;">
+        <p><strong>1.</strong> Connect your wallet</p>
+        <button type="button" id="sealConnect" class="btn">Connect Vault Owner Wallet</button>
+        <p id="sealWallet" aria-live="polite">Connect the Vault V1 owner wallet on PulseChain (369).</p>
+        <p><strong>2.</strong> Confirm</p>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;"><input type="checkbox" id="sealConfirm1" style="margin-top:5px;"><span>I confirm Vault V1 should keep only its existing 8 LP positions and reject all new LP positions.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;"><input type="checkbox" id="sealConfirm2" style="margin-top:5px;"><span>I understand the owner key remains, and the project commits never to re-enable new positions in Vault V1.</span></label>
+        <p><strong>3.</strong> Sign the transactions</p>
+        <p style="color:#cbd5e1;font-size:.88rem;">Your wallet will ask you to confirm each transaction. The first two disable both position managers and block every new position; the remaining transactions disable the pair tokens. If you stop, the button resumes with what is left.</p>
+        <button type="button" id="sealAll" class="btn btn-primary" disabled>Seal Vault V1</button>
+        <button type="button" id="sealRefresh" class="btn" style="margin-left:6px;">Refresh status</button>
+        <p id="sealMessage" aria-live="polite" style="color:#a7f3d0;"></p>
+        <details><summary style="cursor:pointer;font-weight:700;">View or send individual transactions</summary><div id="sealTransactions"></div></details>
+      </div>
+    </section>
+<!-- VAULT V1 SEAL SECTION END -->
+
     <div class="card">
       <h3>Console Log</h3>
       <div id="deployLog" class="code-block" style="min-height:90px;">Deployments complete. Router and marketplace are live.</div>
@@ -98,5 +133,6 @@
     if ($("initialRouterList")) $("initialRouterList").textContent = C.routerInitialTokens.map((t) => "AQI / " + t.symbol + "\n  token " + t.address + "\n  pool  " + t.v3Pool).join("\n");
   </script>
 <footer style="padding:20px 16px;text-align:center;background:#080d26;color:#c9dcf2;border-top:1px solid #203858;">Aquarian Innovation (AQI) · <a style="color:#68e8f8" href="https://t.me/AquarianInnovation">Telegram</a><small class="aqi-financial-note" style="display:block;width:100%;flex-basis:100%;clear:both;margin:10px 0 0;font-size:.74rem;line-height:1.5;text-align:center;font-weight:400;">Not financial advice. Rewards depend on on-chain trading activity.</small></footer>
+<script src="../assets/vault-v1-seal.js?v=20270102-seal1" defer></script>
 </body>
 </html>
